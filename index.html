@@ -120,7 +120,7 @@ body.building #title{font-size:12px!important;padding:4px 10px!important;top:cal
 #stick{position:absolute;left:32px;top:32px;width:46px;height:46px;background:#fff9;border-radius:50%;pointer-events:none}
 #bubble{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#fff;color:#4a2f1a;border:3px solid #4a2f1a;border-radius:50%;padding:18px 30px;font-size:20px;white-space:nowrap;pointer-events:none;box-shadow:0 5px 0 #0002;margin-top:-10px}#bubble[hidden]{display:none}#bubble:before{content:'';position:absolute;left:50%;bottom:-15px;margin-left:-4px;border:10px solid transparent;border-top-color:#4a2f1a;border-bottom:0;transform:skewX(-20deg)}#bubble:after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-1px;border:7px solid transparent;border-top-color:#fff;border-bottom:0;transform:skewX(-20deg)}
 #tip{position:fixed;right:14px;bottom:calc(112px + env(safe-area-inset-bottom));font-size:12px;background:#132f3899;border-radius:16px;padding:8px 12px;pointer-events:none}
-#bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#3a2a1c;border-top:4px solid #6b4a2b;z-index:5}
+#bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#3a2a1c;border-top:4px solid #6b4a2b;z-index:5}
 #bar button{border:3px solid #1d140c;border-top-color:#a77b4f;border-left-color:#a77b4f;background:#7a5533;color:#fff;font:inherit;font-size:12px;padding:6px 0 5px;border-radius:6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-shadow:1px 1px 0 #000}
 #bar button span{font-size:24px;line-height:1.1}
 #bar button:active{transform:translateY(2px);background:#5d3f24}
@@ -184,7 +184,6 @@ textarea{height:90px;resize:none}
 <button data-open=gift><span>🎁</span>선물하기</button>
 <button data-open=candle><span>🕯️</span>촛불</button>
 <button data-open=settings><span>⚙️</span>설정</button>
-<button id=exitBtn><span>🚪</span>나가기</button>
 </nav>
 
 <section class=sheet id=s-photo hidden><div class=head><h2>🖼️ 사진 <small id=photoCount></small></h2><button class=btn id=photoAdd>+ 추가</button><button class="btn gray" data-close>✕</button></div>
@@ -666,7 +665,6 @@ if(BUILD.on){exitBuild();return}
 if(guard){guard=false;$('exitDlg').hidden=false}})
 $('homeMini').onclick=e=>{e.stopPropagation();goBack()}
 $('exitNo').onclick=()=>{$('exitDlg').hidden=true;guard=true;history.pushState({l:'home'},'')}
-$('exitBtn').onclick=e=>{e.stopPropagation();$('exitDlg').hidden=false;if(guard){guard=false;history.back()}}
 $('exitYes').onclick=()=>{$('exitDlg').hidden=true;stopMusic();$('byeText').textContent=dogName()+'야 다음에 또 만나 🐾';$('byeScr').hidden=false
  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
  setTimeout(()=>{try{window.close()}catch(e){}history.back()},700)}
