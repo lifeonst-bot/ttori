@@ -79,7 +79,7 @@ body.building #pad{bottom:calc(196px + env(safe-area-inset-bottom))}
 .slot{width:min(9.4vw,46px);height:min(9.4vw,46px);background:#8b8b8b55;border:2px solid #3a3a3a;display:flex;align-items:center;justify-content:center;font-size:min(5.4vw,26px);position:relative;padding:0;color:#fff}
 .slot.on{border:3px solid #fff;outline:2px solid #000;z-index:1}.slot svg{width:80%;height:80%}.slot.more{font-size:20px;font-weight:900;background:#5a5a5a99}
 #itemName{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(62px + env(safe-area-inset-bottom));z-index:6;color:#fff;font-size:14px;text-shadow:2px 2px 0 #000;pointer-events:none;transition:opacity .4s}
-#pauseBtn,#undoMini{position:fixed;top:calc(10px + env(safe-area-inset-top));z-index:6;width:44px;height:40px;background:#00000066;border:2px solid #ffffff88;color:#fff;font-size:18px;border-radius:4px;padding:0}#pauseBtn{right:10px}#undoMini{right:60px}
+#pauseBtn,#undoMini{position:fixed;top:calc(10px + env(safe-area-inset-top));z-index:6;width:44px;height:40px;background:#00000066;border:2px solid #ffffff88;color:#fff;font-size:18px;border-radius:4px;padding:0}#pauseBtn{right:10px}#undoMini{right:60px}#homeMini{position:fixed;top:calc(10px + env(safe-area-inset-top));z-index:6;width:44px;height:40px;background:#00000066;border:2px solid #ffffff88;color:#fff;font-size:18px;border-radius:4px;padding:0;right:110px}
 #flyBox{position:fixed;right:18px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;gap:8px}
 #flyBox button{width:58px;height:52px;background:#ffffff33;border:2px solid #ffffffaa;color:#fff;font-size:22px;border-radius:6px;touch-action:none}
 body.building #pad{left:22px;bottom:calc(70px + env(safe-area-inset-bottom))}
@@ -120,7 +120,7 @@ body.building #title{font-size:12px!important;padding:4px 10px!important;top:cal
 #stick{position:absolute;left:32px;top:32px;width:46px;height:46px;background:#fff9;border-radius:50%;pointer-events:none}
 #bubble{position:fixed;z-index:4;transform:translate(-50%,-100%);background:#fff;color:#4a2f1a;border:3px solid #4a2f1a;border-radius:50%;padding:18px 30px;font-size:20px;white-space:nowrap;pointer-events:none;box-shadow:0 5px 0 #0002;margin-top:-10px}#bubble[hidden]{display:none}#bubble:before{content:'';position:absolute;left:50%;bottom:-15px;margin-left:-4px;border:10px solid transparent;border-top-color:#4a2f1a;border-bottom:0;transform:skewX(-20deg)}#bubble:after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-1px;border:7px solid transparent;border-top-color:#fff;border-bottom:0;transform:skewX(-20deg)}
 #tip{position:fixed;right:14px;bottom:calc(112px + env(safe-area-inset-bottom));font-size:12px;background:#132f3899;border-radius:16px;padding:8px 12px;pointer-events:none}
-#bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#3a2a1c;border-top:4px solid #6b4a2b;z-index:5}
+#bar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#3a2a1c;border-top:4px solid #6b4a2b;z-index:5}
 #bar button{border:3px solid #1d140c;border-top-color:#a77b4f;border-left-color:#a77b4f;background:#7a5533;color:#fff;font:inherit;font-size:12px;padding:6px 0 5px;border-radius:6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-shadow:1px 1px 0 #000}
 #bar button span{font-size:24px;line-height:1.1}
 #bar button:active{transform:translateY(2px);background:#5d3f24}
@@ -184,6 +184,7 @@ textarea{height:90px;resize:none}
 <button data-open=gift><span>🎁</span>선물하기</button>
 <button data-open=candle><span>🕯️</span>촛불</button>
 <button data-open=settings><span>⚙️</span>설정</button>
+<button id=exitBtn><span>🚪</span>나가기</button>
 </nav>
 
 <section class=sheet id=s-photo hidden><div class=head><h2>🖼️ 사진 <small id=photoCount></small></h2><button class=btn id=photoAdd>+ 추가</button><button class="btn gray" data-close>✕</button></div>
@@ -222,7 +223,7 @@ textarea{height:90px;resize:none}
 <div class=body><p class=info id=benchInfo></p><div class=row><textarea id=benchText maxlength=500></textarea><button class=btn id=benchSave style="margin-top:8px;width:100%">✉️ 편지 남기기</button></div><div id=benchLetters></div></div></section>
 <button id=ballBtn title="공 던지기">🎾</button><button id=buildBtn title="건축">🔨</button>
 <div id=rotHint hidden><div>📱↻</div><b>폰을 가로로 돌려 주세요</b><small>가로 화면에서 더 넓게 지을 수 있어요</small><button class="btn gray" id=rotKeep>세로로 계속하기</button></div>
-<div id=mcUI><div id=hotbar></div><button id=pauseBtn>⏸</button><button id=undoMini>↩️</button><div id=holdRing></div><canvas id=crack style="position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none"></canvas><div id=held><div id=heldItem></div><div id=arm></div></div>
+<div id=mcUI><div id=hotbar></div><button id=pauseBtn>⏸</button><button id=undoMini>↩️</button><button id=homeMini>🏠</button><div id=holdRing></div><canvas id=crack style="position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none"></canvas><div id=held><div id=heldItem></div><div id=arm></div></div>
 <div id=flyBox><button id=flyUp2>▲</button><button id=flyDown2>▼</button></div><div id=itemName></div></div>
 <section class=sheet id=s-inv hidden><div id=invWrap><div id=invTabs></div><div id=invMain><div class=invHead><b id=invTitle></b><button class="btn gray" data-close>✕</button></div><div id=invGrid></div><div class=invHint>아이템을 누르면 아래 고른 칸에 들어가요. 아래 칸을 눌러 바꿀 자리를 고르세요.</div><div id=invBar></div></div></div></section>
 <section class=sheet id=s-pause hidden><div class=pauseBox><h2>⏸ 일시정지</h2><button class=btn data-close>▶ 계속 짓기</button><button class="btn gray" id=pUndo>↩️ 되돌리기</button><button class=btn id=pExpand>🌱 땅 넓히기 (+20칸)</button><button class="btn gray" id=pExit>🏡 또리 정원으로 나가기</button><button class="btn red" id=pReset>건축 땅 처음으로 되돌리기</button><p class=info style="margin-top:14px;text-align:left">짧게 누르기: 놓기·사용<br>길게 누르기: 부수기 (누른 채 끌면 계속 부수기)<br>화면 밀기: 둘러보기 · 조이스틱: 걷기 · ▲▼: 날기</p></div></section>
@@ -444,10 +445,10 @@ else if(u||v){let x=cl(X+dt*(u*q-v*s),-9,9),z=cl(Z+dt*(u*s+v*q),-10,16),ok=(a,b)
 if(ok(x,Z))X=x;if(ok(X,z))Z=z;dirty=true}
 greet(t)
 if(dirty&&!g){paint();dirty=false}else if(dirty){g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.useProgram(p);bindMain(MAINBUF);g.uniform1f(g.getUniformLocation(p,'cyy'),CY);g.uniform1f(g.getUniformLocation(p,'scl'),1);g.uniform1f(g.getUniformLocation(p,'al'),1);g.uniform2f(g.getUniformLocation(p,'fg'),...(BUILD.on?[50,160]:[19,64]));g.uniform4f(g.getUniformLocation(p,'cam'),X,Z,A,B);g.uniform3f(g.getUniformLocation(p,'tint'),...SKY.tint);g.uniform3f(g.getUniformLocation(p,'fogc'),...SKY.fog);const uo=g.getUniformLocation(p,'off'),un=g.getUniformLocation(p,'nz');g.uniform1f(un,1);g.uniform4f(uo,0,0,0,0);g.drawArrays(g.TRIANGLES,0,cloudStart/6);
-g.uniform1f(un,.15);for(const k of [0,-80]){g.uniform4f(uo,cloudX+k,0,0,0);g.drawArrays(g.TRIANGLES,cloudStart/6,(dogStart-cloudStart)/6)}g.uniform1f(un,1);const DS=BUILD.on?.52:1,usc=g.getUniformLocation(p,'scl');g.uniform1f(usc,DS);g.uniform1f(un,.25);g.uniform4f(uo,dogX,dogY,dogZ,dogYaw);const ul=g.getUniformLocation(p,'loc');g.uniform3f(ul,0,0,0);g.drawArrays(g.TRIANGLES,dogStart/6,(headStart-dogStart)/6)
+g.uniform1f(un,.15);for(const k of [0,-80]){g.uniform4f(uo,cloudX+k,0,0,0);g.drawArrays(g.TRIANGLES,cloudStart/6,(dogStart-cloudStart)/6)}g.uniform1f(un,1);const DS=BUILD.on?.52:1,usc=g.getUniformLocation(p,'scl'),utd=g.getUniformLocation(p,'tint');g.uniform3f(utd,1,1,1);g.uniform1f(usc,DS);g.uniform1f(un,.25);g.uniform4f(uo,dogX,dogY,dogZ,dogYaw);const ul=g.getUniformLocation(p,'loc');g.uniform3f(ul,0,0,0);g.drawArrays(g.TRIANGLES,dogStart/6,(headStart-dogStart)/6)
 g.uniform3f(ul,...tailLoc);g.drawArrays(g.TRIANGLES,tailStart/6,(legStart-tailStart)/6)
 {const ur=g.getUniformLocation(p,'rl');const upt=g.getUniformLocation(p,'pt');g.uniform4f(uo,dogX+Math.sin(dogYaw)*HZ*DS,dogY+HP*DS,dogZ+Math.cos(dogYaw)*HZ*DS,dogYaw+headYaw);g.uniform3f(ul,...headLoc);g.uniform1f(ur,headRoll);g.uniform1f(upt,headPitch);g.drawArrays(g.TRIANGLES,headStart/6,(tailStart-headStart)/6);g.uniform1f(ur,0);g.uniform1f(upt,0);g.uniform4f(uo,dogX,dogY,dogZ,dogYaw)}
-for(let k=0;k<4;k++){g.uniform3f(ul,...legLoc[k]);g.drawArrays(g.TRIANGLES,(legStart+k*LEGF)/6,LEGF/6)}g.uniform3f(ul,0,0,0);g.uniform1f(usc,1);
+for(let k=0;k<4;k++){g.uniform3f(ul,...legLoc[k]);g.drawArrays(g.TRIANGLES,(legStart+k*LEGF)/6,LEGF/6)}g.uniform3f(ul,0,0,0);g.uniform1f(usc,1);g.uniform3f(utd,...SKY.tint);
 const ur=g.getUniformLocation(p,'rl');if(!bfly.gone){g.uniform1f(un,.15);g.uniform4f(uo,bfly.x,bfly.y,bfly.z,bfly.yaw)
 g.uniform1f(ur,0);g.drawArrays(g.TRIANGLES,bflyStart/6,BOX/6)
 const utn=g.getUniformLocation(p,'tint'),C1=bfly.c1||[1,.89,.29],C2=bfly.c2||[1,.79,.16],tw=c=>g.uniform3f(utn,SKY.tint[0]*c[0],SKY.tint[1]*c[1],SKY.tint[2]*c[2])
@@ -663,10 +664,12 @@ if(!$('viewer').hidden){closeViewer();return}
 if(anySheet()){closeSheets();return}
 if(BUILD.on){exitBuild();return}
 if(guard){guard=false;$('exitDlg').hidden=false}})
+$('homeMini').onclick=e=>{e.stopPropagation();goBack()}
 $('exitNo').onclick=()=>{$('exitDlg').hidden=true;guard=true;history.pushState({l:'home'},'')}
+$('exitBtn').onclick=e=>{e.stopPropagation();$('exitDlg').hidden=false;if(guard){guard=false;history.back()}}
 $('exitYes').onclick=()=>{$('exitDlg').hidden=true;stopMusic();$('byeText').textContent=dogName()+'야 다음에 또 만나 🐾';$('byeScr').hidden=false
  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
- setTimeout(()=>{try{window.close()}catch(e){}history.back()},1600)}
+ setTimeout(()=>{try{window.close()}catch(e){}history.back()},700)}
 /* 앱이 닫히지 않고 남아 있으면, 화면을 눌러 다시 시작 */
 $('byeScr').onclick=()=>{$('byeScr').hidden=true;guard=false;ensureGuard();if(LS.get('musicOn',true))gestureStart()}
 /* 전체 화면 버튼 (주소창 숨기기). 지원하지 않는 폰(아이폰 사파리)에서는 버튼을 숨김 */
