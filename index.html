@@ -1222,7 +1222,11 @@ function animalSound(k,vol=1){try{const a=ac||window.__ac;if(!a)return;if(a.stat
 /* 가로 화면: 전체화면 + 가로 고정 (안드로이드 크롬). 안 되면 가로로 돌리라고 안내 */
 async function goLandscape(){let ok=false;try{const el=document.documentElement;if(!document.fullscreenElement&&el.requestFullscreen)await el.requestFullscreen({navigationUI:'hide'});if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');ok=true}}catch(e){}
  if(!ok&&innerHeight>innerWidth&&BUILD.on)$('rotHint').hidden=false}
-function leaveLandscape(){try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}$('rotHint').hidden=true}
+async function leaveLandscape(){$('rotHint').hidden=true;let ok=false
+ try{if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('portrait');ok=true}}catch(e){}
+ if(!ok){try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}
+ const standalone=matchMedia('(display-mode: fullscreen),(display-mode: standalone)').matches
+ if(!standalone){try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}}
 addEventListener('resize',()=>{if(innerWidth>innerHeight)$('rotHint').hidden=true})
 function enterBuild(){if(!g)return toast('이 폰에서는 건축 모드를 쓸 수 없어요');if(BUILD.on||anySheet())return;setTimeout(goLandscape,0)
  BUILD.saved={X,Z,A,B,CY};BUILD.on=true;pushLayer('build');X=(LX0()+LX1())/2;Z=(LZ0()+LZ1())/2+14;CY=7;A=0;B=-.42;dirty=true
