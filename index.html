@@ -429,7 +429,7 @@ if(s<.5){dogZ=2.4;dogY=0;dogYaw=0;setLegs(0,0)}
 else if(s<3.96){const k=(s-.5)/3.46;dogZ=2.4+7.6*ease(k);const ph=(dogZ-2.4)/7.6*Math.PI*2*6,amp=Math.min(1,(k<.5?k:1-k)*8);setLegs(ph,amp);dogY=Math.abs(Math.sin(ph))*.035*amp;dogYaw=0}
 else if(s<5.96){dogZ=10;dogY=0;dogYaw*=.92;setLegs(0,0);const w=Math.abs(Math.sin((s-4.16)*Math.PI*2));if(s>4.16){legLoc[3][1]=.42*w;legLoc[3][2]=.22*w}}
 else{dogZ=10;dogY=0;setLegs(0,0);gDone=true}
-if(s>4.06&&bubble.hidden){bubble.textContent='안녕! 잘있었어? 💕';bubble.hidden=false;placeBubble();bubble.animate([{transform:'translate(-50%,-100%) scale(0)'},{transform:'translate(-50%,-100%) scale(1.15)'},{transform:'translate(-50%,-100%) scale(1)'}],{duration:450,easing:'ease-out'});sparkle();setTimeout(()=>bubble.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>{bubble.hidden=true;bubble.getAnimations().forEach(a=>a.cancel())},5000)}
+if(s>4.06&&bubble.hidden){bubble.textContent='안녕! 잘 있었어? 💕';bubble.hidden=false;placeBubble();bubble.animate([{transform:'translate(-50%,-100%) scale(0)'},{transform:'translate(-50%,-100%) scale(1.15)'},{transform:'translate(-50%,-100%) scale(1)'}],{duration:450,easing:'ease-out'});sparkle();setTimeout(()=>bubble.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>{bubble.hidden=true;bubble.getAnimations().forEach(a=>a.cancel())},5000)}
 dirty=true}
 let sayT=null
 function say(text,ms){bubble.getAnimations().forEach(a=>a.cancel());clearTimeout(sayT);bubble.textContent=text;bubble.hidden=false;placeBubble()
