@@ -4,7 +4,7 @@
 <meta name=mobile-web-app-capable content=yes>
 <meta name=apple-mobile-web-app-status-bar-style content=black-translucent>
 <meta name=apple-mobile-web-app-title content="또리">
-<meta name=theme-color content="#52aff6">
+<meta name=theme-color content="#52aff6"><style>html{background:#3a2a1c}</style>
 <link rel=apple-touch-icon id=icon>
 <link rel=manifest href=manifest.json>
 <title>또리</title>
@@ -1357,4 +1357,8 @@ applySel();renderHotbar();updateHeld()
 try{const ic=document.createElement('canvas');ic.width=ic.height=180;const x=ic.getContext('2d');x.fillStyle='#7ec850';x.fillRect(0,0,180,180);x.fillStyle='#fff';x.fillRect(40,45,100,95);x.fillStyle='#ebe4d6';x.fillRect(22,55,20,60);x.fillRect(138,55,20,60);x.fillStyle='#222';x.fillRect(62,78,14,16);x.fillRect(104,78,14,16);x.fillRect(82,102,16,11);x.fillStyle='#d33a3a';x.fillRect(40,140,100,14);$('icon').href=ic.toDataURL()}catch(e){}
 
 if(location.protocol=='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
+
+/* 폰 위쪽 시계줄 색을 지금 하늘 맨 위 색에 맞춤 (낮·노을·밤·날씨) */
+function updateBarColor(){try{const m=document.querySelector('meta[name=theme-color]'),bg=$('sky').style.background||'',c=(bg.match(/#[0-9a-f]{6}|rgb\([^)]*\)/i)||['#52aff6'])[0];if(m&&m.content!==c)m.content=c}catch(e){}}
+updateBarColor();setInterval(updateBarColor,2000)
 </script></body></html>
