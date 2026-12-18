@@ -6,6 +6,7 @@
 <meta name=apple-mobile-web-app-title content="또리">
 <meta name=theme-color content="#52aff6">
 <link rel=apple-touch-icon id=icon>
+<link rel=manifest href=manifest.json>
 <title>또리</title>
 <script>try{window.__ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});__ac.resume().catch(()=>{})}catch(e){}</script>
 <style>
@@ -1350,4 +1351,6 @@ applySel();renderHotbar();updateHeld()
 
 /* ===== 홈 화면 아이콘 ===== */
 try{const ic=document.createElement('canvas');ic.width=ic.height=180;const x=ic.getContext('2d');x.fillStyle='#7ec850';x.fillRect(0,0,180,180);x.fillStyle='#fff';x.fillRect(40,45,100,95);x.fillStyle='#ebe4d6';x.fillRect(22,55,20,60);x.fillRect(138,55,20,60);x.fillStyle='#222';x.fillRect(62,78,14,16);x.fillRect(104,78,14,16);x.fillRect(82,102,16,11);x.fillStyle='#d33a3a';x.fillRect(40,140,100,14);$('icon').href=ic.toDataURL()}catch(e){}
+
+if(location.protocol=='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
 </script></body></html>
