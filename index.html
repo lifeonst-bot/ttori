@@ -361,7 +361,7 @@ if(g){let buf=window.MAINBUF=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,buf);g
 ;['pos','col'].forEach((n,i)=>{let a=g.getAttribLocation(p,n);g.enableVertexAttribArray(a);g.vertexAttribPointer(a,3,g.FLOAT,false,24,i*12)})
 }
 let CY=1.65,bubble=document.getElementById('bubble'),X,Z,A,B,m=0,n=0,last=0,dirty=true,keys={},cl=(v,l,h)=>Math.max(l,Math.min(h,v))
-function reset(){X=A=0;Z=innerWidth<innerHeight?15:12;B=-.1;dirty=true}
+function reset(){X=A=0;Z=innerWidth<innerHeight?15:16.5;B=-.1;dirty=true}
 home.onclick=reset;reset()
 onresize=()=>{c.width=c.clientWidth*Math.min(devicePixelRatio,1.6);c.height=c.clientHeight*Math.min(devicePixelRatio,1.6);if(!g){dirty=true;return}g.viewport(0,0,c.width,c.height);let f=Math.max(1.05,Math.min(1.45,1.37*c.width/c.height));g.uniform2f(g.getUniformLocation(p,'f'),f*c.height/c.width,f);dirty=true};onresize()
 for(let el of [c,pad])el.onpointerdown=e=>{
