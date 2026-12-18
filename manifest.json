@@ -3,7 +3,7 @@
   "short_name": "또리",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "portrait",
   "background_color": "#52aff6",
   "theme_color": "#52aff6",
