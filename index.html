@@ -828,8 +828,15 @@ function candleCount(){let n=LS.get('candleCount',0);if(!n&&LS.get('candleLit',f
 const SKY={tint:[1,1,1],fog:[.77,.91,1],night:false}
 function hourNow(){const h=QS.get('hour');return h!=null?+h:new Date().getHours()+new Date().getMinutes()/60}
 const WX={kind:null,temp:null,place:'',at:0}
+/* 오늘 이 위치의 실제 해 뜨는/지는 시각 (시간 단위, 폰 시간대 기준) */
+function sunTimes(){try{const p=LS.get('lastPos',null)||{lat:35.163,lon:129.164},d=new Date(),N=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(N-1),R=Math.PI/180
+ const eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g))
+ const dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g)
+ const c=Math.cos(90.833*R)/(Math.cos(p.lat*R)*Math.cos(dec))-Math.tan(p.lat*R)*Math.tan(dec);if(c>1||c<-1)return {rise:6,set:18}
+ const ha=Math.acos(c)/R,off=-d.getTimezoneOffset()/60
+ return {rise:(720-4*(p.lon+ha)-eq)/60+off,set:(720-4*(p.lon-ha)-eq)/60+off}}catch(e){return {rise:6.5,set:18}}}
 function applySky(){const on=LS.get('autoSky',true),h=on?hourNow():12
-let mode='day';if(h>=19||h<5)mode='night';else if(h>=17||h<7)mode='dusk'
+const ST=sunTimes();let mode='day';if(h>=ST.set+.6||h<ST.rise-.6)mode='night';else if(h>=ST.set-.5||h<ST.rise+.5)mode='dusk'
 SKY.night=mode=='night';SKY.dark=mode!='day'
 if(mode=='day'){SKY.tint=[1,1,1];SKY.fog=[.77,.91,1];$('sky').style.background='linear-gradient(#52aff6,#c8efff 60%)'}
 if(mode=='dusk'){SKY.tint=[1,.86,.76];SKY.fog=[.98,.74,.6];$('sky').style.background='linear-gradient(#5b6bb8,#f49a7a 55%,#ffd29a)'}
@@ -1466,4 +1473,5 @@ function titleLights(){const box=$('xlights');if(!box)return;box.innerHTML='';if
  for(let i=0;i<=nx;i++){pts.push([i/nx*w,0]);pts.push([i/nx*w,h])}for(let j=1;j<ny;j++){pts.push([0,j/ny*h]);pts.push([w,j/ny*h])}
  pts.forEach(([x,y],k)=>{const e=document.createElement('i'),c=C[k%C.length];e.style.left=x+'px';e.style.top=y+'px';e.style.background=c;e.style.setProperty('--c',c);if((Math.round(x/gap)+Math.round(y/gap))%2)e.className='b';box.append(e)})}
 setTimeout(titleLights,300);addEventListener('resize',()=>setTimeout(titleLights,200));try{new ResizeObserver(()=>titleLights()).observe($('title'))}catch(e){}
+
 </script></body></html>
