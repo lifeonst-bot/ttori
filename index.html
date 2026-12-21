@@ -382,11 +382,11 @@ const xmasLightStart=data.length,XB=[[],[]]
  const bulb=(x,y,z)=>{XB[n%2].push([x,y,z,C[n%C.length]]);n++}
  for(const sgn of [-1,1])for(let i=0;i<8;i++)bulb(sgn*(4.2-i*.55),3.32+i*.36,1.8)
  for(let x=-1.5;x<=1.51;x+=.3)bulb(x,2.86,2.5)
- /* 트리 전구: 층마다 네모난 잎 가장자리에 딱 붙여서 줄지어 (아래 넓게 → 위 좁게) */
- for(let i=0;i<6;i++){const w=2.1-i*.33,h=w/2+.03,y=.5+i*.5+.12,n=Math.max(1,Math.round(w/.75))
-  for(let k=0;k<=n;k++){const t=-h+k/n*2*h,o=(k+i)%2?.0:.06
-   bulb(-4.3+t,y+o,2.7+h);bulb(-4.3+t,y+o,2.7-h);if(k>0&&k<n){bulb(-4.3+h,y+o,2.7+t);bulb(-4.3-h,y+o,2.7+t)}}
-  if(i<5){const n2=Math.max(2,Math.round(w/.9));for(let k=1;k<n2;k++){const t=-h+k/n2*2*h;bulb(-4.3+t,y+.26,2.7+h)}}}
+ /* 트리 전구: 줄전구를 사선(왼쪽 아래 → 오른쪽 위)으로 감은 모양 */
+ for(let i=0;i<6;i++){const w=2.1-i*.33,h=w/2+.03
+  for(const sub of [0,1,2]){const y=.5+i*.5+.08+sub*.16,yy=i*3+sub
+   for(let c=-3.6;c<=1.2;c+=.95){const u=c+yy*.16;if(Math.abs(u)<=h-.05)bulb(-4.3+u,y,2.7+h)
+    const v=-(c+.45)+yy*.16;if(Math.abs(v)<=h-.05)bulb(-4.3+h,y,2.7-v)}}}
  for(const sx of [-1.18,1.18])for(let z=2.6;z<=16.5;z+=.8)bulb(sx,.4-((Math.round(z*10/8))%2?.06:0),z)
  for(const grp of XB)for(const [x,y,z,c] of grp){const q=y<.5?.1:.15;box(x,y,z,q,q,q,c)}})()
 const xmasHalf=xmasLightStart+XB[0].length*216,xmasEnd=data.length
