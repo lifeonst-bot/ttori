@@ -381,7 +381,11 @@ const xmasLightStart=data.length,XB=[[],[]]
  const bulb=(x,y,z)=>{XB[n%2].push([x,y,z,C[n%C.length]]);n++}
  for(const sgn of [-1,1])for(let i=0;i<8;i++)bulb(sgn*(4.2-i*.55),3.32+i*.36,1.8)
  for(let x=-1.5;x<=1.51;x+=.3)bulb(x,2.86,2.5)
- for(let k=0;k<52;k++){const t=k/52,y=.6+t*2.8,r=(2.1-t*1.9)/2+.05,a=k*1.35;bulb(-4.3+Math.sin(a)*r,y,2.7+Math.cos(a)*r)}
+ /* 트리 전구: 층마다 네모난 잎 가장자리에 딱 붙여서 줄지어 (아래 넓게 → 위 좁게) */
+ for(let i=0;i<6;i++){const w=2.1-i*.33,h=w/2+.03,y=.5+i*.5+.12,n=Math.max(2,Math.round(w/.4))
+  for(let k=0;k<=n;k++){const t=-h+k/n*2*h,o=(k+i)%2?.0:.06
+   bulb(-4.3+t,y+o,2.7+h);bulb(-4.3+t,y+o,2.7-h);if(k>0&&k<n){bulb(-4.3+h,y+o,2.7+t);bulb(-4.3-h,y+o,2.7+t)}}
+  if(i<5){const n2=Math.max(2,Math.round(w/.45));for(let k=1;k<n2;k++){const t=-h+k/n2*2*h;bulb(-4.3+t,y+.26,2.7+h)}}}
  for(const sx of [-1.18,1.18])for(let z=2.6;z<=16.5;z+=.8)bulb(sx,.4-((Math.round(z*10/8))%2?.06:0),z)
  for(const grp of XB)for(const [x,y,z,c] of grp){const q=y<.5?.1:.15;box(x,y,z,q,q,q,c)}})()
 const xmasHalf=xmasLightStart+XB[0].length*216,xmasEnd=data.length
@@ -395,7 +399,7 @@ const kibbleEnd=data.length
 /* 공 */
 const ballStart=data.length;SHADE=[.9,1,.95,.86,.8,1.05]
 /* 둥근 노란 공: 크기가 다른 블록을 겹쳐 구에 가깝게 */
-{const r=.16,N=7,h=2*r/N;for(let k=0;k<N;k++){const yc=-r+h*(k+.5),w=2*Math.sqrt(Math.max(0,r*r-yc*yc))*1.05;box(0,-r+h*k,0,w,h+.002,w*.62,'ffd83a');box(0,-r+h*k,0,w*.62,h+.002,w,'ffd83a');box(0,-r+h*k,0,w*.86,h+.002,w*.86,'ffd83a')}}
+{const r=.16,N=7,h=2*r/N;for(let k=0;k<N;k++){const yc=-r+h*(k+.5),w=2*Math.sqrt(Math.max(0,r*r-yc*yc))*1.05;box(0,-r+h*k,0,w,h+.002,w*.62,'ffe640');box(0,-r+h*k,0,w*.62,h+.002,w,'ffe640');box(0,-r+h*k,0,w*.86,h+.002,w*.86,'ffe640')}}
 SHADE=[.69,.91,.76,.62,.55,1.08]
 const ballEnd=data.length
 if(g){let buf=window.MAINBUF=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array(data),g.STATIC_DRAW)
@@ -659,7 +663,7 @@ const LUL=[[72,2],[69,1],[72,3], [77,2],[76,1],[74,3], [72,2],[74,1],[72,2],[70,
            [69,2],[70,1],[72,2],[74,1], [72,2],[70,1],[69,3], [67,2],[69,1],[70,2],[67,1], [65,6]]
 const LCH=[[53,57,60],[53,57,60],[48,52,55],[53,57,60],[48,52,58],[53,57,60],[48,52,58],[53,57,60]]
 /* 크리스마스 캐럴 (모두 저작권이 끝난 옛 노래, 기억 기반 편곡). 단위: 8분음표 1칸 */
-const C_=[48,52,55],F_=[53,57,60],G_=[43,47,50],D_=[50,54,57],A_=[45,48,52]
+const C_=[48,52,55],F_=[53,57,60],G_=[43,47,50],D_=[50,54,57],A_=[45,48,52],E_=[40,44,47]
 const SONGS={
  lullaby:{n:LUL,ch:LCH,bar:6,sp:.4},
  jingle:{n:[[76,2],[76,2],[76,4],[76,2],[76,2],[76,4],[76,2],[79,2],[72,3],[74,1],[76,8],[77,2],[77,2],[77,3],[77,1],[77,2],[76,2],[76,2],[76,1],[76,1],[76,2],[74,2],[74,2],[76,2],[74,4],[79,4],
@@ -667,7 +671,18 @@ const SONGS={
   ch:[C_,C_,C_,C_,F_,C_,G_,G_,C_,C_,C_,C_,F_,C_,G_,C_],bar:8,sp:.22},
  silent:{n:[[67,3],[69,1],[67,2],[64,6],[67,3],[69,1],[67,2],[64,6],[74,4],[74,2],[71,6],[72,4],[72,2],[67,6],[69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],
   [69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],[74,4],[74,2],[77,3],[74,1],[71,2],[72,6],[76,6],[72,3],[67,1],[64,2],[67,3],[65,1],[62,2],[60,12]],
-  ch:[C_,C_,C_,C_,G_,G_,C_,C_,F_,F_,C_,C_,F_,F_,C_,C_,G_,G_,C_,C_,C_,G_,C_,C_],bar:6,sp:.3},
+  ch:[C_,C_,C_,C_,G_,G_,C_,C_,F_,F_,C_,C_,F_,F_,C_,C_,G_,G_,C_,C_,C_,G_,C_,C_],bar:6,sp:.4,v:.26},
+ noel:{n:[[0,4],[76,1],[74,1],
+  [72,3],[74,1],[76,1],[77,1],[79,4],[81,1],[83,1],[84,2],[83,2],[81,2],[79,4],[81,1],[83,1],[84,2],[83,2],[81,2],[79,2],[81,2],[83,2],[84,2],[79,2],[77,2],[76,4],[76,1],[74,1],
+  [72,3],[74,1],[76,1],[77,1],[79,4],[81,1],[83,1],[84,2],[83,2],[81,2],[79,4],[81,1],[83,1],[84,2],[83,2],[81,2],[79,2],[81,2],[83,2],[84,2],[79,2],[77,2],[76,4],[76,1],[74,1],
+  [72,3],[74,1],[76,1],[77,1],[79,4],[84,1],[83,1],[81,4],[81,2],[79,6],[84,2],[83,2],[81,2],[79,2],[81,2],[83,2],[84,2],[79,2],[77,2],[76,6]],
+  ch:[C_,C_,C_,F_,C_,F_,G_,C_,C_,C_,C_,F_,C_,F_,G_,C_,C_,C_,C_,F_,C_,F_,G_,C_,C_],bar:6,sp:.32,v:.26},
+ green:{n:[[0,4],[69,2],
+  [72,4],[74,2],[76,3],[77,1],[76,2],[74,4],[71,2],[67,3],[69,1],[71,2],[72,4],[69,2],[69,3],[68,1],[69,2],[71,4],[68,2],[64,4],[69,2],
+  [72,4],[74,2],[76,3],[77,1],[76,2],[74,4],[71,2],[67,3],[69,1],[71,2],[72,3],[71,1],[69,2],[68,3],[66,1],[68,2],[69,6],
+  [79,6],[79,3],[78,1],[76,2],[74,4],[71,2],[67,3],[69,1],[71,2],[72,4],[69,2],[69,3],[68,1],[69,2],[71,4],[68,2],[64,6],
+  [79,6],[79,3],[78,1],[76,2],[74,4],[71,2],[67,3],[69,1],[71,2],[72,3],[71,1],[69,2],[68,3],[66,1],[68,2],[69,6]],
+  ch:[A_,A_,C_,G_,E_,A_,A_,E_,E_,A_,C_,G_,E_,A_,E_,A_,C_,C_,G_,E_,A_,A_,E_,E_,C_,C_,G_,E_,A_,E_,A_],bar:6,sp:.32,v:.26},
  wish:{n:[[0,4],[67,2],[72,2],[72,1],[74,1],[72,1],[71,1],[69,2],[69,2],[69,2],[74,2],[74,1],[76,1],[74,1],[72,1],[71,2],[67,2],[67,2],[76,2],[76,1],[77,1],[76,1],[74,1],[72,2],[69,2],[67,1],[67,1],[69,2],[74,2],[71,2],[72,6]],
   ch:[G_,C_,F_,D_,G_,A_,F_,G_,C_],bar:6,sp:.26},
  deck:{n:[[79,3],[77,1],[76,2],[74,2],[72,2],[74,2],[76,2],[72,2],[74,1],[76,1],[77,1],[74,1],[76,3],[74,1],[72,2],[71,2],[72,4],
@@ -675,7 +690,7 @@ const SONGS={
   ch:[C_,C_,G_,C_,C_,C_,G_,C_],bar:8,sp:.24}}
 const isXmasNow=()=>{const q=new URLSearchParams(location.search).get('xmas');if(q)return q=='1';const d=new Date(),m=d.getMonth()+1;return m==12||(m==1&&d.getDate()<=6)}
 let SONG=null,EV=[],LEN=48,REST=12,lastSong=''
-function pickSong(){const pool=isXmasNow()?['jingle','silent','wish','deck']:['lullaby'];let k=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1&&k==lastSong)k=pool[(pool.indexOf(k)+1)%pool.length];lastSong=k;SONG=SONGS[k];EV=[];let st=0;for(const [n,d] of SONG.n){if(n)EV.push([st,n,d]);st+=d}LEN=Math.ceil(st/SONG.bar)*SONG.bar;REST=SONG.bar*2}
+function pickSong(){const pool=isXmasNow()?['silent','noel','green']:['lullaby'];let k=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1&&k==lastSong)k=pool[(pool.indexOf(k)+1)%pool.length];lastSong=k;SONG=SONGS[k];EV=[];let st=0;for(const [n,d] of SONG.n){if(n)EV.push([st,n,d]);st+=d}LEN=Math.ceil(st/SONG.bar)*SONG.bar;REST=SONG.bar*2}
 pickSong()
 const hz=n=>440*Math.pow(2,(n-69)/12)
 let bus=null
@@ -683,7 +698,7 @@ function impulse(){const len=ac.sampleRate*2,b=ac.createBuffer(2,len,ac.sampleRa
 /* 피아노 소리: 망치로 치는 듯한 빠른 시작 + 배음 + 서서히 사라짐 */
 function mbox(n,t,vol,len){for(const [type,mul,v] of [['triangle',1,1],['sine',2,.4],['sine',3,.15],['sine',4,.06]]){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(n)*mul*(1+(mul-1)*.0008);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+.005);g.gain.exponentialRampToValueAtTime(vol*v*.35,t+.25);g.gain.exponentialRampToValueAtTime(.0005,t+len/(mul>2?2:1));o.connect(g).connect(bus);o.start(t);o.stop(t+len+.05)}}
 function schedule(){while(nextT<ac.currentTime+.8){if(beat>=LEN+REST){beat=0;pickSong()}const step=beat,B=SONG.bar,sp=SONG.sp
-if(step<LEN){for(const [st,n,d] of EV)if(st==step)mbox(n,nextT,.34,Math.max(1.4,d*sp*2))
+if(step<LEN){for(const [st,n,d] of EV)if(st==step)mbox(n,nextT,SONG.v||.34,Math.max(1.6,d*sp*2.2))
 const ch=SONG.ch[Math.floor(step/B)]||SONG.ch[SONG.ch.length-1],q=Math.round(B/3);if(step%B==0)mbox(ch[0],nextT,.16,2.2);if(step%B==q)mbox(ch[1],nextT,.09,1.2);if(step%B==q*2)mbox(ch[2],nextT,.09,1.2)}
 nextT+=sp;beat++}}
 function musicVol(){return LS.get('musicVol2',85)/100*.84}
@@ -860,7 +875,7 @@ if(isXmas()){g.uniform3f(ut,...SKY.tint);g.uniform1f(un,.3);g.drawArrays(g.TRIAN
  g.uniform3f(ut,...(blink?off:on));g.drawArrays(g.TRIANGLES,xmasHalf/6,(xmasEnd-xmasHalf)/6)}
 const nc=candleCount();if(nc){g.uniform3f(ut,...SKY.tint);g.uniform1f(un,.3);for(let i=0;i<nc;i++){g.drawArrays(g.TRIANGLES,(candleStart+i*CANDLE)/6,216/6);g.uniform3f(ut,1.2,1.15,1);g.drawArrays(g.TRIANGLES,(candleStart+i*CANDLE+216)/6,216/6);g.uniform3f(ut,...SKY.tint)}}
 g.uniform3f(ut,...SKY.tint);g.uniform1f(un,.6);g.uniform4f(uo,0,-.13+Math.min(10,snacks())*.013,0,0);g.drawArrays(g.TRIANGLES,kibbleStart/6,(kibbleEnd-kibbleStart)/6)
-const bp=mouthBall()||ballPos;if(bp){g.uniform1f(un,.2);g.uniform4f(uo,...bp,0);g.drawArrays(g.TRIANGLES,ballStart/6,(ballEnd-ballStart)/6)}
+const bp=mouthBall()||ballPos;if(bp){g.uniform1f(un,.2);g.uniform3f(ut,1.08,1.05,.95);g.uniform4f(uo,...bp,0);g.drawArrays(g.TRIANGLES,ballStart/6,(ballEnd-ballStart)/6)}
 g.uniform3f(ut,...SKY.tint);g.uniform4f(uo,0,0,0,0);g.uniform1f(un,1)}
 
 /* ---- 집 안: 액자 갤러리 + TV ---- */
