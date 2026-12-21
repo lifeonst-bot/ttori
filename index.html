@@ -381,7 +381,7 @@ const xmasLightStart=data.length,XB=[[],[]]
  const bulb=(x,y,z)=>{XB[n%2].push([x,y,z,C[n%C.length]]);n++}
  for(const sgn of [-1,1])for(let i=0;i<8;i++)bulb(sgn*(4.2-i*.55),3.32+i*.36,1.8)
  for(let x=-1.5;x<=1.51;x+=.3)bulb(x,2.86,2.5)
- for(let k=0;k<26;k++){const t=k/26,y=.6+t*2.8,r=(2.1-t*1.9)/2+.05,a=k*1.35;bulb(-4.3+Math.sin(a)*r,y,2.7+Math.cos(a)*r)}
+ for(let k=0;k<52;k++){const t=k/52,y=.6+t*2.8,r=(2.1-t*1.9)/2+.05,a=k*1.35;bulb(-4.3+Math.sin(a)*r,y,2.7+Math.cos(a)*r)}
  for(const sx of [-1.18,1.18])for(let z=2.6;z<=16.5;z+=.8)bulb(sx,.4-((Math.round(z*10/8))%2?.06:0),z)
  for(const grp of XB)for(const [x,y,z,c] of grp){const q=y<.5?.1:.15;box(x,y,z,q,q,q,c)}})()
 const xmasHalf=xmasLightStart+XB[0].length*216,xmasEnd=data.length
