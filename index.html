@@ -1674,8 +1674,40 @@ for(const [x,z,w,d,c] of [[-275,20,5,11,'8fb3dc'],[-268,35,16,3.5,'f3f3ef'],[-27
  /* 바다 쪽 난간 */
  const E=[[-40.4,-13],[-15,13.3],[-7,18.3],[7.6,18.3],[15.6,13.3],[39.6,-13]];for(let e=0;e+1<E.length;e++){const [x0,z0]=E[e],[x1,z1]=E[e+1],l=Math.hypot(x1-x0,z1-z0),yaw=Math.atan2(x1-x0,z1-z0),n=Math.round(l/2.2)
   for(let i=0;i<=n;i++)box3(x0+(x1-x0)*i/n,0,z0+(z1-z0)*i/n,.09,1.1,.09,'aeb3b5');for(const y of [.35,.7,1.05])ob((x0+x1)/2,(z0+z1)/2,yaw)(0,y,0,.06,.06,l,'c3c7c8')}}
-/* 분수대 */
-prism(NG(171,-65,12.4,20),0,.9,'4f8a3d');prism(NG(171,-65,11,20),0,1.2,'dcd9cf',255,'e8e6de');prism(NG(171,-65,9.6,20),1.2,1.25,'8fc4d6');for(const s of [-1,1])prism(NG(171+s*3,-65,2.4,10,0,3.6),1.2,3.4,'cfccc2',255,null,NG(171+s*1,-65,.7,10));disc(1,171,-65,12.4,blk)
+/* 돛 모양 돌 조형물 (둥근 화단 가운데). 바다 쪽으로 기운 뾰족한 끝에서 등줄기가 내려와 양옆으로 말려 나감 */
+{const sd0=sd,mx=171,mz=-65,Y=.35,L3=[.42,.78,.46],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+ const quad=(a,b,c,d,col,hint,up)=>{const u=sub(c,a),v=sub(d,b);let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...n)||1;n=n.map(k=>k/l);if(n[0]*hint[0]+n[1]*hint[1]+n[2]*hint[2]<0)n=n.map(k=>-k);const s=.74+.36*Math.max(0,n[0]*L3[0]+n[1]*L3[1]+n[2]*L3[2]),P=[a,b,c,d].map(p=>[mx+p[0]+n[0]*up,Y+p[1]+n[1]*up,mz+p[2]+n[2]*up]);Q(cur,...P,hex(col),s,255)}
+ const ST=['c3c3bb','b9bab3','cbcac2','afb1ab','bdbcb2','c6c4b8','a9aca8'],JT='85878400'.slice(0,6)
+ /* 돌판 한 장: 어두운 줄눈 위에 조금 작은 판 */
+ const slab=(a,b,c,d,hint,dk=0)=>{quad(a,b,c,d,JT,hint,0);const m=[0,1,2].map(i=>(a[i]+b[i]+c[i]+d[i])/4),k=.03,f=p=>{const w=sub(m,p),l=Math.hypot(...w)||1;return mix(p,m,Math.min(.3,k/l*1.4))};quad(f(a),f(b),f(c),f(d),dk?['9b9e9a','a5a7a1','92968f'][rnd()*3|0]:pick1(ST),hint,.035)}
+ const spl=P=>t=>{const u=Math.min(.9999,Math.max(0,t))*(P.length-1),i=Math.floor(u),f=u-i,p=k=>P[Math.max(0,Math.min(P.length-1,k))],[a,b,c,d]=[p(i-1),p(i),p(i+1),p(i+2)];return [0,1,2].map(j=>.5*(2*b[j]+(c[j]-a[j])*f+(2*a[j]-5*b[j]+4*c[j]-d[j])*f*f+(3*b[j]-a[j]-3*c[j]+d[j])*f*f*f))}
+ const IN=spl([[.32,13.4,6.7],[.5,10.7,3.9],[.62,8.2,1.2],[.9,6.5,-1.3],[1.8,5.4,-3],[3.3,4.7,-3.7],[4.8,4.1,-2.7],[5.6,3.3,-.7],[5.9,2.5,1.7],[5.9,1.9,4.4],[5.5,1.5,6.5]])
+ const OUT=spl([[0,13.85,6.9],[0,11.2,3.7],[0,8.8,.9],[0,7.1,-2.1],[1.5,5.8,-5.1],[4.2,4.9,-6.4],[6.9,4.1,-5.1],[8.1,3.2,-1.7],[8.3,2.4,1.6],[7.7,1.85,4.7],[6.3,1.5,6.9]])
+ const lip=t=>.14+1.05*Math.max(0,Math.min(1,(t-.12)/.3))*Math.min(1,(1-t)*2.6),LOW=t=>{const b=IN(t);return [b[0],Math.max(1.37,b[1]-lip(t)),b[2]]}
+ const N=40,EDGE=t=>[0,13.4-12.05*t,6.95-3.3*t]
+ for(const s of [-1,1]){const M=p=>[p[0]*s,p[1],p[2]],B=t=>{const a=IN(t),b=OUT(t),m=mix(a,b,.5);m[1]+=.16;return [a,m,b]}
+  /* 오목한 앞면: 앞 모서리에서 곧게 내려오다 바닥 쪽으로 휘어짐 */
+  const F=(t,w)=>{const a=EDGE(t),b=LOW(t),c=[b[0]*.3,a[1]*.3+b[1]*.7-.9*Math.sin(t*3.1),a[2]*.45+b[2]*.55],q=[0,1,2].map(i=>a[i]*(1-w)*(1-w)+2*c[i]*w*(1-w)+b[i]*w*w);q[1]=Math.max(1.37,q[1]);return q}
+  for(let i=0;i<20;i++)for(let j=0;j<6;j++){const t0=i/20,t1=(i+1)/20,w0=j/6,w1=(j+1)/6;slab(M(F(t0,w0)),M(F(t1,w0)),M(F(t1,w1)),M(F(t0,w1)),[s,.4,.5],(i*7+j*5)%3!=0)}
+  for(let i=0;i<N;i++){const p=B(i/N),q=B((i+1)/N);slab(M(p[0]),M(q[0]),M(q[1]),M(p[1]),[0,1,0]);slab(M(p[1]),M(q[1]),M(q[2]),M(p[2]),[0,1,0])
+   /* 안쪽 턱과 바깥 벽 */
+   const dn=(k,y)=>[k[0],k[1]-y,k[2]];quad(M(p[0]),M(q[0]),M(LOW((i+1)/N)),M(LOW(i/N)),i%2?'8a8d88':'93968f',[-s,.1,0],0)
+   if((i+.5)/N>.29){const g=k=>{const r=Math.hypot(k[0],k[2])||1,e=Math.min(9.1/r,1.05);return [k[0]*e,1.34,k[2]*e]},h=(u,v)=>mix(u,g(u),v),n=[p[2][0]*s,0,p[2][2]-.5];for(let v=0;v<3;v++)slab(M(h(p[2],v/3)),M(h(q[2],v/3)),M(h(q[2],(v+1)/3)),M(h(p[2],(v+1)/3)),n,v==2)}}
+  {const a=IN(1),b=OUT(1);quad(M(a),M(b),M([b[0],1.3,b[2]]),M([a[0],1.3,a[2]]),'a5a7a1',[0,0,1],0)}}
+ /* 꼭대기 침 */
+ box3(mx,Y+13.6,mz+6.8,.07,1.5,.07,'5d6163');box3(mx,Y+14.6,mz+6.8,.34,.05,.05,'5d6163')
+ /* 비스듬한 돌 받침 */
+ prism(NG(mx,mz,10.7,48),0,1.62,'c9c9c2',255,'c6c6be',NG(mx,mz,9.5,48));for(let i=0;i<48;i++){const a=i/48*6.2832,b=(i+.93)/48*6.2832,p=(r,y,t)=>[Math.cos(t)*r,y-Y,Math.sin(t)*r];for(const [y0,y1] of [[.75,1.18],[1.22,1.62]]){const R=y=>10.7-1.2*y/1.62;quad(p(R(y0),y0,a),p(R(y0),y0,b),p(R(y1),y1,b),p(R(y1),y1,a),pick1(ST),[Math.cos(a),.5,Math.sin(a)],.03)}}
+ for(let x=-9;x<9;x+=1.5)for(let z=-9;z<9;z+=1.5)if(Math.max(...[[0,0],[1.5,0],[0,1.5],[1.5,1.5]].map(([a,b])=>Math.hypot(x+a,z+b)))<9.4)quad([x+.04,1.3,z+.04],[x+1.46,1.3,z+.04],[x+1.46,1.3,z+1.46],[x+.04,1.3,z+1.46],pick1(ST),[0,1,0],0)
+ /* 앞쪽 짙은 돌바닥 (위성사진의 나뭇잎 모양) */
+ {const P=[];for(let i=0;i<=12;i++){const a=.98+i/12*1.18;P.push([Math.cos(a)*9.2,Math.sin(a)*9.2])}P.push([-3.7,4.6],[-1.2,2],[1.2,2],[3.7,4.6]);const col=hex('6f8580');for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];for(const q of [[0,6],a,b])V(cur,mx+q[0],1.69,mz+q[1],col,.96+.06*(i%2),255)}}
+ /* 울타리 화단과 경계석 */
+ prism(NG(mx,mz,12.75,48),0,.3,'b9b7b0',255,'c9c7c0');prism(NG(mx,mz,12.35,48),.3,.95,'3d5a2a',255,'4a6b33');for(let i=0;i<110;i++){const a=rnd()*6.283,r=10.9+rnd()*1.2,w=.35+rnd()*.5;ob(mx+Math.cos(a)*r,mz+Math.sin(a)*r,-a)(0,.88,0,w,.12+rnd()*.12,w,pick1(['476a31','3f5f2b','54763a','4a6b33']))}
+ /* 기둥과 늘어진 쇠사슬 */
+ {const n=30,r=12;for(let i=0;i<n;i++){const a=i/n*6.2832,b=(i+1)/n*6.2832,x=mx+Math.cos(a)*r,z=mz+Math.sin(a)*r;prism(NG(x,z,.12,8),.8,1.5,'b8b6ae',255,'d2d0c8');const p=t=>[mx+Math.cos(a+(b-a)*t)*r,1.42-Math.sin(t*Math.PI)*.24,mz+Math.sin(a+(b-a)*t)*r];for(let k=0;k<6;k++){const u=p(k/6),v=p((k+1)/6);Q(cur,[u[0],u[1]-.035,u[2]],[v[0],v[1]-.035,v[2]],[v[0],v[1]+.035,v[2]],[u[0],u[1]+.035,u[2]],hex(k%2?'dcdcd8':'c4c6c4'),1,255)}}}
+ /* 둥글게 깐 벽돌 길 */
+ for(const [r0,r1,c1,c2] of [[12.75,14,'8b7469','846d63'],[14,14.18,'b3a193','b3a193'],[14.18,15.6,'87716a','7f6961'],[15.6,15.78,'b3a193','b3a193'],[15.78,17.2,'8b7469','826c62'],[17.2,17.5,'a59488','a59488']])for(let i=0;i<72;i++){const a=i/72*6.2832,b=(i+1)/72*6.2832,m=(a+b)/2,R=(r0+r1)/2,gd=grid[at(Math.floor(mx+Math.cos(m)*R),Math.floor(mz+Math.sin(m)*R))];if(gd!=grid[at(171,-50)])continue;const p=(t,r)=>[mx+Math.cos(t)*r,mz+Math.sin(t)*r];D([p(a,r0),p(a,r1),p(b,r1),p(b,r0)],i%2?c1:c2)}
+ disc(1,mx,mz,12.6,blk);sd=sd0}
 /* ---- 바깥 풍경: 마린시티, 아파트, 광안대로 ---- */
 const tower=(P,y,c,t,f=128)=>prism(P,0,y,c,f,t)
 {const sail=(x,z,r,h,dir,cuts)=>{let P=NG(x,z,r*.72,16,.4,r);prism(P,0,h*.72,'6f93ad',128);for(let i=0;i<cuts;i++){const k=(i+1)/cuts,k0=i/cuts,w=Math.sqrt(1-k*k*.97),sz=z+dir*r*(1-w)*.95;const P2=NG(x,sz,r*.72*(.35+.65*w),16,.4,r*w+.6);prism(P,h*(.72+.28*k0),h*(.72+.28*k),'6f93ad',128,'a8d5bf',P2);P=P2}}
