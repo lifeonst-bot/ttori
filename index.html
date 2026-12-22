@@ -2256,7 +2256,7 @@ addEventListener('keydown',e=>{if(WALK.on&&!chaseHold()&&!e.repeat&&/^Key[WASD]$
 function playPose(T,dts){const D=WK.D,d=PLAY.d,s=Math.sin(d.ph),a=d.am||0,gl=d.gal;D.x=d.x;D.z=d.z;D.yaw=d.yaw;D.ph=d.ph;D.still=T
  for(let k=0;k<4;k++){const fr=k%2,f=gl>.5?d.ph+(fr?0:2.4)+(k>1?.35:0):d.ph+((k==1||k==2)?0:Math.PI);legLoc[k][0]=0;legLoc[k][1]=Math.max(0,Math.cos(f))*(.15+.1*gl)*a;legLoc[k][2]=Math.sin(f)*(.2+.16*gl)*a}
  if(d.lift){legLoc[2][0]=.32*d.lift;legLoc[2][1]=.42*d.lift;legLoc[2][2]=-.05}
- dogY=Math.abs(s)*(.03+.15*gl)*a+(d.jy||0);headYaw=d.hy;headPitch=Math.max(d.m=='howl'?-.85:-.1,d.hp);headRoll=0;headLoc[0]=headLoc[1]=headLoc[2]=0;tailLoc[0]=Math.sin(d.wag)*.17;dogX=D.x;dogZ=D.z;dogYaw=D.yaw}
+ dogY=Math.abs(s)*(.03+.15*gl)*a+(d.jy||0);headYaw=d.hy;headPitch=Math.max(d.m=='howl'?-.85:-.1,d.hp);headRoll=0;headLoc[0]=headLoc[1]=headLoc[2]=0;tailLoc[0]=Math.sin(d.wag)*.17;if(d.m=='pat'&&MPT.ph==2)headPitch=-.16+Math.sin(T*7)*.04;dogX=D.x;dogZ=D.z;dogYaw=D.yaw}
 /* ---- 검은 고양이 쫓기: 고양이가 놀이공간으로 달아나고 또리가 저절로 따라감 ---- */
 const chaseHold=()=>CHASE.on||performance.now()-CHASE.end<1000
 const CHASE={end:-9999,on:false,cat:null,P:null,s:0,v:0}
@@ -2277,17 +2277,27 @@ function manGoal(h){const W=WK.w;for(let i=0;i<24;i++){const a=Math.atan2((h.z-P
 function manTo(h,x,z,v,dt){const W=WK.w,dx=x-h.x,dz=z-h.z,l=Math.hypot(dx,dz);if(l<.05)return l;let ux=dx/l,uz=dz/l;for(const o of PALS.men)if(o!=h&&o!=h.mate){const a=h.x-o.x,b=h.z-o.z,r=Math.hypot(a,b);if(r<1.2&&r>.01){ux+=a/r*(1.2-r);uz+=b/r*(1.2-r)}}const n=Math.hypot(ux,uz)||1,s=Math.min(l,v*dt);ux/=n;uz/=n
  const ok=(a,b)=>W.walk(a+.25,b)&&W.walk(a-.25,b)&&W.walk(a,b+.25)&&W.walk(a,b-.25);let nx=h.x+ux*s,nz=h.z+uz*s;if(!ok(nx,nz)&&ok(h.x,h.z)){if(ok(nx,h.z))nz=h.z;else if(ok(h.x,nz))nx=h.x;else{h.stuck=(h.stuck||0)+dt;nx=h.x;nz=h.z}}h.x=nx;h.z=nz;h.yaw+=angd(Math.atan2(ux,uz)-h.yaw)*Math.min(1,dt*5);h.am+=(1-h.am)*Math.min(1,dt*5);h.ph+=v*dt*2.5/h.k;return l}
 function manFree(h){if(h.mate){const o=h.mate;h.mate=null;o.mate=null;o.m='watch';o.t=1+PR()*2}h.m='watch';h.t=1.5+PR()*3}
-function menStep(T,dt){const D=PALS.dogs,blow=FUN.blow>0?PALS.men[3]:null;for(const h of PALS.men){h.t-=dt;let am=0;if(h==blow&&h.m!='watch')manFree(h)
+/* ---- 또리가 가까이 오면 놀이터 사람들도 다가와 "아이 귀여워" 하고 쓰다듬어 줌 ---- */
+const MPT={h:null,d:null,ph:0,t:0,next:0}
+function mptEnd(T){const h=MPT.h,d=MPT.d;MPT.h=MPT.d=null;MPT.ph=0;MPT.next=T+(PLAY.on?7+PR()*5:4);if(h){h.cool=T+45;if(h.m=='pat'){h.m='watch';h.t=1.5+PR()*2.5;h.stuck=0}}if(d&&d.m=='pat'){d.m='idle';d.t=.35;d.hopT=T}}
+function mptStep(T,dt){const K=WK.D,d=PLAY.on?PLAY.d:null;if(!MPT.h){if(T<MPT.next||PAT.h||HI.L.length||MG.on||CHASE.on||LP.on||FUN.tr.on||PUP.hw>0||WBALL.on||(SANTA.ph>0&&SANTA.ph<9)||(d&&!['idle','go','run','nose'].includes(d.m)))return;let b=null,bs=3.8+Math.min(4.5,(T-MPT.next)*.5);for(const h of PALS.men){if(h.mate||(h.m!='watch'&&h.m!='walk')||(h.i==3&&FUN.blow>0)||T<(h.cool||0))continue;const r=Math.hypot(h.x-K.x,h.z-K.z);if(r<bs){bs=r;b=h}}if(!b)return
+  MPT.h=b;MPT.ph=1;MPT.t=0;b.m='pat';b.t=99;b.stuck=0;if(d){funFree(d);d.hold=null;d.o=null;d.m='pat';d.t=12;d.v=0;MPT.d=d;for(const o of PALS.dogs)if(o.o==d){o.o=null;o.m='idle';o.t=.4}}return}
+ if(d&&!MPT.d){MPT.d=d;funFree(d);d.o=null;d.m='pat';d.t=12;d.v=0}
+ const h=MPT.h,r=Math.hypot(h.x-K.x,h.z-K.z),kid=h.pose=='kid',near=1.06*Math.max(.86,h.k);MPT.t+=dt;if(h.m!='pat'||MG.on||CHASE.on||LP.on||(MPT.d&&(MPT.d!=d||d.m!='pat')&&PLAY.on)||r>10)return mptEnd(T)
+ if(MPT.ph==1){if(MPT.t>6||h.stuck>1.2)return mptEnd(T);if(r>near+.08){const u=(h.x-K.x)/r,w=(h.z-K.z)/r;manTo(h,K.x+u*near,K.z+w*near,kid?2.3:1.8,dt);h.go=1}else if(MPT.d||T-K.still>.25||!(Math.abs(m)+Math.abs(n)>.05)){MPT.ph=2;MPT.t=0;say(['아이 귀여워~ 💕','안녕! 아이 귀여워 😊','아이 귀여워! '+dogName()+' 안녕~ 👋'][PR()*3|0],2800,h)}}
+ else{h.yaw+=angd(Math.atan2(K.x-h.x,K.z-h.z)-h.yaw)*Math.min(1,dt*8);K.patT=T;if(MPT.t>4||r>2)mptEnd(T)}}
+function menStep(T,dt){mptStep(T,dt);const D=PALS.dogs,blow=FUN.blow>0?PALS.men[3]:null;for(const h of PALS.men){h.t-=dt;let am=0;h.kid=h.pose=='kid';h.lean=(h.lean||0)+((MPT.h==h&&MPT.ph==2?1:0)-(h.lean||0))*Math.min(1,dt*5);if(h==blow&&h.m!='watch')manFree(h)
  if(h.m=='walk'){if(manTo(h,h.gx,h.gz,(h.pose=='kid'?1.25:.85)*(h.pose=='back'?.85:1),dt)<.25||h.t<0||h.stuck>.5){h.stuck=0;h.m='watch';h.t=1.5+PR()*3.5}am=1}
  else if(h.m=='meet'){const o=h.mate;if(!o||h.t<0||h.stuck>1.2){h.stuck=0;manFree(h)}else{const dx=o.x-h.x,dz=o.z-h.z,l=Math.hypot(dx,dz);if(l>1.3){manTo(h,o.x-dx/l*1.2,o.z-dz/l*1.2,1,dt);am=1}else{h.m=o.m='talk';h.t=o.t=13.5;h.tk=o.tk=0;const pl=CHAT.P.filter(p=>!(h.pose=='kid'||o.pose=='kid')||!/커피/.test(p[0])),a=pl[PR()*pl.length|0];let b=a;while(b==a)b=pl[PR()*pl.length|0];h.ln=[a[0],b[1]];o.ln=[a[1],b[0]];h.first=1;o.first=0}}}
  else if(h.m=='mg'){}
+ else if(h.m=='pat'){if(h.go){am=1;h.go=0}if(MPT.h!=h){h.m='watch';h.t=1}}
  else if(h.m=='throw'){if(h.go){am=1;h.go=0}if(TH.h!=h){h.m='watch';h.t=1}}
  else if(h.m=='wait'){const o=h.mate;if(!o){h.m='watch';h.t=1}}
  else if(h.m=='talk'){h.tk+=dt;const o=h.mate;if(!o||h.t<0){if(o){o.mate=null;o.m='watch';o.t=.3+PR()*1.5}h.mate=null;h.m='watch';h.t=.5+PR()}}
  else if(h.t<0&&h!=blow){/* 다음에 할 일 고르기: 이야기하러 가거나, 걷거나 */const c=PALS.men.filter(o=>o!=h&&o!=blow&&!o.mate&&(o.m=='watch'||o.m=='walk')&&Math.hypot(o.x-h.x,o.z-h.z)<16);if(c.length&&PALS.men.filter(o=>o.mate).length<6&&PR()<.5){const o=c.sort((a,b)=>Math.hypot(a.x-h.x,a.z-h.z)-Math.hypot(b.x-h.x,b.z-h.z))[0];h.mate=o;o.mate=h;h.m='meet';h.t=22;o.m='wait';o.t=99;h.stuck=0}else{const p=manGoal(h);if(p){[h.gx,h.gz]=p;h.m='walk';h.t=16;h.stuck=0}else h.t=1}}
  if(!am)h.am+=(0-h.am)*Math.min(1,dt*7)
  /* 보는 곳: 이야기 상대 아니면 강아지 */
- let tx,tz,o=h.mate;if(o&&h.m!='meet'){tx=o.x;tz=o.z}else{if(T>h.ns){h.see=PR()*D.length|0;h.ns=T+3+PR()*4}const d=h.m=='throw'?(WBALL.on?WBALL:{x:TH.tx,z:TH.tz}):D[h.see]||D[0];tx=d.x;tz=d.z}const a=angd(Math.atan2(tx-h.x,tz-h.z)-h.yaw),f=Math.min(1,dt*4);if(!am&&h.m!='throw'&&h.m!='mg'){if(Math.abs(a)>(o?.12:.8))h.turn=1;if(Math.abs(a)<.1)h.turn=0;if(h.turn)h.yaw+=cl(a*2,-1,1)*dt*2.4}
+ let tx,tz,o=h.mate;if(o&&h.m!='meet'){tx=o.x;tz=o.z}else{if(T>h.ns){h.see=PR()*D.length|0;h.ns=T+3+PR()*4}const d=h.m=='pat'?WK.D:h.m=='throw'?(WBALL.on?WBALL:{x:TH.tx,z:TH.tz}):D[h.see]||D[0];tx=d.x;tz=d.z}const a=angd(Math.atan2(tx-h.x,tz-h.z)-h.yaw),f=Math.min(1,dt*4);if(!am&&h.m!='throw'&&h.m!='mg'&&h.m!='pat'){if(Math.abs(a)>(o?.12:.8))h.turn=1;if(Math.abs(a)<.1)h.turn=0;if(h.turn)h.yaw+=cl(a*2,-1,1)*dt*2.4}
  h.hy+=((am&&!o?cl(a,-.7,.7):cl(a,-.95,.95))-h.hy)*f;const say=o&&h.m=='talk'&&manSay(h);h.talk=(h.talk||0)+((say?1:0)-(h.talk||0))*Math.min(1,dt*6);h.hp+=((o&&h.m!='meet'?(say?0:Math.abs(Math.sin(T*2.6))*.14):cl(1.2/Math.max(1.5,Math.hypot(tx-h.x,tz-h.z)),.06,.5))-h.hp)*f;if(T>h.na){h.act=T;h.na=T+12+PR()*14}}}
 /* 지금 말하는 차례인지: 첫째 사람 0.6초, 둘째 3.6초, 둘째 7초, 첫째 10초 */
 function manSay(h){const t=h.tk,F=h.first?[[.6,3.4,0],[10,12.9,1]]:[[3.7,6.4,0],[7,9.8,1]];for(const [a,b,i] of F)if(t>a&&t<b)return h.ln[i];return null}
@@ -2481,7 +2491,7 @@ function funBuild(W,part,man){const I=FUN.I
   let x=106.5,z=-79.5;for(let r=0;r<8&&!(W.walk(x,z)&&W.walk(x+1,z)&&W.walk(x-1,z)&&W.walk(x,z+1));r++)x-=1;const y0=Math.atan2(PAREA.x-x,PAREA.z-z),ox=-1.5*Math.cos(y0)-1.25*Math.sin(y0),oz=1.5*Math.sin(y0)-1.25*Math.cos(y0);Object.assign(SANTA,{...m,on:true,x,z,yaw:y0,px:x+ox,pz:z+oz,py:y0+.2,next:0,hy:0,ph:0,t:0,gave:false,near:false,wave:0,lean:0,kid:false});for(const [a,b] of [[0,0],[ox,oz],[ox*.7,oz*.7],[ox+Math.cos(y0),oz-Math.sin(y0)],[ox-Math.cos(y0)*.8,oz+Math.sin(y0)*.8]]){const i=(Math.floor(z+b)-W.GZ)*W.GW+Math.floor(x+a)-W.GX;W.blk[i]=2}
   const e=$('mapSanta').style;e.left=(x-MAP.x0)/MAP.w*100+'%';e.top=(z-MAP.z0)/MAP.h*100+'%'}$('mapSanta').hidden=!SANTA.on}
 function funTone(f0,f1,L,v){try{const a=ac||window.__ac;if(!a||a.state!='running')return;const t=a.currentTime+.01,o=a.createOscillator(),h=a.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+L);h.gain.setValueAtTime(v*(LS.get('musicVol2',85)/85),t);h.gain.exponentialRampToValueAtTime(.001,t+L);o.connect(h);h.connect(a.destination);o.start(t);o.stop(t+L+.02)}catch(e){}}
-const funBusy=d=>['ball','carry','give','treat','home','dig','pee','zoom','santa','howl','lick','bfly','mg','hi'].includes(d.m)
+const funBusy=d=>['ball','carry','give','treat','home','dig','pee','zoom','santa','howl','lick','bfly','mg','hi','pat'].includes(d.m)
 function funFree(d){for(const o of PALS.dogs)if(o!=d&&o.o==d){o.o=null;o.m='idle';o.t=.4}d.o=null}
 /* 잔디밭 가장자리 나무 기둥 찾기 (쉬할 자리) */
 function funTrees(W){const L=[];for(let z=-94;z<-56;z++)for(let x=76;x<120;x++){const k=(z-W.GZ)*W.GW+x-W.GX;if(W.blk[k]!=2||![6,19,20,21].includes(W.grid[k]))continue;const tx=x+.5,tz=z+.5;if(SANTA.on&&Math.hypot(tx-SANTA.x,tz-SANTA.z)<4)continue;const a=Math.atan2(PAREA.x-tx,PAREA.z-tz);for(const o of [0,.6,-.6,1.1,-1.1]){const s=[tx+Math.sin(a+o)*.95,tz+Math.cos(a+o)*.95];if(inLawn(s[0],s[1],1.2)&&[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]].every(([i,j])=>W.walk(s[0]+i,s[1]+j))){L.push({x:tx,z:tz,sx:s[0],sz:s[1]});break}}}return L}
@@ -2508,7 +2518,7 @@ function funTrail(){const D=WK.D,L=FUN.trail,e=L[L.length-1];if(!e){L.push({x:D.
 function trailAt(s){const L=FUN.trail;if(s<=L[0].s)return [L[0].x,L[0].z];for(let i=L.length-1;i>0;i--)if(L[i-1].s<=s){const a=L[i-1],b=L[i],f=cl((s-a.s)/((b.s-a.s)||1),0,1);return [a.x+(b.x-a.x)*f,a.z+(b.z-a.z)*f]}return [L[0].x,L[0].z]}
 function runPath(d,v,dt){d.v+=(v-d.v)*Math.min(1,dt*6);d.ps+=d.v*dt;const [x,z,a]=onPath(d.wp.p,d.wp.L,Math.min(d.ps,d.wp.T));d.yaw+=angd(a-d.yaw)*Math.min(1,dt*10);d.x=x;d.z=z;return d.ps>=d.wp.T}
 function mkPath(d,x,z){const p=lifePath(WK.w,[[d.x,d.z],[x,z]]);if(!p||p.length<2)return false;p[0]=[d.x,d.z];const L=[0];for(let j=1;j<p.length;j++)L.push(L[j-1]+Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]));d.wp={p,L,T:L[L.length-1]};d.ps=0;return true}
-function funDog(d,T,dt,W){let hy=0,hp=0,sit=0;const R=FUN.tr;if(d.m=='mg')return mgDog(d,T,dt);if(d.m=='hi')return hiDog(d,T,dt,W);if(d.m!='pee'&&d.lift){d.lift=0;d.pt=0;d.pud=0}
+function funDog(d,T,dt,W){let hy=0,hp=0,sit=0;const R=FUN.tr;if(d.m=='mg')return mgDog(d,T,dt);if(d.m=='hi')return hiDog(d,T,dt,W);if(d.m=='pat'){const h=MPT.h;if(!h||d.t<=0){d.m='idle';d.t=.3;return [0,0,0]}if(MPT.ph==1&&Math.hypot(h.x-d.x,h.z-d.z)>2.5){palMove(d,h.x,h.z,2.6,dt,W);return [0,-.1,0]}d.v=0;d.yaw+=angd(Math.atan2(h.x-d.x,h.z-d.z)-d.yaw)*Math.min(1,dt*4);return [0,-.1,0]}if(d.m!='pee'&&d.lift){d.lift=0;d.pt=0;d.pud=0}
  if(d.fr&&d.m!='home'&&d.m!='treat'){if(PLAY.on){if(d.m=='fol'){d.m='idle';d.t=.3;d.wp=null}}else if(d.m!='fol'){funFree(d);d.m='fol';d.fs=null;d.wp=null;d.hold=null}}
  if(d.m=='fol'){const D=WK.D,i=PALS.dogs.filter(o=>o.fr).indexOf(d),lag=1.75+i*1.35
   if(d.fs==null){/* 또리 뒤까지 길을 찾아 달려옴 */if(!d.wp){let best=1e9,bs=0;for(const e of FUN.trail){const r=Math.hypot(e.x-d.x,e.z-d.z);if(r<best){best=r;bs=e.s}}if(best<1.3&&bs<=FUN.S-lag+.3){d.fs=bs;return [0,0,0]}if(Math.hypot(D.x-d.x,D.z-d.z)<3){d.fs=1;return [0,0,0]}if(!mkPath(d,D.x,D.z)){d.fs=FUN.S-lag;[d.x,d.z]=trailAt(d.fs);return [0,0,0]}}if(runPath(d,6.4,dt)||Math.hypot(D.x-d.x,D.z-d.z)<1.9)d.wp=null,d.v=0;return [0,-.08,0]}
@@ -2757,7 +2767,7 @@ function lifeStep(T,dt){dt=Math.min(.05,dt);const K=WK.D
   const dx=K.x-x,dz=K.z-z,f=Math.sin(yw),q=Math.cos(yw),fr=dx*f+dz*q,sd=dx*q-dz*f,nr=Math.hypot(dx,dz);let side=0;if(fr>-.8&&fr<4.5&&Math.abs(sd)<1.2)side=sd>0?-1.15:1.15;h.sd+=(side-h.sd)*Math.min(1,dt*2.4)
   const gx=x+Math.cos(a)*(h.off)+q*h.sd,gz=z-Math.sin(a)*(h.off)-f*h.sd;if(h.pet){patStep(h,T,dt,gx,gz,yw);continue}
   /* 또리와 마주치면 다가옴 */
-  if(h.soft&&!PAT.h&&T>PAT.next&&T>h.cool&&nr<6.5&&fr>-1&&!PLAY.on){PAT.h=h;h.pet=1;h.pt=9;PAT.hi=T;say('안녕하세요',2200);continue}
+  if(h.soft&&!PAT.h&&!MPT.h&&T>PAT.next&&T>h.cool&&nr<6.5&&fr>-1&&!PLAY.on){PAT.h=h;h.pet=1;h.pt=9;PAT.hi=T;say('안녕하세요',2200);continue}
   h.lean=0;h.x=x+Math.cos(a)*(h.off)+q*h.sd;h.z=z-Math.sin(a)*(h.off)-f*h.sd;h.ph+=h.sp*h.w*dt*(2.5/h.k)
   const lk=nr<7?cl(angd(Math.atan2(K.x-h.x,K.z-h.z)-h.yaw),-1,1):h.wait>0?Math.sin(T*.7+h.T)*.8:0;h.hy=(h.hy||0)+(lk-(h.hy||0))*Math.min(1,dt*4);h.hp=(h.hp||0)+((nr<7?cl(1.1/Math.max(1.4,nr),0,.5):0)-(h.hp||0))*Math.min(1,dt*4)}
  LIFE.grp.forEach((g0,i)=>{let stop=false;for(const c of LIFE.cars)if(c.l.g==i&&c.sc>.5){const dx=K.x-c.x,dz=K.z-c.z,f=Math.sin(c.yaw),q=Math.cos(c.yaw),fr=dx*f+dz*q;if(fr>0&&fr<18&&Math.abs(dx*q-dz*f)<2.4)stop=true}g0.v+=((stop?0:g0.V)-g0.v)*Math.min(1,dt*(stop?3:.9));g0.a+=g0.v*dt})
@@ -2882,7 +2892,7 @@ function palsStep(T,dt){const W=WK.w,D=PALS.dogs;dt=Math.min(.05,dt)
    else if(d.m=='nose'){hp=.75+Math.sin(T*8+d.i)*.08;hy=Math.sin(T*1.3+d.i)*.5}else{hy=Math.sin(T*.8+d.i*2)*.8;hp=-.08;sit=d.sit0||0}
    if(d.t<=0)palPick(d,W,T)}
   const mv=Math.hypot(d.x-x0,d.z-z0),sp=mv/dt;d.ph+=mv*(sp>3?2.7:4.4)*.5/d.k*(d.L<.35?1.5:1);d.am=Math.min(1,sp/1.2);if(d.m=='dig'){d.ph+=dt*17;d.am=.85}{const u=(T-(d.hopT||-9))/.58;d.jy=u<1?Math.sin(u*Math.PI)*.85:0}const f=Math.min(1,dt*7);d.gal+=((sp>2.8?1:0)-d.gal)*f;d.sit+=(sit-d.sit)*f;d.hy+=(hy-d.hy)*f;d.hp+=(hp-d.hp)*f
-  d.wag+=dt*(d.m=='held'||(d.m=='sniff'&&d.at)?17:d.m=='run'?12:d.m=='hi'?19:8)}
+  d.wag+=dt*(d.m=='held'||(d.m=='sniff'&&d.at)?17:d.m=='run'?12:d.m=='hi'||d.m=='pat'?19:8)}
  /* 서로 겹치지 않게 */
  for(let i=0;i<D.length;i++)for(let j=i+1;j<D.length;j++){const a=D[i],b=D[j];if((a.o==b&&a.m=='sniff')||(b.o==a&&b.m=='sniff'))continue;const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||.01,m=.95;if(l<m){const w=(m-l)/2/l,mv=(o,x,z)=>{if(o.m!='held'&&o.m!='fol'&&o.m!='home'&&o.m!='treat'&&o.m!='dig'&&W.walk(x,z)){o.x=x;o.z=z}};mv(a,a.x-dx*w,a.z-dz*w);mv(b,b.x+dx*w,b.z+dz*w)}}
  menStep(T,dt)}
@@ -2897,12 +2907,12 @@ function palsDraw(T,m1){const dc=Math.hypot(PAREA.x-X,PAREA.z-Z);if(!PALS.buf)re
   dr(P.tail,...at(...d.tb),d.yaw+Math.sin(d.wag)*.5,bp+(gl>.5?.2:0))
   for(let i=0;i<4;i++){const sx=i<2?-1:1,fr=i%2,a=gl>.5?ph+(fr?0:2.4)+(sx>0?.35:0):ph+((i==1||i==2)?0:Math.PI),sw=Math.sin(a)*(gl>.5?.85:.5)*am;dr(P.leg,...at(sx*d.hx,0,fr?d.fz:0),d.yaw,(fr?sw:sw*(1-d.sit)-d.sit*1.35)+tu,!fr&&sx>0&&d.lift?d.lift*1.25:0)}}
  if(!far)for(const h of PALS.men){const k=h.k,s=Math.sin(h.yaw),q=Math.cos(h.yaw),P=h.P,T2=T+h.i*1.7,u=T-h.act,on=u>0&&u<2.6?Math.min(1,u*4,(2.6-u)*4):0,jump=h.pose=='kid'&&on?Math.abs(Math.sin(u*6))*.16*on:0,br=Math.sin(T2*1.6)*.008;g.uniform1f(us,k)
-  const at=(x,y,z)=>[h.x+(x*q+z*s)*k,(y+br)*k+jump,h.z+(-x*s+z*q)*k]
-  const wa=h.am||0,sw=Math.sin(h.ph)*.48*wa,tk=h.talk||0;dr(P.body,...at(0,0,0),h.yaw);dr(P.head,...at(0,1.62,0),h.yaw+h.hy,h.hp+tk*Math.sin(T*9)*.05);for(const e of [-1,1])dr(P.leg,...at(e*.13,.9,0),h.yaw,e*sw+(h.pose=='pocket'?-e*.05*(1-wa):0))
+  const ln=h.lean||0,kn=h.kid?0:.5*ln,LN=(h.kid?.22:.72)*ln,cL=Math.cos(LN),sL=Math.sin(LN),hp0=.9*Math.cos(kn),at=(x,y,z)=>{const v=y-.9,yy=hp0+v*cL-z*sL+br,zz=v*sL+z*cL;return [h.x+(x*q+zz*s)*k,yy*k+jump,h.z+(-x*s+zz*q)*k]}
+  const wa=h.am||0,sw=Math.sin(h.ph)*.48*wa,tk=h.talk||0;dr(P.body,...at(0,0,0),h.yaw,LN);dr(P.head,...at(0,1.62,0),h.yaw+h.hy,h.hp+LN*.5+tk*Math.sin(T*9)*.05);for(const e of [-1,1])dr(P.leg,...at(e*.13,.9,0),h.yaw,e*sw-e*kn+(h.pose=='pocket'?-e*.05*(1-wa):0))
   for(const e of [-1,1]){let pt=Math.sin(T2*1.3)*.04,rl=e*.06;if(h.pose=='pocket'){pt=-.14;rl=e*.12}if(h.pose=='back'){pt=.48;rl=-e*.2}if(h.pose=='leash'&&e>0)pt=-.5
    if(h.i==3&&FUN.blow>0&&e>0){pt=-1.75;rl=-.45}else if(h.pose=='kid'){pt=-.1-on*1.25;rl=e*.06-e*on*(.28+.2*Math.sin(u*14))}else if(h.pose!='back'&&e<0){pt=pt*(1-on)-on*2.75;rl=rl*(1-on)+on*(-.25+Math.sin(u*9)*.28)}
    if(h.pose!='pocket')pt+=-e*sw*(h.pose=='back'?.15:.8);if(tk>.02&&!(h.pose=='leash'&&e>0)){const w=e>0?1:.55;pt=pt*(1-tk*w)+tk*w*(-.95+Math.sin(T*4.2+e)*.3);rl=rl*(1-tk*w)+tk*w*(e*.1+Math.sin(T*3.1+e*2)*.16)}
-   if(TH.h==h&&e>0){pt=TH.pt||pt;rl=0}if(MG.on&&h==MG.h){if(MG.ph=='green'){pt=-2.3;rl=-e*.42}else if(MG.ph=='red'){pt=e>0?-1.5:-.1;rl=e*.05}else if(MG.ph=='win'){pt=-2.7+Math.sin(T*9+e)*.25;rl=e*.2}}const S=at(e*.355,1.55,0);dr(P.arm,...S,h.yaw,pt,rl);if(P.leash&&e>0)dr(P.leash,...S,h.yaw,pt,rl)}}
+   if(TH.h==h&&e>0){pt=TH.pt||pt;rl=0}if(MG.on&&h==MG.h){if(MG.ph=='green'){pt=-2.3;rl=-e*.42}else if(MG.ph=='red'){pt=e>0?-1.5:-.1;rl=e*.05}else if(MG.ph=='win'){pt=-2.7+Math.sin(T*9+e)*.25;rl=e*.2}}if(ln>.01&&e==(h.pose=='leash'?-1:1)){const p2=(h.kid?-1.28:-.95)+Math.sin(T*7)*.13,r2=-e*(.22+Math.sin(T*7+1)*.1);pt=pt*(1-ln)+p2*ln;rl=rl*(1-ln)+r2*ln}const S=at(e*.355,1.55,0);dr(P.arm,...S,h.yaw,pt,rl);if(P.leash&&e>0)dr(P.leash,...S,h.yaw,pt,rl)}}
  g.uniform1f(ur,0);g.uniform1f(up,0);g.uniform3f(m1('tint'),1,1,1)}
 const WK={cx:0,cz:0,D:{x:0,z:0,yaw:0,ph:0,still:0,hop:-9}}
 function walkBuild(){if(WALK.ready)return;const W=YACHT();WK.w=W
@@ -3001,7 +3011,7 @@ function enterWalk(){if(!g)return toast('이 폰에서는 산책 공간을 쓸 �
  toast('산책 준비 중… 🐾',0);setTimeout(()=>{try{walkBuild()}catch(err){toast('산책 공간을 불러오지 못했어요');return}
  $('toast').hidden=true;WALK.saved={X,Z,A,B,CY};WALK.on=true;window._walkDay=true;applySky();pushLayer('walk');document.body.classList.add('walking');$('titleText').textContent=dogName()+'와 요트장 산책';$('candleMark').hidden=true;bubble.hidden=true;ballPos=null
  X=0;Z=-164.5;A=Math.PI+.1;B=-.03;CY=1.75;const D=WK.D;D.x=-.44;D.z=-160.12;D.yaw=D.want=Math.PI;D.still=0;D.R=null;PLAY.k=0;PLAY.in=false;PLAY.t0=performance.now()/1000;say('산책 가자! 🐾',2200)},60)}
-function exitWalk(){if(!WALK.on)return;HI.L=[];HI.t0=-99;LP.on=false;mgEnd(false);ballOver();thEnd();funReset();for(const e of CHAT.el)e.hidden=true;document.body.classList.remove('atLawn');MAP.lawn=null;playEnd();PLAY.k=0;if(PAT.h){PAT.h.pet=0;PAT.h=null}sayWho=null;WALK.on=false;window._walkDay=false;applySky();const s=WALK.saved;X=s.X;Z=s.Z;A=s.A;B=s.B;CY=s.CY;document.body.classList.remove('walking');applyText();bubble.hidden=true;dogX=0;dogZ=10;dogY=0;dogYaw=0;for(const L of legLoc){L[0]=L[1]=L[2]=0}dirty=true}
+function exitWalk(){if(!WALK.on)return;mptEnd(0);HI.L=[];HI.t0=-99;LP.on=false;mgEnd(false);ballOver();thEnd();funReset();for(const e of CHAT.el)e.hidden=true;document.body.classList.remove('atLawn');MAP.lawn=null;playEnd();PLAY.k=0;if(PAT.h){PAT.h.pet=0;PAT.h=null}sayWho=null;WALK.on=false;window._walkDay=false;applySky();const s=WALK.saved;X=s.X;Z=s.Z;A=s.A;B=s.B;CY=s.CY;document.body.classList.remove('walking');applyText();bubble.hidden=true;dogX=0;dogZ=10;dogY=0;dogYaw=0;for(const L of legLoc){L[0]=L[1]=L[2]=0}dirty=true}
 WALK.ds=.5
 $('roomBtn').onclick=e=>{e.stopPropagation();if(g)enterRoom();else openSheet('house')}
 $('walkBtn').onclick=e=>{e.stopPropagation();newsClose();if(!LS.get('walkTried',false)){LS.set('walkTried',true);$('walkBtn').classList.remove('thump')}enterWalk()}
