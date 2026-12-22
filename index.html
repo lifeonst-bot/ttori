@@ -1975,21 +1975,23 @@ const PLAY={on:false,t0:0,k:0,cx:0,cz:0,d:null}
 function playStart(){const D=WK.D;PLAY.on=true;for(const o of PALS.dogs)if(o.o==D){o.o=null;o.m='idle';o.t=.4}
  PLAY.d={me:1,name:'또리',i:9,k:.5,L:.42,re:.42,fe:.55,sp:1.08,x:D.x,z:D.z,yaw:D.yaw,v:0,ph:D.ph,m:'idle',t:.35,wag:0,hy:0,hp:0,sit:0,gal:0,am:0};PALS.dogs.push(PLAY.d);if(!PLAY.k){PLAY.cx=D.x;PLAY.cz=D.z}}
 function playEnd(){chaseEnd();if(FUN.tr.on&&!FUN.tr.own)treatEnd();PLAY.t0=performance.now()/1000;if(!PLAY.on)return;const d=PLAY.d;PLAY.on=false;PALS.dogs=PALS.dogs.filter(o=>o!=d);for(const o of PALS.dogs)if(o.o==d||o.m=='held'){o.o=null;o.m='idle';o.t=.5}const D=WK.D,W=WK.w;D.still=PLAY.t0;D.look=0;for(const a of [-.3,.3])for(const b of [-.3,.3])if(!W.walk(D.x+a,D.z+b)){const p=mapSpot(D.x,D.z);if(p)[D.x,D.z]=p;return}}
-pad.addEventListener('pointerdown',()=>{if(WALK.on)playEnd()})
-addEventListener('keydown',e=>{if(WALK.on&&!e.repeat&&/^Key[WASD]$/.test(e.code))playEnd()})
+/* 고양이를 쫓는 동안에는 조그셔틀을 건드려도 놀이터까지 곧장 감 */
+pad.addEventListener('pointerdown',()=>{if(WALK.on&&!chaseHold())playEnd()})
+addEventListener('keydown',e=>{if(WALK.on&&!chaseHold()&&!e.repeat&&/^Key[WASD]$/.test(e.code))playEnd()})
 function playPose(T,dts){const D=WK.D,d=PLAY.d,s=Math.sin(d.ph),a=d.am||0,gl=d.gal;D.x=d.x;D.z=d.z;D.yaw=d.yaw;D.ph=d.ph;D.still=T
  for(let k=0;k<4;k++){const fr=k%2,f=gl>.5?d.ph+(fr?0:2.4)+(k>1?.35:0):d.ph+((k==1||k==2)?0:Math.PI);legLoc[k][0]=0;legLoc[k][1]=Math.max(0,Math.cos(f))*(.15+.1*gl)*a;legLoc[k][2]=Math.sin(f)*(.2+.16*gl)*a}
  if(d.lift){legLoc[2][0]=.32*d.lift;legLoc[2][1]=.42*d.lift;legLoc[2][2]=-.05}
  dogY=Math.abs(s)*(.03+.15*gl)*a+(d.jy||0);headYaw=d.hy;headPitch=Math.max(d.m=='howl'?-.85:-.1,d.hp);headRoll=0;headLoc[0]=headLoc[1]=headLoc[2]=0;tailLoc[0]=Math.sin(d.wag)*.17;dogX=D.x;dogZ=D.z;dogYaw=D.yaw}
 /* ---- 검은 고양이 쫓기: 고양이가 놀이공간으로 달아나고 또리가 저절로 따라감 ---- */
-const CHASE={on:false,cat:null,P:null,s:0,v:0}
+const chaseHold=()=>CHASE.on||performance.now()-CHASE.end<1000
+const CHASE={end:-9999,on:false,cat:null,P:null,s:0,v:0}
 function chasePath(x,z,to){const P=lifePath(WK.w,[[x,z],to]);if(!P||P.length<2)return null;P[0]=[x,z];const L=[0];for(let j=1;j<P.length;j++)L.push(L[j-1]+Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));return {P,L,T:L[L.length-1]}}
 function chaseStart(d){const D=WK.D;if(CHASE.on||PLAY.on||FUN.tr.on)return false;const w=chasePath(d.x,d.z,[101,-75]),t=chasePath(D.x,D.z,[95,-75]);if(!w||!t)return false
  d.w=w;d.s=0;d.m='go';d.t=.12;d.chase=1;meow(d.p,0);Object.assign(CHASE,{on:true,cat:d,P:t,s:0,v:0,t:0});if(PAT.h){PAT.h.pet=3;PAT.h.pt=9}setTimeout(()=>{if(CHASE.on){woof();say('앗, 고양이다! 🐾',2000)}},260);return true}
 function chaseEnd(){if(!CHASE.on)return;CHASE.on=false;PLAY.t0=performance.now()/1000}
 /* 한 걸음: 움직인 거리와 방향을 돌려줌 */
 function chaseStep(dt){const C=CHASE,D=WK.D;C.t+=dt;C.v+=((C.t<.45?0:6.9)-C.v)*Math.min(1,dt*4);C.s=Math.min(C.P.T,C.s+C.v*dt);const [x,z,a]=onPath(C.P.P,C.P.L,C.s),m=Math.hypot(x-D.x,z-D.z);D.x=x;D.z=z;C.yaw=C.v<.4?Math.atan2(C.cat.x-x,C.cat.z-z):a
- A+=angd(Math.PI-C.yaw-A)*Math.min(1,dt*2.6);if(C.s>=C.P.T-.3||(inLawn(x,z,.7)&&C.P.T-C.s<6)){C.on=false;PLAY.in=true;playStart();say('여기서 좀 놀다 갈게! 🐾',4000)}return m}
+ A+=angd(Math.PI-C.yaw-A)*Math.min(1,dt*2.6);if(C.s>=C.P.T-.3||(inLawn(x,z,.7)&&C.P.T-C.s<6)){C.on=false;C.end=performance.now();PLAY.in=true;playStart();say('여기서 좀 놀다 갈게! 🐾',4000)}return m}
 /* 고양이는 또리보다 조금 앞서 달림 */
 function chaseCatV(d){if(!CHASE.on||CHASE.cat!=d)return 8;const gap=(CHASE.P.T-CHASE.s)-(d.w.T-d.s);return cl(CHASE.v+(-1.6-gap)*1.8,3.5,11)}
 /* 놀이공간에 닿으면 고양이는 다른 데로 감 */
@@ -2003,12 +2005,13 @@ function manFree(h){if(h.mate){const o=h.mate;h.mate=null;o.mate=null;o.m='watch
 function menStep(T,dt){const D=PALS.dogs,blow=FUN.blow>0?PALS.men[3]:null;for(const h of PALS.men){h.t-=dt;let am=0;if(h==blow&&h.m!='watch')manFree(h)
  if(h.m=='walk'){if(manTo(h,h.gx,h.gz,(h.pose=='kid'?1.25:.85)*(h.pose=='back'?.85:1),dt)<.25||h.t<0||h.stuck>.5){h.stuck=0;h.m='watch';h.t=1.5+PR()*3.5}am=1}
  else if(h.m=='meet'){const o=h.mate;if(!o||h.t<0||h.stuck>1.2){h.stuck=0;manFree(h)}else{const dx=o.x-h.x,dz=o.z-h.z,l=Math.hypot(dx,dz);if(l>1.3){manTo(h,o.x-dx/l*1.2,o.z-dz/l*1.2,1,dt);am=1}else{h.m=o.m='talk';h.t=o.t=13.5;h.tk=o.tk=0;const pl=CHAT.P.filter(p=>!(h.pose=='kid'||o.pose=='kid')||!/커피/.test(p[0])),a=pl[PR()*pl.length|0];let b=a;while(b==a)b=pl[PR()*pl.length|0];h.ln=[a[0],b[1]];o.ln=[a[1],b[0]];h.first=1;o.first=0}}}
+ else if(h.m=='throw'){if(h.go){am=1;h.go=0}if(TH.h!=h){h.m='watch';h.t=1}}
  else if(h.m=='wait'){const o=h.mate;if(!o){h.m='watch';h.t=1}}
- else if(h.m=='talk'){h.tk+=dt;const o=h.mate;if(!o||h.t<0){if(o){o.mate=null;o.m='walk';o.t=0}h.mate=null;h.m='watch';h.t=.5+PR()}}
+ else if(h.m=='talk'){h.tk+=dt;const o=h.mate;if(!o||h.t<0){if(o){o.mate=null;o.m='watch';o.t=.3+PR()*1.5}h.mate=null;h.m='watch';h.t=.5+PR()}}
  else if(h.t<0&&h!=blow){/* 다음에 할 일 고르기: 이야기하러 가거나, 걷거나 */const c=PALS.men.filter(o=>o!=h&&o!=blow&&!o.mate&&(o.m=='watch'||o.m=='walk')&&Math.hypot(o.x-h.x,o.z-h.z)<16);if(c.length&&PALS.men.filter(o=>o.mate).length<6&&PR()<.5){const o=c.sort((a,b)=>Math.hypot(a.x-h.x,a.z-h.z)-Math.hypot(b.x-h.x,b.z-h.z))[0];h.mate=o;o.mate=h;h.m='meet';h.t=22;o.m='wait';o.t=99;h.stuck=0}else{const p=manGoal(h);if(p){[h.gx,h.gz]=p;h.m='walk';h.t=16;h.stuck=0}else h.t=1}}
  if(!am)h.am+=(0-h.am)*Math.min(1,dt*7)
  /* 보는 곳: 이야기 상대 아니면 강아지 */
- let tx,tz,o=h.mate;if(o&&h.m!='meet'){tx=o.x;tz=o.z}else{if(T>h.ns){h.see=PR()*D.length|0;h.ns=T+3+PR()*4}const d=D[h.see]||D[0];tx=d.x;tz=d.z}const a=angd(Math.atan2(tx-h.x,tz-h.z)-h.yaw),f=Math.min(1,dt*4);if(!am){if(Math.abs(a)>(o?.12:.8))h.turn=1;if(Math.abs(a)<.1)h.turn=0;if(h.turn)h.yaw+=cl(a*2,-1,1)*dt*2.4}
+ let tx,tz,o=h.mate;if(o&&h.m!='meet'){tx=o.x;tz=o.z}else{if(T>h.ns){h.see=PR()*D.length|0;h.ns=T+3+PR()*4}const d=h.m=='throw'?(WBALL.on?WBALL:{x:TH.tx,z:TH.tz}):D[h.see]||D[0];tx=d.x;tz=d.z}const a=angd(Math.atan2(tx-h.x,tz-h.z)-h.yaw),f=Math.min(1,dt*4);if(!am&&h.m!='throw'){if(Math.abs(a)>(o?.12:.8))h.turn=1;if(Math.abs(a)<.1)h.turn=0;if(h.turn)h.yaw+=cl(a*2,-1,1)*dt*2.4}
  h.hy+=((am&&!o?cl(a,-.7,.7):cl(a,-.95,.95))-h.hy)*f;const say=o&&h.m=='talk'&&manSay(h);h.talk=(h.talk||0)+((say?1:0)-(h.talk||0))*Math.min(1,dt*6);h.hp+=((o&&h.m!='meet'?(say?0:Math.abs(Math.sin(T*2.6))*.14):cl(1.2/Math.max(1.5,Math.hypot(tx-h.x,tz-h.z)),.06,.5))-h.hp)*f;if(T>h.na){h.act=T;h.na=T+12+PR()*14}}}
 /* 지금 말하는 차례인지: 첫째 사람 0.6초, 둘째 3.6초, 둘째 7초, 첫째 10초 */
 function manSay(h){const t=h.tk,F=h.first?[[.6,3.4,0],[10,12.9,1]]:[[3.7,6.4,0],[7,9.8,1]];for(const [a,b,i] of F)if(t>a&&t<b)return h.ln[i];return null}
@@ -2208,7 +2211,7 @@ function funMouth(d){const s=Math.sin(d.yaw+(d.hy||0)),q=Math.cos(d.yaw+(d.hy||0
 function digStart(d){funFree(d);d.m='dig';d.t=2.5;d.v=0;d.hold=null;FUN.holes.push({x:d.x+Math.sin(d.yaw)*(d.fe*.85),z:d.z+Math.cos(d.yaw)*(d.fe*.85),yaw:d.yaw,t:26,g:0})}
 function digGo(){if(!WALK.on||FUN.tr.on||!inLawn(WK.D.x,WK.D.z,1.3))return;if(!PLAY.on){PLAY.in=true;playStart()}const d=PLAY.d;if(d.m=='dig')return;if(WBALL.h==d){WBALL.h=null;WBALL.vx=WBALL.vz=WBALL.vy=0}digStart(d);say('여기 뭔가 있는데? 🐾',1800)}
 /* 간식 */
-function treatGo(){const D=WK.D,R=FUN.tr;if(!WALK.on||R.on||WBALL.on)return;const T=performance.now()/1000,lawn=inLawn(D.x,D.z,1.3);if(lawn&&!PLAY.on){PLAY.in=true;playStart()}
+function treatGo(){const D=WK.D,R=FUN.tr;if(!WALK.on||R.on||(WBALL.on&&!WBALL.by)||CHASE.on)return;if(WBALL.on)ballOver();const T=performance.now()/1000,lawn=inLawn(D.x,D.z,1.3);if(lawn&&!PLAY.on){PLAY.in=true;playStart()}
  const me=PLAY.on?PLAY.d:null,x0=D.x,z0=D.z,q=Math.cos(A),s=Math.sin(A),L=PALS.dogs.filter(d=>d!=me&&d.m!='home'&&(PLAY.on?Math.hypot(d.x-x0,d.z-z0)<34:d.fr)).sort((a,b)=>Math.hypot(a.x-x0,a.z-z0)-Math.hypot(b.x-x0,b.z-z0));R.list=[]
  const off=[[1.4,0],[-1.4,0],[2.8,0],[-2.8,0],[.75,-1.5],[-.75,-1.5],[2.2,-1.5],[-2.2,-1.5],[4.2,0],[-4.2,0]];if(me){funFree(me);me.m='treat';me.sx=x0;me.sz=z0;me.t=30;me.mun=-9;R.list.push(me)}
  for(const d of L){if(!off.length)break;let p=null;while(off.length&&!p){const [o,e]=off.shift(),t=Math.abs(o)*.16+e,x=x0+q*o-s*t,z=z0+s*o+q*t;if(WK.w.walk(x,z)&&WK.w.walk(x+.3,z)&&WK.w.walk(x-.3,z))p=[x,z]}if(!p)break;funFree(d);d.m='treat';[d.sx,d.sz]=p;d.t=30;d.mun=-9;d.hold=null;R.list.push(d)}
@@ -2278,7 +2281,7 @@ function funDraw(T,m1){if(!PALS.buf)return;bindMain(PALS.buf);const I=FUN.I,uo=m
  for(const d of PALS.dogs)if(d.hold){const [x,y,z]=funMouth(d);dr(I[d.hold.k],x,y,z,d.yaw,1.15)}
  for(const b of FUN.bits)dr(b.k=='shine'?I.shine:b.k[0]=='s'&&b.k.length==2?I.star[+b.k[1]]:I[b.k],b.x,b.y,b.z,b.t*9,b.k=='shine'?.8:1)
  for(const f of FUN.fly){const u=f.u;dr(I.treat,f.a[0]+(f.b[0]-f.a[0])*u,f.a[1]+(f.b[1]-f.a[1])*u+Math.sin(u*Math.PI)*.8,f.a[2]+(f.b[2]-f.a[2])*u,T*8,.95,T*6)}
- if(WBALL.on&&WBALL.kind=='disc')dr(I.disc,WBALL.x,WBALL.y,WBALL.z,WBALL.h||WBALL.drop?(WBALL.h?WBALL.h.yaw:0):T*17,1,WBALL.h||WBALL.n?0:.12)
+ if(TH.hand&&TH.kind=='disc')dr(I.disc,...TH.hand,TH.h.yaw);if(WBALL.on&&WBALL.kind=='disc')dr(I.disc,WBALL.x,WBALL.y,WBALL.z,WBALL.h||WBALL.drop?(WBALL.h?WBALL.h.yaw:0):T*17,1,WBALL.h||WBALL.n?0:.12)
  const S=SANTA;if(S.on&&Math.hypot(S.x-X,S.z-Z)<130){const k=S.k,s=Math.sin(S.yaw),q=Math.cos(S.yaw),P=S.P,br=Math.sin(T*1.6)*.01,at=(x,y,z)=>[S.x+(x*q+z*s)*k,(y+br)*k,S.z+(-x*s+z*q)*k];dr(P.props,S.px,0,S.pz,S.py)
   dr(P.body,...at(0,0,0),S.yaw,k);dr(P.trim,...at(0,0,0),S.yaw,k);const H=at(0,1.62,0);dr(P.head,...H,S.yaw+S.hy,k,.05);dr(P.face,...H,S.yaw+S.hy,k,.05);for(const e of [-1,1]){dr(P.leg,...at(e*.13,.9,0),S.yaw,k);const w=e<0?S.wave:0,gv=e>0&&S.ph==2&&S.t<.9?1:0,pt=-.12-w*2.55-gv*1.3,rl=e*.12-w*.25+w*Math.sin(T*8)*.28,h=at(e*.355,1.55,0);dr(P.arm,...h,S.yaw,k,pt,rl);dr(P.cuff,...h,S.yaw,k,pt,rl)}
   if(S.g){const u=S.g.u,o=S.g.o,a=S.g.a,b=S.g.b,x=a[0]+(b[0]-a[0])*u,z=a[2]+(b[2]-a[2])*u,y=a[1]*(1-u)+Math.sin(u*Math.PI)*.9;dr(I.gift,x,y,z,.5,1);dr(I.lid,x-o*.42,y+.4+Math.sin(o*Math.PI)*.8-o*.38,z,.5,1,0,o*1.9);if(o>.3){dr(I.bone,x-.1,.45+o*.35+Math.sin(T*3)*.05,z,T*1.5,1.4);dr(I.duck,x+.25,.5+o*.3+Math.sin(T*3+1)*.05,z,-T*1.2,1.2)}}}
@@ -2289,15 +2292,15 @@ function funReset(){treatEnd();FUN.trail.length=0;FUN.bub.length=FUN.bits.length
 $('discBtn').onclick=e=>{e.stopPropagation();ballThrow('disc')};$('treatBtn').onclick=e=>{e.stopPropagation();treatGo()};$('digBtn').onclick=e=>{e.stopPropagation();digGo()}
 /* ---- 잔디밭 공놀이: 🎾 를 누르면 공을 던지고, 또리와 친구들이 쫓아가 물어 옴 ---- */
 const WBALL={on:false,x:0,y:0,z:0,vx:0,vy:0,vz:0,h:null,t:0,hx:0,hz:0,n:0,drop:0}
-function ballThrow(kind){const W=WK.w,D=WK.D,dc=kind=='disc';if(WBALL.on||FUN.tr.on||!inLawn(D.x,D.z,1.35))return;if(!PLAY.on){PLAY.in=true;playStart()}
+function ballThrow(kind){const W=WK.w,D=WK.D,dc=kind=='disc';if((WBALL.on&&!WBALL.by)||FUN.tr.on||CHASE.on||!inLawn(D.x,D.z,1.35))return;if(WBALL.on)ballOver();if(TH.h)thEnd();if(!PLAY.on){PLAY.in=true;playStart()}
  const s=Math.sin(A),q=Math.cos(A);let b=null,bs=1e9;for(let i=0;i<40;i++){const [x,z]=palSpot(W),dx=x-X,dz=z-Z,r=Math.hypot(dx,dz),a=Math.abs(angd(Math.atan2(dx,-dz)-A)),v=a*9+Math.abs(r-(dc?16:13))+Math.max(0,6-Math.hypot(x-D.x,z-D.z))*2;if(v<bs){bs=v;b=[x,z]}}
- const T1=1.15;Object.assign(WBALL,{on:true,x:X+s*1.2,y:CY-.25,z:Z-q*1.2,h:null,t:0,hx:D.x,hz:D.z,n:0,drop:0,tx:b[0],tz:b[1]});WBALL.vx=(b[0]-WBALL.x)/T1;WBALL.vz=(b[1]-WBALL.z)/T1;WBALL.vy=(.14-WBALL.y+4.9*T1*T1)/T1
+ const T1=1.15;Object.assign(WBALL,{on:true,by:null,x:X+s*1.2,y:CY-.25,z:Z-q*1.2,h:null,t:0,hx:D.x,hz:D.z,n:0,drop:0,tx:b[0],tz:b[1]});WBALL.vx=(b[0]-WBALL.x)/T1;WBALL.vz=(b[1]-WBALL.z)/T1;WBALL.vy=(.14-WBALL.y+4.9*T1*T1)/T1
  WBALL.kind=dc?'disc':'';if(dc){const w=(PR()<.5?-1:1)*1.7;Object.assign(WBALL,{T1:2.05,sx:WBALL.x,sy:WBALL.y,sz:WBALL.z,cx:q*w,cz:s*w})}
  sfx('whoosh');setTimeout(woof,350);$('ballBtn').style.opacity=$('discBtn').style.opacity=.45
  const F=PALS.dogs.filter(d=>!d.me&&d.m!='home').sort(()=>PR()-.5).slice(0,4);for(const d of [PLAY.d,...F]){funFree(d);d.hold=null;d.m='ball';d.bd=dc?(d.me?.05:.75+PR()*.7):d.me?.2:.35+PR()*.7;d.t=20}}
 function ballOver(){WBALL.on=false;WBALL.h=null;$('ballBtn').style.opacity=$('discBtn').style.opacity='';for(const d of PALS.dogs)if(d.m=='ball'||d.m=='carry'||d.m=='give'){d.m='idle';d.t=.3+PR()}}
 function ballMouth(d){const s=Math.sin(d.yaw+(d.hy||0)),q=Math.cos(d.yaw+(d.hy||0)),r=d.fe+.02;WBALL.x=d.x+s*r;WBALL.z=d.z+q*r;WBALL.y=(d.me?.52:d.k*(d.L+.55)+.02)+(d.jy||0)}
-function ballStep(T,dt){if(!WBALL.on)return;dt=Math.min(.05,dt);WBALL.t+=dt;if(WBALL.t>28||!inLawn(WK.D.x,WK.D.z,5))return ballOver();const W=WK.w
+function ballStep(T,dt){if(!WBALL.on)return;dt=Math.min(.05,dt);WBALL.t+=dt;if(WBALL.t>28||(!WBALL.by&&!inLawn(WK.D.x,WK.D.z,5)))return ballOver();const W=WK.w
  if(WBALL.h){if(!PALS.dogs.includes(WBALL.h)||(WBALL.h.m!='carry'&&WBALL.h.m!='give')){/* 물고 있던 또리를 직접 움직이기 시작하면 공을 떨어뜨리고 친구들이 이어서 함 */WBALL.h=null;WBALL.vx=WBALL.vz=0;WBALL.vy=0;PALS.dogs.filter(d=>d.m!='sniff'&&d.m!='held'&&d.m!='fol'&&d.m!='home'&&d.m!='dig').slice(0,3).forEach(d=>{d.m='ball';d.o=null;d.bd=.2+PR()*.5})}else ballMouth(WBALL.h);return}
  if(WBALL.drop){WBALL.drop-=dt;WBALL.y+=(.14-WBALL.y)*Math.min(1,dt*9);if(WBALL.drop<=0)ballOver();return}
  if(WBALL.kind=='disc'&&!WBALL.n)return discFly(T,dt);
@@ -2309,8 +2312,24 @@ function ballDog(d,T,dt,W){let hy=0,hp=0,sit=0
  if(d.m=='ball'){if((d.bd-=dt)>0){d.v*=.8;d.yaw+=angd(Math.atan2(WBALL.x-d.x,WBALL.z-d.z)-d.yaw)*Math.min(1,dt*8);hp=-.25}else if(WBALL.kind=='disc'&&!WBALL.n&&Math.hypot(WBALL.tx-d.x,WBALL.tz-d.z)<.7){d.v*=.8;d.yaw+=angd(Math.atan2(WBALL.x-d.x,WBALL.z-d.z)-d.yaw)*Math.min(1,dt*7);hp=-.4}else{const fly=!WBALL.n;palMove(d,fly?WBALL.tx:WBALL.x,fly?WBALL.tz:WBALL.z,(d.me?6.3:5.1)*d.sp,dt,W);const r=Math.hypot(WBALL.x-d.x,WBALL.z-d.z);if(r<1.6&&WBALL.n){hp=.55;/* 바로 앞에서는 공 쪽으로 곧장 */d.x+=(WBALL.x-d.x)*Math.min(1,dt*2.5);d.z+=(WBALL.z-d.z)*Math.min(1,dt*2.5)}}}
  else if(d.m=='carry'){hp=-.12;if(palMove(d,d.tx,d.tz,4.7*d.sp,dt,W)<1.5)[d.tx,d.tz]=palSpot(W,7,d);if(d.t<=0){d.m='give';d.t=9}}
  else if(WBALL.h==d){hp=-.1;const l=palMove(d,WBALL.hx,WBALL.hz,Math.min(4,1.2+Math.hypot(WBALL.hx-d.x,WBALL.hz-d.z)),dt,W);if(l<1||d.t<=0){WBALL.h=null;WBALL.drop=3;d.face=1;d.t=3;WBALL.y=.4}}
- else{/* 공을 내려놓고 보는 사람 쪽을 바라봄 */d.v*=Math.max(0,1-dt*9);d.yaw+=angd(Math.atan2(X-d.x,Z-d.z)-d.yaw)*Math.min(1,dt*6);const f=Math.min(1,dt*8),bx=d.x+Math.sin(d.yaw)*(d.fe+.3),bz=d.z+Math.cos(d.yaw)*(d.fe+.3);WBALL.x+=(bx-WBALL.x)*f;WBALL.z+=(bz-WBALL.z)*f;hp=d.t>2.3?.4:-.12;sit=d.t<2?1:0;if(d.me&&d.face&&d.t<2.4){d.face=0;say(WBALL.kind=='disc'?'또 던져줘! 🥏':'또 던져줘! 🎾',2400)}}
+ else{/* 공을 내려놓고 보는 사람 쪽을 바라봄 */d.v*=Math.max(0,1-dt*9);d.yaw+=angd(Math.atan2((WBALL.by?WBALL.by.x:X)-d.x,(WBALL.by?WBALL.by.z:Z)-d.z)-d.yaw)*Math.min(1,dt*6);const f=Math.min(1,dt*8),bx=d.x+Math.sin(d.yaw)*(d.fe+.3),bz=d.z+Math.cos(d.yaw)*(d.fe+.3);WBALL.x+=(bx-WBALL.x)*f;WBALL.z+=(bz-WBALL.z)*f;hp=d.t>2.3?.4:-.12;sit=d.t<2?1:0;if(d.me&&d.face&&d.t<2.4){d.face=0;say(WBALL.kind=='disc'?'또 던져줘! 🥏':'또 던져줘! 🎾',2400)}}
  return [hy,hp,sit]}
+/* ---- 놀이터 사람들도 공과 원반을 던져 줌: 던지고, 물어 오면 주워서 다시 던짐 ---- */
+const TH={h:null,ph:0,t:0,nx:0,n:0,kind:'',hand:null,yaw:0,tx:0,tz:0,last:'disc',pt:0}
+const thSee=h=>{if(Math.hypot(h.x-WK.D.x,h.z-WK.D.z)>26)return false;const p=project(h.x,1.2,h.z);return !!p&&p[0]>c.clientWidth*.06&&p[0]<c.clientWidth*.94}
+function thSay(h,t,ms){if(thSee(h)&&bubble.hidden)say(t,ms,h)}
+function thEnd(T){const h=TH.h;TH.hand=null;TH.h=null;TH.ph=0;TH.nx=(T||performance.now()/1000)+10+PR()*10;if(h&&h.m=='throw'){h.m='watch';h.t=2+PR()*3}}
+function thAim(){const h=TH.h;let b=null,bs=1e9;for(let i=0;i<24;i++){const [x,z]=palSpot(WK.w),r=Math.hypot(x-h.x,z-h.z),v=Math.abs(r-11)+PALS.men.reduce((a,o)=>a+(o!=h&&Math.hypot(o.x-x,o.z-z)<2?4:0),0)+PR()*2;if(v<bs){bs=v;b=[x,z]}}[TH.tx,TH.tz]=b;TH.yaw=Math.atan2(b[0]-h.x,b[1]-h.z);TH.ph=1;TH.t=0}
+function thHand(){const h=TH.h,s=Math.sin(h.yaw),q=Math.cos(h.yaw),k=h.k,f=-.66*Math.sin(TH.pt)+(TH.kind=='disc'?.12:.05),y=1.55-.66*Math.cos(TH.pt);return [h.x+(.355*q+f*s)*k,y*k,h.z+(-.355*s+f*q)*k]}
+function thGo(){const h=TH.h,[x,y,z]=thHand(),dc=TH.kind=='disc',T1=1.15,b=[TH.tx,TH.tz],s=Math.sin(TH.yaw),q=Math.cos(TH.yaw),w=(PR()<.5?-1:1)*1.5;TH.hand=null
+ Object.assign(WBALL,{on:true,by:h,x,y,z,h:null,t:0,hx:h.x+s*1.75,hz:h.z+q*1.75,n:0,drop:0,tx:b[0],tz:b[1],vx:(b[0]-x)/T1,vz:(b[1]-z)/T1,vy:(.14-y+4.9*T1*T1)/T1,kind:dc?'disc':'',T1:1.9,sx:x,sy:y,sz:z,cx:q*w,cz:-s*w});if(Math.hypot(h.x-WK.D.x,h.z-WK.D.z)<26)sfx('whoosh')
+ const me=PLAY.on&&!funBusy(PLAY.d)&&PR()<.85?[PLAY.d]:[],F=PALS.dogs.filter(d=>!d.me&&!funBusy(d)&&d.m!='fol'&&d.m!='home').sort(()=>PR()-.5).slice(0,4);for(const d of [...me,...F]){funFree(d);d.hold=null;d.m='ball';d.o=null;d.bd=dc?(d.me?.05:.3+PR()*.8):.15+PR()*.6;d.t=20}if(me.length)woof()}
+function thStep(T,dt){const h=TH.h,D=WK.D,near=Math.hypot(D.x-PAREA.x,D.z-PAREA.z)<48,busy=FUN.tr.on||CHASE.on||FUN.blow>0||PUP.hw>0||(SANTA.on&&SANTA.ph>0&&SANTA.ph<9)
+ if(!h){if(!near){TH.nx=T+3;return}if(T<TH.nx||WBALL.on||busy)return;const L=PALS.men.filter(o=>o.i!=3&&o.pose!='leash'&&!o.mate&&(o.m=='watch'||o.m=='walk')&&inLawn(o.x,o.z,1.3));if(!L.length){TH.nx=T+1.5;return}const V=L.filter(thSee);if(!V.length&&T<TH.nx+7)return;const o=(V.length?V:L)[PR()*(V.length||L.length)|0];TH.h=o;o.m='throw';o.t=60;o.stuck=0;TH.kind=TH.last=TH.last=='disc'?'ball':'disc';TH.n=1+(PR()*3|0);thAim();thSay(o,TH.kind=='disc'?'원반 간다~ 🥏':['얘들아, 공 간다! 🎾','받아라~ 🎾'][PR()*2|0],1900);return}
+ if(h.m!='throw'||!near||busy&&TH.ph!=2)return thEnd(T);TH.t+=dt
+ if(TH.ph==1){const t=TH.t,dc=TH.kind=='disc',u=cl((t-.7)/.5,0,1),r=cl((t-1.35)/.16,0,1),tw=dc?-1.15*u+1.35*r:-.25*u+.3*r;h.yaw+=angd(TH.yaw+tw-h.yaw)*Math.min(1,dt*(r?22:8));TH.pt=dc?-1.25*cl(t/.4,0,1):-.5*cl(t/.3,0,1)-2.9*u+1.75*r;TH.hand=thHand();if(r>=.75){thGo();TH.ph=2;TH.t=0}return}
+ if(!WBALL.on||WBALL.by!=h)return thEnd(T);TH.pt+=(0-TH.pt)*Math.min(1,dt*5)
+ const l=Math.hypot(WBALL.x-h.x,WBALL.z-h.z);if(WBALL.drop>0&&WBALL.drop<1.9){if(!TH.ok){TH.ok=1;thSay(h,['잘했어! 👏','옳지, 최고야! 👍','아이 똑똑해! 😊'][PR()*3|0],1700)}if(l>.62&&!(h.stuck>.6)){manTo(h,WBALL.x,WBALL.z,1.5,dt);h.go=1}else{TH.pt=-.75;if(WBALL.drop<.8){const n=TH.n;ballOver();if(--TH.n>0&&!busy)thAim();else thEnd(T);TH.n=n-1}}}else{TH.ok=0;h.yaw+=angd(Math.atan2(WBALL.x-h.x,WBALL.z-h.z)-h.yaw)*Math.min(1,dt*3)}}
 /* ---- 본관 옆 고양이 2마리: 앉아 있다가 또리가 가까이 오면 멀리 달아남 ---- */
 const CATS={list:[],away:0}
 function catsBuild(W,dog){const M=[
@@ -2560,7 +2579,7 @@ function palsDraw(T,m1){const dc=Math.hypot(PAREA.x-X,PAREA.z-Z);if(!PALS.buf)re
   for(const e of [-1,1]){let pt=Math.sin(T2*1.3)*.04,rl=e*.06;if(h.pose=='pocket'){pt=-.14;rl=e*.12}if(h.pose=='back'){pt=.48;rl=-e*.2}if(h.pose=='leash'&&e>0)pt=-.5
    if(h.i==3&&FUN.blow>0&&e>0){pt=-1.75;rl=-.45}else if(h.pose=='kid'){pt=-.1-on*1.25;rl=e*.06-e*on*(.28+.2*Math.sin(u*14))}else if(h.pose!='back'&&e<0){pt=pt*(1-on)-on*2.75;rl=rl*(1-on)+on*(-.25+Math.sin(u*9)*.28)}
    if(h.pose!='pocket')pt+=-e*sw*(h.pose=='back'?.15:.8);if(tk>.02&&!(h.pose=='leash'&&e>0)){const w=e>0?1:.55;pt=pt*(1-tk*w)+tk*w*(-.95+Math.sin(T*4.2+e)*.3);rl=rl*(1-tk*w)+tk*w*(e*.1+Math.sin(T*3.1+e*2)*.16)}
-   const S=at(e*.355,1.55,0);dr(P.arm,...S,h.yaw,pt,rl);if(P.leash&&e>0)dr(P.leash,...S,h.yaw,pt,rl)}}
+   if(TH.h==h&&e>0){pt=TH.pt||pt;rl=0}const S=at(e*.355,1.55,0);dr(P.arm,...S,h.yaw,pt,rl);if(P.leash&&e>0)dr(P.leash,...S,h.yaw,pt,rl)}}
  g.uniform1f(ur,0);g.uniform1f(up,0);g.uniform3f(m1('tint'),1,1,1)}
 const WK={cx:0,cz:0,D:{x:0,z:0,yaw:0,ph:0,still:0,hop:-9}}
 function walkBuild(){if(WALK.ready)return;const W=YACHT();WK.w=W
@@ -2611,6 +2630,7 @@ function walkDraw(t){const T=t/1000,cw=c.width,chh=c.height,ff=Math.max(1.05,Mat
  g.uniform3f(ul,...tailLoc);g.drawArrays(g.TRIANGLES,tailStart/6,(legStart-tailStart)/6)
  for(let k=0;k<4;k++){g.uniform3f(ul,...legLoc[k]);g.drawArrays(g.TRIANGLES,(legStart+k*LEGF)/6,LEGF/6)}
  g.uniform4f(uo,dogX+Math.sin(dogYaw)*HZ*DS,dogY+HP*DS,dogZ+Math.cos(dogYaw)*HZ*DS,dogYaw+headYaw);g.uniform3f(ul,...headLoc);g.uniform1f(m1('rl'),headRoll);g.uniform1f(m1('pt'),headPitch);g.drawArrays(g.TRIANGLES,headStart/6,((isXmas()?tailStart:hatStart)-headStart)/6)
+ if(TH.hand&&TH.kind!='disc'){g.uniform1f(m1('rl'),0);g.uniform1f(m1('pt'),0);g.uniform3f(ul,0,0,0);g.uniform1f(m1('scl'),.95);g.uniform4f(uo,...TH.hand,0);g.drawArrays(g.TRIANGLES,ballStart/6,(ballEnd-ballStart)/6)}
  if(WBALL.on&&WBALL.kind!='disc'){g.uniform1f(m1('rl'),0);g.uniform1f(m1('pt'),WBALL.h||WBALL.drop?0:WBALL.t*7*Math.min(1,Math.hypot(WBALL.vx,WBALL.vz)));g.uniform3f(ul,0,0,0);g.uniform1f(m1('scl'),.95);g.uniform4f(uo,WBALL.x,WBALL.y,WBALL.z,Math.atan2(WBALL.vx,WBALL.vz));g.drawArrays(g.TRIANGLES,ballStart/6,(ballEnd-ballStart)/6)}
  palsDraw(T,m1);lifeDraw(T,m1,fx);funDraw(T,m1)
  g.uniform1f(m1('rl'),0);g.uniform1f(m1('pt'),0);g.uniform3f(ul,0,0,0);g.uniform1f(m1('scl'),1);g.uniform2f(m1('nf'),1.001,.08)}
@@ -2637,13 +2657,13 @@ function walkStep(t,dts){const T=t/1000,W=WK.w,D=WK.D;let u=m+(keys.KeyD||0)-(ke
  const lk=!go&&!tn&&!v&&T-D.still>.25?1:0;D.look=(D.look||0)+(lk-(D.look||0))*Math.min(1,dts*(lk?5:12));if(!go){headYaw=headYaw*.35+1.95*D.look;headRoll*=.6}
  let e=(D.want||0)-D.yaw;e=Math.atan2(Math.sin(e),Math.cos(e));D.yaw+=e*Math.min(1,dts*14);const hop=T-D.hop;if(hop<.6)dogY+=Math.abs(Math.sin(hop/.3*Math.PI))*.28
  if(T-(D.patT||-9)<.2){tailLoc[0]=Math.sin(T*22)*.17;headPitch=-.16+Math.sin(T*7)*.04;headYaw*=.4}dogX=D.x;dogZ=D.z;dogYaw=D.yaw}
-function walkFrame(t,dts){walkStep(t,Math.max(.001,dts));if(Math.hypot(WK.D.x-PAREA.x,WK.D.z-PAREA.z)<190||PALS.dogs.some(d=>d.fr||d.m=='home'))palsStep(t/1000,Math.max(.001,dts));lifeStep(t/1000,Math.max(.001,dts));ballStep(t/1000,Math.max(.001,dts));funStep(t/1000,Math.max(.001,dts));catsStep(t/1000,Math.max(.001,dts));mapMark();walkDraw(t);placeBubble();chatDraw()}
+function walkFrame(t,dts){walkStep(t,Math.max(.001,dts));if(Math.hypot(WK.D.x-PAREA.x,WK.D.z-PAREA.z)<190||PALS.dogs.some(d=>d.fr||d.m=='home'))palsStep(t/1000,Math.max(.001,dts));lifeStep(t/1000,Math.max(.001,dts));ballStep(t/1000,Math.max(.001,dts));thStep(t/1000,Math.min(.05,Math.max(.001,dts)));funStep(t/1000,Math.max(.001,dts));catsStep(t/1000,Math.max(.001,dts));mapMark();walkDraw(t);placeBubble();chatDraw()}
 function walkTap(px,py){const me=project(dogX,dogY+.6,dogZ),md=me?Math.hypot(me[0]-px,me[1]-py)/me[3]:9;let pd=null,pb=1.15;for(const d of PALS.dogs){if(d.me||Math.hypot(d.x-X,d.z-Z)>32)continue;const k=project(d.x,.45,d.z);if(!k)continue;const r=Math.max(0,Math.hypot(k[0]-px,k[1]-py)-14)/k[3];if(r<pb){pb=r;pd=d}}if(pd&&pb<md)return friendTap(pd);const k=project(dogX,dogY+.6,dogZ);if(k&&Math.hypot(k[0]-px,k[1]-py)<1.1*k[3]){WK.D.hop=performance.now()/1000;woof();say('멍멍! 💕',1600)}}
 function enterWalk(){if(!g)return toast('이 폰에서는 산책 공간을 쓸 수 없어요');if(WALK.on||ROOM.on||BUILD.on||anySheet()||!gDone||fetchS||kissS)return
  toast('산책 준비 중… 🐾',0);setTimeout(()=>{try{walkBuild()}catch(err){toast('산책 공간을 불러오지 못했어요');return}
  $('toast').hidden=true;WALK.saved={X,Z,A,B,CY};WALK.on=true;window._walkDay=true;applySky();pushLayer('walk');document.body.classList.add('walking');$('titleText').textContent=dogName()+'와 요트장 산책';$('candleMark').hidden=true;bubble.hidden=true;ballPos=null
  X=0;Z=-164.5;A=Math.PI+.1;B=-.03;CY=1.75;const D=WK.D;D.x=-.44;D.z=-160.12;D.yaw=D.want=Math.PI;D.still=0;D.R=null;PLAY.k=0;PLAY.in=false;PLAY.t0=performance.now()/1000;say('산책 가자! 🐾',2200)},60)}
-function exitWalk(){if(!WALK.on)return;ballOver();funReset();for(const e of CHAT.el)e.hidden=true;document.body.classList.remove('atLawn');MAP.lawn=null;playEnd();PLAY.k=0;if(PAT.h){PAT.h.pet=0;PAT.h=null}sayWho=null;WALK.on=false;window._walkDay=false;applySky();const s=WALK.saved;X=s.X;Z=s.Z;A=s.A;B=s.B;CY=s.CY;document.body.classList.remove('walking');applyText();bubble.hidden=true;dogX=0;dogZ=10;dogY=0;dogYaw=0;for(const L of legLoc){L[0]=L[1]=L[2]=0}dirty=true}
+function exitWalk(){if(!WALK.on)return;ballOver();thEnd();funReset();for(const e of CHAT.el)e.hidden=true;document.body.classList.remove('atLawn');MAP.lawn=null;playEnd();PLAY.k=0;if(PAT.h){PAT.h.pet=0;PAT.h=null}sayWho=null;WALK.on=false;window._walkDay=false;applySky();const s=WALK.saved;X=s.X;Z=s.Z;A=s.A;B=s.B;CY=s.CY;document.body.classList.remove('walking');applyText();bubble.hidden=true;dogX=0;dogZ=10;dogY=0;dogYaw=0;for(const L of legLoc){L[0]=L[1]=L[2]=0}dirty=true}
 WALK.ds=.5
 $('walkBtn').onclick=e=>{e.stopPropagation();newsClose();if(!LS.get('walkTried',false)){LS.set('walkTried',true);$('walkBtn').classList.remove('thump')}enterWalk()}
 /* 새 메뉴 안내: 한 번만 뜨고, 산책 단추는 처음 눌러 볼 때까지 쿵쿵 움직임 */
