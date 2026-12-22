@@ -2266,7 +2266,7 @@ function chaseStart(d){const D=WK.D;if(CHASE.on||PLAY.on||FUN.tr.on)return false
 function chaseEnd(){if(!CHASE.on)return;CHASE.on=false;PLAY.t0=performance.now()/1000}
 /* 한 걸음: 움직인 거리와 방향을 돌려줌 */
 function chaseStep(dt){const C=CHASE,D=WK.D;C.t+=dt;C.v+=((C.t<.45?0:6.9)-C.v)*Math.min(1,dt*4);C.s=Math.min(C.P.T,C.s+C.v*dt);const [x,z,a]=onPath(C.P.P,C.P.L,C.s),m=Math.hypot(x-D.x,z-D.z);D.x=x;D.z=z;C.yaw=C.v<.4?Math.atan2(C.cat.x-x,C.cat.z-z):a
- A+=angd(Math.PI-C.yaw-A)*Math.min(1,dt*2.6);if(C.s>=C.P.T-.3||(inLawn(x,z,.7)&&C.P.T-C.s<6)){C.on=false;C.end=performance.now();PLAY.in=true;playStart();say('여기서 좀 놀다 갈게! 🐾',4000)}return m}
+ A+=angd(Math.PI-C.yaw-A)*Math.min(1,dt*2.6);if(C.s>=C.P.T-.3||(inLawn(x,z,.7)&&C.P.T-C.s<6)){C.on=false;C.end=performance.now();PLAY.in=true;playStart();hiStart('여기서 좀 놀다 갈게! 🐾')}return m}
 /* 고양이는 또리보다 조금 앞서 달림 */
 function chaseCatV(d){if(!CHASE.on||CHASE.cat!=d)return 8;const gap=(CHASE.P.T-CHASE.s)-(d.w.T-d.s);return cl(CHASE.v+(-1.6-gap)*1.8,3.5,11)}
 /* 놀이공간에 닿으면 고양이는 다른 데로 감 */
@@ -2291,7 +2291,14 @@ function menStep(T,dt){const D=PALS.dogs,blow=FUN.blow>0?PALS.men[3]:null;for(co
  h.hy+=((am&&!o?cl(a,-.7,.7):cl(a,-.95,.95))-h.hy)*f;const say=o&&h.m=='talk'&&manSay(h);h.talk=(h.talk||0)+((say?1:0)-(h.talk||0))*Math.min(1,dt*6);h.hp+=((o&&h.m!='meet'?(say?0:Math.abs(Math.sin(T*2.6))*.14):cl(1.2/Math.max(1.5,Math.hypot(tx-h.x,tz-h.z)),.06,.5))-h.hp)*f;if(T>h.na){h.act=T;h.na=T+12+PR()*14}}}
 /* 지금 말하는 차례인지: 첫째 사람 0.6초, 둘째 3.6초, 둘째 7초, 첫째 10초 */
 function manSay(h){const t=h.tk,F=h.first?[[.6,3.4,0],[10,12.9,1]]:[[3.7,6.4,0],[7,9.8,1]];for(const [a,b,i] of F)if(t>a&&t<b)return h.ln[i];return null}
-function chatDraw(){if(WALK.on&&PUP.hw>0){const L=[...PALS.dogs,...PUP.list].filter(d=>!d.me&&d.m=='howl'&&d.hs>.3&&Math.hypot(d.x-WK.D.x,d.z-WK.D.z)<22&&(d.x-X)*Math.sin(A)-(d.z-Z)*Math.cos(A)>1.5);return chatShow(L.slice(0,3).map(d=>[d.x,d.k*(d.L+1.75),d.z,d.name=='아기'?'아우~':'아우~~ 🎵']))}const L=WALK.on?PALS.men.filter(h=>h.mate&&h.m=='talk'&&Math.hypot(h.x-WK.D.x,h.z-WK.D.z)<26&&manSay(h)):[];chatShow(L.map(h=>[h.x,2.2*h.k+.08,h.z,manSay(h).replace('@',dogName())]))}
+/* ---- 놀이터에 오면 친구들이 달려와 반겨 줌: 어서 와! 반가워! 또리 안녕! ---- */
+const HI={t0:-99,L:[]}
+function hiStart(later){const T=performance.now()/1000,D=WK.D;if(T-HI.t0<25){say(later,4000);return}HI.t0=T;const s=Math.sin(A),q=Math.cos(A),W=WK.w,tx=['어서 와! 🐾','반가워! 💕',dogName()+' 안녕! 👋'],F=PALS.dogs.filter(d=>!d.me&&!funBusy(d)&&d.m!='fol').sort((p,r)=>Math.hypot(p.x-D.x,p.z-D.z)-Math.hypot(r.x-D.x,r.z-D.z)).slice(0,5),spot=(o,b)=>{for(const k of [1,.8,1.25,.6]){const x=D.x+s*b*k+q*o,z=D.z-q*b*k+s*o;if(W.walk(x,z)&&W.walk(x+.3,z)&&W.walk(x-.3,z))return [x,z]}return [D.x+s*1.8,D.z-q*1.8]};
+ /* 가까운 셋이 앞에 나란히, 둘은 뒤에서 */const P=[[-2.2,2.5],[0,3.2],[2.2,2.5],[-3.4,4],[3.4,4]];F.sort((p,r)=>((p.x-D.x)*q+(p.z-D.z)*s)-((r.x-D.x)*q+(r.z-D.z)*s));const O=F.length>=5?[3,0,1,2,4]:[0,1,2,3];HI.L=[];F.forEach((d,i)=>{funFree(d);d.hold=null;d.o=null;const k=O[i];[d.gx,d.gz]=spot(...P[k]);d.m='hi';d.t=5.4;d.hk=k;d.hj=0;if(k<3)HI.L[k]={d,s:tx[k],a:1+[0,1.6,.8][k]}});if(PLAY.on&&PLAY.d){PLAY.d.m='hi';PLAY.d.t=5;PLAY.d.hk=9}
+ setTimeout(()=>{if(WALK.on&&PLAY.on&&!MG.on&&bubble.hidden)say(later,3600)},5300)}
+function hiDog(d,T,dt,W){const K=WK.D;if(d.t<=0||T-HI.t0>5.6){d.m='idle';d.t=.3+PR()*.8;return [0,0,0]}if(d.me){d.v=0;const L=HI.L.filter(Boolean),h=L[Math.min(L.length-1,(T-HI.t0)/1.6|0)];if(h)d.yaw+=angd(Math.atan2(h.d.x-d.x,h.d.z-d.z)-d.yaw)*Math.min(1,dt*3);return [0,-.12,0]}
+ const dx=d.gx-d.x,dz=d.gz-d.z,r=Math.hypot(dx,dz);if(r>1.3&&T-HI.t0<4){palMove(d,d.gx,d.gz,Math.min(6.4,2+r*1.6),dt,W);return [0,0,0]}if(r>.12){const v=Math.min(r,2.6*dt),x=d.x+dx/r*v,z=d.z+dz/r*v;if(W.walk(x,z)){d.x=x;d.z=z}}d.v=0;d.yaw+=angd(Math.atan2(K.x-d.x,K.z-d.z)-d.yaw)*Math.min(1,dt*8);const u=T-HI.t0-(1+[0,1.6,.8,1.2,2][d.hk]);if(u>0&&d.hj<2&&u>d.hj*.75){d.hj++;d.hopT=T;if(d.hj==1&&d.hk<3)bark()}return [Math.sin(T*3+d.i)*.18,-.22,0]}
+function chatDraw(){if(WALK.on&&HI.L.length){const T=performance.now()/1000-HI.t0;if(T<5.6&&!MG.on)return chatShow([0,1,2].map(i=>{const h=HI.L[i];return h&&T>h.a&&h.d.m=='hi'?[h.d.x,h.d.k*(h.d.L+1.75)+(h.d.jy||0)*.4+(i==1?.95:0),h.d.z,h.s]:null}));HI.L=[]}if(WALK.on&&PUP.hw>0){const L=[...PALS.dogs,...PUP.list].filter(d=>!d.me&&d.m=='howl'&&d.hs>.3&&Math.hypot(d.x-WK.D.x,d.z-WK.D.z)<22&&(d.x-X)*Math.sin(A)-(d.z-Z)*Math.cos(A)>1.5);return chatShow(L.slice(0,3).map(d=>[d.x,d.k*(d.L+1.75),d.z,d.name=='아기'?'아우~':'아우~~ 🎵']))}const L=WALK.on?PALS.men.filter(h=>h.mate&&h.m=='talk'&&Math.hypot(h.x-WK.D.x,h.z-WK.D.z)<26&&manSay(h)):[];chatShow(L.map(h=>[h.x,2.2*h.k+.08,h.z,manSay(h).replace('@',dogName())]))}
 function chatShow(L){const W=c.clientWidth;for(let i=0;i<3;i++){let e=CHAT.el[i];if(!e){e=CHAT.el[i]=document.createElement('div');e.className='chat';e.hidden=true;document.body.append(e)}const h=L[i],p=h&&project(h[0],h[1],h[2]);if(!p||p[0]<-20||p[0]>W+20){if(!e.hidden)e.hidden=true;continue}const s=h[3];if(e.textContent!=s)e.textContent=s;e.hidden=false;const w=e.offsetWidth/2+4;e.style.left=Math.max(w,Math.min(W-w,p[0]))+'px';e.style.top=p[1]+'px'}}
 /* ==== 또리네 집 안: 벽난로 거실, 진짜 사진 액자, 영상 나오는 TV ==== */
 const ROOM={on:false,ready:false,D:{x:0,z:0,yaw:0,ph:0,still:0,look:0,hop:-9},P:{},fr:[],act:null,W:5,L:4.4,H:3.9,door:0,idle:0,cx:0,cz:0,k:0,hold:null}
@@ -2474,7 +2481,7 @@ function funBuild(W,part,man){const I=FUN.I
   let x=106.5,z=-79.5;for(let r=0;r<8&&!(W.walk(x,z)&&W.walk(x+1,z)&&W.walk(x-1,z)&&W.walk(x,z+1));r++)x-=1;const y0=Math.atan2(PAREA.x-x,PAREA.z-z),ox=-1.5*Math.cos(y0)-1.25*Math.sin(y0),oz=1.5*Math.sin(y0)-1.25*Math.cos(y0);Object.assign(SANTA,{...m,on:true,x,z,yaw:y0,px:x+ox,pz:z+oz,py:y0+.2,next:0,hy:0,ph:0,t:0,gave:false,near:false,wave:0,lean:0,kid:false});for(const [a,b] of [[0,0],[ox,oz],[ox*.7,oz*.7],[ox+Math.cos(y0),oz-Math.sin(y0)],[ox-Math.cos(y0)*.8,oz+Math.sin(y0)*.8]]){const i=(Math.floor(z+b)-W.GZ)*W.GW+Math.floor(x+a)-W.GX;W.blk[i]=2}
   const e=$('mapSanta').style;e.left=(x-MAP.x0)/MAP.w*100+'%';e.top=(z-MAP.z0)/MAP.h*100+'%'}$('mapSanta').hidden=!SANTA.on}
 function funTone(f0,f1,L,v){try{const a=ac||window.__ac;if(!a||a.state!='running')return;const t=a.currentTime+.01,o=a.createOscillator(),h=a.createGain();o.type='sine';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+L);h.gain.setValueAtTime(v*(LS.get('musicVol2',85)/85),t);h.gain.exponentialRampToValueAtTime(.001,t+L);o.connect(h);h.connect(a.destination);o.start(t);o.stop(t+L+.02)}catch(e){}}
-const funBusy=d=>['ball','carry','give','treat','home','dig','pee','zoom','santa','howl','lick','bfly','mg'].includes(d.m)
+const funBusy=d=>['ball','carry','give','treat','home','dig','pee','zoom','santa','howl','lick','bfly','mg','hi'].includes(d.m)
 function funFree(d){for(const o of PALS.dogs)if(o!=d&&o.o==d){o.o=null;o.m='idle';o.t=.4}d.o=null}
 /* 잔디밭 가장자리 나무 기둥 찾기 (쉬할 자리) */
 function funTrees(W){const L=[];for(let z=-94;z<-56;z++)for(let x=76;x<120;x++){const k=(z-W.GZ)*W.GW+x-W.GX;if(W.blk[k]!=2||![6,19,20,21].includes(W.grid[k]))continue;const tx=x+.5,tz=z+.5;if(SANTA.on&&Math.hypot(tx-SANTA.x,tz-SANTA.z)<4)continue;const a=Math.atan2(PAREA.x-tx,PAREA.z-tz);for(const o of [0,.6,-.6,1.1,-1.1]){const s=[tx+Math.sin(a+o)*.95,tz+Math.cos(a+o)*.95];if(inLawn(s[0],s[1],1.2)&&[[0,0],[.3,0],[-.3,0],[0,.3],[0,-.3]].every(([i,j])=>W.walk(s[0]+i,s[1]+j))){L.push({x:tx,z:tz,sx:s[0],sz:s[1]});break}}}return L}
@@ -2501,7 +2508,7 @@ function funTrail(){const D=WK.D,L=FUN.trail,e=L[L.length-1];if(!e){L.push({x:D.
 function trailAt(s){const L=FUN.trail;if(s<=L[0].s)return [L[0].x,L[0].z];for(let i=L.length-1;i>0;i--)if(L[i-1].s<=s){const a=L[i-1],b=L[i],f=cl((s-a.s)/((b.s-a.s)||1),0,1);return [a.x+(b.x-a.x)*f,a.z+(b.z-a.z)*f]}return [L[0].x,L[0].z]}
 function runPath(d,v,dt){d.v+=(v-d.v)*Math.min(1,dt*6);d.ps+=d.v*dt;const [x,z,a]=onPath(d.wp.p,d.wp.L,Math.min(d.ps,d.wp.T));d.yaw+=angd(a-d.yaw)*Math.min(1,dt*10);d.x=x;d.z=z;return d.ps>=d.wp.T}
 function mkPath(d,x,z){const p=lifePath(WK.w,[[d.x,d.z],[x,z]]);if(!p||p.length<2)return false;p[0]=[d.x,d.z];const L=[0];for(let j=1;j<p.length;j++)L.push(L[j-1]+Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]));d.wp={p,L,T:L[L.length-1]};d.ps=0;return true}
-function funDog(d,T,dt,W){let hy=0,hp=0,sit=0;const R=FUN.tr;if(d.m=='mg')return mgDog(d,T,dt);if(d.m!='pee'&&d.lift){d.lift=0;d.pt=0;d.pud=0}
+function funDog(d,T,dt,W){let hy=0,hp=0,sit=0;const R=FUN.tr;if(d.m=='mg')return mgDog(d,T,dt);if(d.m=='hi')return hiDog(d,T,dt,W);if(d.m!='pee'&&d.lift){d.lift=0;d.pt=0;d.pud=0}
  if(d.fr&&d.m!='home'&&d.m!='treat'){if(PLAY.on){if(d.m=='fol'){d.m='idle';d.t=.3;d.wp=null}}else if(d.m!='fol'){funFree(d);d.m='fol';d.fs=null;d.wp=null;d.hold=null}}
  if(d.m=='fol'){const D=WK.D,i=PALS.dogs.filter(o=>o.fr).indexOf(d),lag=1.75+i*1.35
   if(d.fs==null){/* 또리 뒤까지 길을 찾아 달려옴 */if(!d.wp){let best=1e9,bs=0;for(const e of FUN.trail){const r=Math.hypot(e.x-d.x,e.z-d.z);if(r<best){best=r;bs=e.s}}if(best<1.3&&bs<=FUN.S-lag+.3){d.fs=bs;return [0,0,0]}if(Math.hypot(D.x-d.x,D.z-d.z)<3){d.fs=1;return [0,0,0]}if(!mkPath(d,D.x,D.z)){d.fs=FUN.S-lag;[d.x,d.z]=trailAt(d.fs);return [0,0,0]}}if(runPath(d,6.4,dt)||Math.hypot(D.x-d.x,D.z-d.z)<1.9)d.wp=null,d.v=0;return [0,-.08,0]}
@@ -2640,7 +2647,7 @@ function thHand(){const h=TH.h,s=Math.sin(h.yaw),q=Math.cos(h.yaw),k=h.k,f=-.66*
 function thGo(){const h=TH.h,[x,y,z]=thHand(),dc=TH.kind=='disc',T1=1.15,b=[TH.tx,TH.tz],s=Math.sin(TH.yaw),q=Math.cos(TH.yaw),w=(PR()<.5?-1:1)*1.5;TH.hand=null
  Object.assign(WBALL,{on:true,by:h,x,y,z,h:null,t:0,hx:h.x+s*1.75,hz:h.z+q*1.75,n:0,drop:0,tx:b[0],tz:b[1],vx:(b[0]-x)/T1,vz:(b[1]-z)/T1,vy:(.14-y+4.9*T1*T1)/T1,kind:dc?'disc':'',T1:1.9,sx:x,sy:y,sz:z,cx:q*w,cz:-s*w});if(Math.hypot(h.x-WK.D.x,h.z-WK.D.z)<26)sfx('whoosh')
  const me=PLAY.on&&!funBusy(PLAY.d)&&PR()<.85?[PLAY.d]:[],F=PALS.dogs.filter(d=>!d.me&&!funBusy(d)&&d.m!='fol'&&d.m!='home').sort(()=>PR()-.5).slice(0,4);for(const d of [...me,...F]){funFree(d);d.hold=null;d.m='ball';d.o=null;d.bd=dc?(d.me?.05:.3+PR()*.8):.15+PR()*.6;d.t=20}if(me.length)woof()}
-function thStep(T,dt){const h=TH.h,D=WK.D,near=Math.hypot(D.x-PAREA.x,D.z-PAREA.z)<48,busy=MG.on||FUN.tr.on||CHASE.on||FUN.blow>0||PUP.hw>0||(SANTA.on&&SANTA.ph>0&&SANTA.ph<9)
+function thStep(T,dt){const h=TH.h,D=WK.D,near=Math.hypot(D.x-PAREA.x,D.z-PAREA.z)<48,busy=MG.on||HI.L.length>0||FUN.tr.on||CHASE.on||FUN.blow>0||PUP.hw>0||(SANTA.on&&SANTA.ph>0&&SANTA.ph<9)
  if(!h){if(!near){TH.nx=T+3;return}if(T<TH.nx||WBALL.on||busy)return;const L=PALS.men.filter(o=>o.i!=3&&o.pose!='leash'&&!o.mate&&(o.m=='watch'||o.m=='walk')&&inLawn(o.x,o.z,1.3));if(!L.length){TH.nx=T+1.5;return}const V=L.filter(thSee);if(!V.length&&T<TH.nx+7)return;const o=(V.length?V:L)[PR()*(V.length||L.length)|0];TH.h=o;o.m='throw';o.t=60;o.stuck=0;TH.kind=TH.last=TH.last=='disc'?'ball':'disc';TH.n=1+(PR()*3|0);thAim();thSay(o,TH.kind=='disc'?'원반 간다~ 🥏':['얘들아, 공 간다! 🎾','받아라~ 🎾'][PR()*2|0],1900);return}
  if(h.m!='throw'||!near||busy&&TH.ph!=2)return thEnd(T);TH.t+=dt
  if(TH.ph==1){const t=TH.t,dc=TH.kind=='disc',u=cl((t-.7)/.5,0,1),r=cl((t-1.35)/.16,0,1),tw=dc?-1.15*u+1.35*r:-.25*u+.3*r;h.yaw+=angd(TH.yaw+tw-h.yaw)*Math.min(1,dt*(r?22:8));TH.pt=dc?-1.25*cl(t/.4,0,1):-.5*cl(t/.3,0,1)-2.9*u+1.75*r;TH.hand=thHand();if(r>=.75){thGo();TH.ph=2;TH.t=0}return}
@@ -2875,7 +2882,7 @@ function palsStep(T,dt){const W=WK.w,D=PALS.dogs;dt=Math.min(.05,dt)
    else if(d.m=='nose'){hp=.75+Math.sin(T*8+d.i)*.08;hy=Math.sin(T*1.3+d.i)*.5}else{hy=Math.sin(T*.8+d.i*2)*.8;hp=-.08;sit=d.sit0||0}
    if(d.t<=0)palPick(d,W,T)}
   const mv=Math.hypot(d.x-x0,d.z-z0),sp=mv/dt;d.ph+=mv*(sp>3?2.7:4.4)*.5/d.k*(d.L<.35?1.5:1);d.am=Math.min(1,sp/1.2);if(d.m=='dig'){d.ph+=dt*17;d.am=.85}{const u=(T-(d.hopT||-9))/.58;d.jy=u<1?Math.sin(u*Math.PI)*.85:0}const f=Math.min(1,dt*7);d.gal+=((sp>2.8?1:0)-d.gal)*f;d.sit+=(sit-d.sit)*f;d.hy+=(hy-d.hy)*f;d.hp+=(hp-d.hp)*f
-  d.wag+=dt*(d.m=='held'||(d.m=='sniff'&&d.at)?17:d.m=='run'?12:8)}
+  d.wag+=dt*(d.m=='held'||(d.m=='sniff'&&d.at)?17:d.m=='run'?12:d.m=='hi'?19:8)}
  /* 서로 겹치지 않게 */
  for(let i=0;i<D.length;i++)for(let j=i+1;j<D.length;j++){const a=D[i],b=D[j];if((a.o==b&&a.m=='sniff')||(b.o==a&&b.m=='sniff'))continue;const dx=b.x-a.x,dz=b.z-a.z,l=Math.hypot(dx,dz)||.01,m=.95;if(l<m){const w=(m-l)/2/l,mv=(o,x,z)=>{if(o.m!='held'&&o.m!='fol'&&o.m!='home'&&o.m!='treat'&&o.m!='dig'&&W.walk(x,z)){o.x=x;o.z=z}};mv(a,a.x-dx*w,a.z-dz*w);mv(b,b.x+dx*w,b.z+dz*w)}}
  menStep(T,dt)}
@@ -2967,7 +2974,7 @@ function lampStep(T,dt){const D=WK.D,l=LP.l;LP.t+=dt;if(Math.hypot(D.x-l.x,D.z-l
 function lampPose(T){if(LP.ph!='pee')return;const k=Math.min(1,LP.t*4,Math.max(0,(3.1-LP.t)*4));for(const L of legLoc)L[0]=L[1]=L[2]=0;legLoc[2][0]=.32*k;legLoc[2][1]=.42*k;legLoc[2][2]=-.05;headLoc[0]=headLoc[1]=headLoc[2]=0;headYaw=Math.sin(T*1.4)*.35;headPitch=-.1;headRoll=0;tailLoc[0]=Math.sin(T*6)*.06;dogY=0}
 function walkStep(t,dts){const T=t/1000,W=WK.w,D=WK.D;let u=m+(keys.KeyD||0)-(keys.KeyA||0),v=n+(keys.KeyS||0)-(keys.KeyW||0);const SP=7
  /* 잔디밭에 들어서면 바로 친구들에게 감 (누르고 있던 조그셔틀은 놓았다가 다시 건드릴 때까지 무시) */
- if(!inLawn(D.x,D.z,1.3))PLAY.in=false;else if(!CHASE.on&&!PLAY.in&&inLawn(D.x,D.z,1)&&T-(PLAY.gt||0)>.5){PLAY.in=true;if(!PLAY.on)playStart();say('친구들과 좀 놀다 갈게',4000)}
+ if(!inLawn(D.x,D.z,1.3))PLAY.in=false;else if(!CHASE.on&&!PLAY.in&&inLawn(D.x,D.z,1)&&T-(PLAY.gt||0)>.5){PLAY.in=true;if(!PLAY.on)playStart();hiStart('친구들과 좀 놀다 갈게')}
  lampTry(T);if(PLAY.on||CHASE.on||LP.on)u=v=0
  /* 좌우 = 방향 전환(보는 쪽이 돌아감), 위아래 = 앞뒤로 걷기 */
  const tn=Math.abs(u)<.18?0:Math.sign(u)*(Math.min(1,Math.abs(u))-.18)/.82;A+=tn*1.7*dts;const inp=!PLAY.on&&!CHASE.on&&!LP.on&&(Math.abs(m)+Math.abs(n)>.05||Math.abs(u)+Math.abs(v)>.05);u=0;if(Math.abs(v)<.12)v=0
@@ -2994,7 +3001,7 @@ function enterWalk(){if(!g)return toast('이 폰에서는 산책 공간을 쓸 �
  toast('산책 준비 중… 🐾',0);setTimeout(()=>{try{walkBuild()}catch(err){toast('산책 공간을 불러오지 못했어요');return}
  $('toast').hidden=true;WALK.saved={X,Z,A,B,CY};WALK.on=true;window._walkDay=true;applySky();pushLayer('walk');document.body.classList.add('walking');$('titleText').textContent=dogName()+'와 요트장 산책';$('candleMark').hidden=true;bubble.hidden=true;ballPos=null
  X=0;Z=-164.5;A=Math.PI+.1;B=-.03;CY=1.75;const D=WK.D;D.x=-.44;D.z=-160.12;D.yaw=D.want=Math.PI;D.still=0;D.R=null;PLAY.k=0;PLAY.in=false;PLAY.t0=performance.now()/1000;say('산책 가자! 🐾',2200)},60)}
-function exitWalk(){if(!WALK.on)return;LP.on=false;mgEnd(false);ballOver();thEnd();funReset();for(const e of CHAT.el)e.hidden=true;document.body.classList.remove('atLawn');MAP.lawn=null;playEnd();PLAY.k=0;if(PAT.h){PAT.h.pet=0;PAT.h=null}sayWho=null;WALK.on=false;window._walkDay=false;applySky();const s=WALK.saved;X=s.X;Z=s.Z;A=s.A;B=s.B;CY=s.CY;document.body.classList.remove('walking');applyText();bubble.hidden=true;dogX=0;dogZ=10;dogY=0;dogYaw=0;for(const L of legLoc){L[0]=L[1]=L[2]=0}dirty=true}
+function exitWalk(){if(!WALK.on)return;HI.L=[];HI.t0=-99;LP.on=false;mgEnd(false);ballOver();thEnd();funReset();for(const e of CHAT.el)e.hidden=true;document.body.classList.remove('atLawn');MAP.lawn=null;playEnd();PLAY.k=0;if(PAT.h){PAT.h.pet=0;PAT.h=null}sayWho=null;WALK.on=false;window._walkDay=false;applySky();const s=WALK.saved;X=s.X;Z=s.Z;A=s.A;B=s.B;CY=s.CY;document.body.classList.remove('walking');applyText();bubble.hidden=true;dogX=0;dogZ=10;dogY=0;dogYaw=0;for(const L of legLoc){L[0]=L[1]=L[2]=0}dirty=true}
 WALK.ds=.5
 $('roomBtn').onclick=e=>{e.stopPropagation();if(g)enterRoom();else openSheet('house')}
 $('walkBtn').onclick=e=>{e.stopPropagation();newsClose();if(!LS.get('walkTried',false)){LS.set('walkTried',true);$('walkBtn').classList.remove('thump')}enterWalk()}
