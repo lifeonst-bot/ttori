@@ -702,12 +702,6 @@ const LCH=[[53,57,60],[53,57,60],[48,52,55],[53,57,60],[48,52,58],[53,57,60],[48
 /* 크리스마스 캐럴 (모두 저작권이 끝난 옛 노래, 기억 기반 편곡). 단위: 8분음표 1칸 */
 const C_=[48,52,55],F_=[53,57,60],G_=[43,47,50],D_=[50,54,57],A_=[45,48,52],E_=[40,44,47]
 const SONGS={
- /* 카트 달리기 음악 (직접 만든 가락) */
- kart:{n:[[72,1],[76,1],[79,1],[76,1],[84,2],[79,2],[81,1],[81,1],[79,1],[77,1],[76,2],[72,2],[74,1],[77,1],[79,1],[83,1],[81,1],[79,1],[77,1],[74,1],[76,2],[79,1],[76,1],[72,4],
-  [81,1],[84,1],[81,1],[76,1],[79,2],[76,2],[77,1],[81,1],[84,1],[81,1],[79,2],[77,2],[79,1],[79,1],[81,1],[83,1],[86,2],[83,2],[84,3],[79,1],[84,4],
-  [88,2],[86,1],[84,1],[86,2],[83,2],[84,2],[81,1],[79,1],[81,4],[77,1],[79,1],[81,1],[84,1],[83,1],[81,1],[79,1],[77,1],[76,1],[79,1],[84,1],[79,1],[83,4],
-  [88,2],[86,1],[84,1],[86,2],[83,2],[84,1],[83,1],[81,1],[79,1],[81,2],[84,2],[79,1],[77,1],[76,1],[74,1],[79,2],[83,2],[84,2],[79,2],[84,4]],
-  ch:[C_,F_,G_,C_,A_,F_,G_,C_,G_,A_,F_,C_,G_,A_,G_,C_],bar:8,sp:.15,v:.2},
  lullaby:{n:LUL,ch:LCH,bar:6,sp:.4},
  jingle:{n:[[76,2],[76,2],[76,4],[76,2],[76,2],[76,4],[76,2],[79,2],[72,3],[74,1],[76,8],[77,2],[77,2],[77,3],[77,1],[77,2],[76,2],[76,2],[76,1],[76,1],[76,2],[74,2],[74,2],[76,2],[74,4],[79,4],
   [76,2],[76,2],[76,4],[76,2],[76,2],[76,4],[76,2],[79,2],[72,3],[74,1],[76,8],[77,2],[77,2],[77,3],[77,1],[77,2],[76,2],[76,2],[76,1],[76,1],[79,2],[79,2],[77,2],[74,2],[72,8]],
@@ -733,18 +727,18 @@ const SONGS={
   ch:[C_,C_,G_,C_,C_,C_,G_,C_],bar:8,sp:.24}}
 const isXmasNow=()=>{const q=new URLSearchParams(location.search).get('xmas');if(q)return q=='1';const d=new Date(),m=d.getMonth()+1;return m==12||(m==1&&d.getDate()<=6)}
 let SONG=null,EV=[],LEN=48,REST=12,lastSong=''
-function pickSong(){const pool=window._kart?['kart']:isXmasNow()?['silent','noel','green']:['lullaby'];let k=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1&&k==lastSong)k=pool[(pool.indexOf(k)+1)%pool.length];lastSong=k;SONG=SONGS[k];EV=[];let st=0;for(const [n,d] of SONG.n){if(n)EV.push([st,n,d]);st+=d}LEN=Math.ceil(st/SONG.bar)*SONG.bar;REST=window._kart?0:SONG.bar*2}
+function pickSong(){const pool=isXmasNow()?['silent','noel','green']:['lullaby'];let k=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1&&k==lastSong)k=pool[(pool.indexOf(k)+1)%pool.length];lastSong=k;SONG=SONGS[k];EV=[];let st=0;for(const [n,d] of SONG.n){if(n)EV.push([st,n,d]);st+=d}LEN=Math.ceil(st/SONG.bar)*SONG.bar;REST=SONG.bar*2}
 pickSong()
 const hz=n=>440*Math.pow(2,(n-69)/12)
 let bus=null
 function impulse(){const len=ac.sampleRate*2,b=ac.createBuffer(2,len,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,4)}return b}
 /* 피아노 소리: 망치로 치는 듯한 빠른 시작 + 배음 + 서서히 사라짐 */
 function mbox(n,t,vol,len){for(const [type,mul,v] of [['triangle',1,1],['sine',2,.4],['sine',3,.15],['sine',4,.06]]){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(n)*mul*(1+(mul-1)*.0008);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*v,t+.005);g.gain.exponentialRampToValueAtTime(vol*v*.35,t+.25);g.gain.exponentialRampToValueAtTime(.0005,t+len/(mul>2?2:1));o.connect(g).connect(bus);o.start(t);o.stop(t+len+.05)}}
-function schedule(){while(nextT<ac.currentTime+.8){if(beat>=LEN+REST){beat=0;pickSong()}const step=beat,B=SONG.bar,sp=SONG.sp
+function schedule(){if(window._kart)return kSched();while(nextT<ac.currentTime+.8){if(beat>=LEN+REST){beat=0;pickSong()}const step=beat,B=SONG.bar,sp=SONG.sp
 if(step<LEN){for(const [st,n,d] of EV)if(st==step)mbox(n,nextT,SONG.v||.34,Math.max(1.6,d*sp*2.2))
 const ch=SONG.ch[Math.floor(step/B)]||SONG.ch[SONG.ch.length-1],q=Math.round(B/3);if(step%B==0)mbox(ch[0],nextT,.16,2.2);if(step%B==q)mbox(ch[1],nextT,.09,1.2);if(step%B==q*2)mbox(ch[2],nextT,.09,1.2)}
 nextT+=sp;beat++}}
-function musicVol(){return LS.get('musicVol2',85)/100*.84*(window._kart?.55:1)}
+function musicVol(){return LS.get('musicVol2',85)/100*.84*(window._kart?1.2:1)}
 function startMusic(){try{if(!ac){ac=window.__ac||new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});window.__ac=null;master=ac.createGain();master.connect(ac.destination);bus=ac.createGain();bus.connect(master);const cv=ac.createConvolver();cv.buffer=impulse();const wg=ac.createGain();wg.gain.value=.5;bus.connect(cv);cv.connect(wg);wg.connect(master)}
 master.gain.value=musicVol();if(ac.state!=='running')ac.resume().catch(()=>{});if(!musicTimer||nextT<ac.currentTime){clearInterval(musicTimer);musicTimer=null;nextT=ac.currentTime+.01;beat=0;pickSong();musicTimer=setInterval(schedule,150);schedule()}}catch(e){}musicUI()}
 function stopMusic(){clearInterval(musicTimer);musicTimer=null;try{ac&&ac.suspend()}catch(e){}musicUI()}
@@ -3213,7 +3207,24 @@ function exitKart(){if(!KART.on)return;KART.on=false;kIn0();kEngine(false);kMusi
 const kFmt=t=>{const m=Math.floor(t/60),s=t-m*60;return m+':'+(s<10?'0':'')+s.toFixed(1)}
 function kMsg(t,ms=1300,c=''){const e=$('kMsg');e.className=c;e.textContent=t;clearTimeout(K.mt);e.getAnimations().forEach(a=>a.cancel());e.animate([{transform:'translateX(-50%) scale(.3)',opacity:0},{transform:'translateX(-50%) scale(1.15)',opacity:1},{transform:'translateX(-50%) scale(1)',opacity:1}],{duration:260});K.mt=setTimeout(()=>{e.textContent=''},ms)}
 /* ---- 소리 ---- */
-function kMusic(on){window._kart=on;if(master)master.gain.value=musicVol();if(musicTimer&&ac)beat=1e9}
+function kMusic(on){window._kart=on;if(master)master.gain.value=musicVol();if(musicTimer&&ac)beat=1e9;KM.i=0}
+/* 카트 달리기 음악: 직접 만든 빠른 신시사이저 곡 (가락, 베이스, 반주, 드럼) */
+const KM={i:0,nb:null,sp:60/154/4,
+ ch:[[48,52,55],[43,47,50],[45,48,52],[41,45,48],[48,52,55],[43,47,50],[41,45,48],[43,47,50],[41,45,48],[43,47,50],[40,43,47],[45,48,52],[41,45,48],[43,47,50],[48,52,55],[43,47,50]],
+ ml:[[76,79,0,76,72,0,74,76],[74,0,71,74,79,0,0,77],[76,0,72,76,81,0,79,76],[77,0,76,74,72,0,74,0],[76,79,0,84,79,0,76,79],[83,0,79,81,83,0,0,81],[81,0,84,81,79,0,77,76],[74,0,79,0,83,0,86,0],
+  [84,0,81,84,0,81,77,81],[83,0,79,83,0,79,74,79],[79,0,83,88,0,86,83,79],[84,0,0,81,76,0,81,84],[89,0,88,86,84,0,81,0],[86,0,84,83,79,0,83,0],[84,0,79,76,79,0,84,0],[88,0,86,0,83,0,79,0]]}
+function kSyn(ty,n,t,L,v,cut,dt=0){const o=ac.createOscillator(),h=ac.createGain();o.type=ty;o.frequency.value=hz(n);o.detune.value=dt;h.gain.setValueAtTime(.0001,t);h.gain.linearRampToValueAtTime(v,t+.008);h.gain.setTargetAtTime(v*.55,t+.02,.06);h.gain.setTargetAtTime(.0001,t+L,.03);if(cut){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;o.connect(f);f.connect(h)}else o.connect(h);h.connect(master);o.start(t);o.stop(t+L+.2)}
+function kDrum(k,t,v){const h=ac.createGain();h.connect(master);if(k=='k'){const o=ac.createOscillator();o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(48,t+.1);h.gain.setValueAtTime(v,t);h.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(h);o.start(t);o.stop(t+.2);return}
+ if(!KM.nb||KM.a!=ac){KM.a=ac;KM.nb=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const d=KM.nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const L=k=='s'?.16:k=='c'?.45:.045,n=ac.createBufferSource(),f=ac.createBiquadFilter();n.buffer=KM.nb;f.type=k=='s'?'bandpass':'highpass';f.frequency.value=k=='s'?1900:7000;f.Q.value=.6;h.gain.setValueAtTime(v,t);h.gain.exponentialRampToValueAtTime(.001,t+L);n.connect(f);f.connect(h);n.start(t);n.stop(t+L+.02)}
+function kSched(){while(nextT<ac.currentTime+.8){const i=KM.i++,b=(i>>4)%16,s=i%16,rd=(i>>8)%2,C=KM.ch[b],t=nextT,sp=KM.sp,fill=b%8==7&&s>=12
+ /* 가락: 다음 음이 나올 때까지 이어짐 */
+ if(s%2==0){const M=KM.ml[b],k=s/2,n=M[k];if(n){let e=k+1;while(e<8&&!M[e])e++;const L=Math.min(4,(e-k)*2)*sp*.86;kSyn('square',n,t,L,.115,3600);kSyn('sawtooth',n,t,L,.07,3000,9);if(rd)kSyn('square',n-12,t,L,.05,2000)}
+  kSyn('sawtooth',C[0]-12+(s%4==2?12:0),t,sp*1.5,.2,620)}
+ /* 반주: 통통 튀는 화음과 빠른 아르페지오 */
+ if(s%8==3||s%8==6)for(const n of C)kSyn('sawtooth',n+12,t,sp*1.1,.042,2200);if(rd||b>7)kSyn('triangle',C[s%3]+24+(s%6>2?12:0),t,sp*.7,.06)
+ if(s%4==0)kDrum('k',t,.55);if(s==4||s==12||fill)kDrum('s',t,fill?.2+(s-12)*.06:.34);if(s%4==2)kDrum('h',t,.16);else if(s%2)kDrum('h',t,.06);if(b%8==0&&s==0)kDrum('c',t,.2)
+ nextT+=sp}}
 /* 카트 소리는 배경음악과 따로, 더 크게 */
 function kAC(){try{const a=ac||window.__ac||(window.__ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'}));if(a.state!='running')a.resume().catch(()=>{});return a}catch(e){return null}}
 function kBus(){const a=ac||window.__ac;if(!a||a.state!='running')return null;if(!K.bus||K.bus.a!=a){const h=a.createGain(),q=a.createDynamicsCompressor();q.threshold.value=-14;q.ratio.value=5;q.attack.value=.004;q.release.value=.14;h.connect(q);q.connect(a.destination);const nb=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;K.bus={a,h,nb}}K.bus.h.gain.value=1.25*Math.min(1.15,LS.get('musicVol2',85)/85);return K.bus}
@@ -3225,7 +3236,7 @@ function kSnd(k){if(k=='jump'){kTone(220,950,.42,.5,'square');kNoise(500,3200,.7
 function kEngine(on,v=0,dr=0,bo=0,air=0){try{const a=ac||window.__ac;if(!on||!a||a.state!='running'){if(K.eng){const E=K.eng;K.eng=null;for(const x of [E.g,E.ng,E.tg,E.sg])x.gain.value=0;for(const x of [E.o,E.o2,E.o3,E.n,E.sq,E.vb])try{x.stop()}catch(e){}}return}const B=kBus()
  if(!K.eng||K.eng.a!=a){const O=(ty,f)=>{const o=a.createOscillator();o.type=ty;o.frequency.value=f;o.start();return o},G=(x,to)=>{const h=a.createGain();h.gain.value=0;x.connect(h);h.connect(to||B.h);return h},Fl=(ty,f,q)=>{const x=a.createBiquadFilter();x.type=ty;x.frequency.value=f;x.Q.value=q;return x}
   const o=O('sawtooth',80),o2=O('square',40),o3=O('sawtooth',121),f=Fl('lowpass',900,2.5),m2=a.createGain();m2.gain.value=.5;o.connect(f);o2.connect(f);o3.connect(m2);m2.connect(f);const eg=G(f),n=a.createBufferSource();n.buffer=B.nb;n.loop=true;n.start();const tf=Fl('bandpass',700,.7),nf=Fl('bandpass',2100,5);n.connect(tf);n.connect(nf);const tg=G(tf),ng=G(nf),sq=O('triangle',1150),vb=O('sine',17),vg=a.createGain();vg.gain.value=55;vb.connect(vg);vg.connect(sq.frequency);K.eng={a,o,o2,o3,f,g:eg,n,tf,nf,tg,ng,sq,vb,sg:G(sq)}}
- const E=K.eng,t=a.currentTime,S=(p,x,k=.05)=>p.setTargetAtTime(x,t,k),gear=Math.min(3,Math.floor(v/11.5)),fr=78+(v-gear*11.5)*7.5+gear*26+(bo?48:0)+(air?55:0);S(E.o.frequency,fr);S(E.o2.frequency,fr*.5);S(E.o3.frequency,fr*1.505);S(E.f.frequency,650+v*42+(bo?900:0),.08);S(E.g.gain,.115+v*.0021+(bo?.05:0),.07);S(E.tf.frequency,420+v*22,.1);S(E.tg.gain,air?0:Math.min(1,v/36)*.28,.06);S(E.ng.gain,dr?1.25:0,.04);S(E.sg.gain,dr?.17:0,.05);S(E.nf.frequency,1700+v*14,.05);S(E.sq.frequency,980+v*7,.05)}catch(e){}}
+ const E=K.eng,t=a.currentTime,S=(p,x,k=.05)=>p.setTargetAtTime(x,t,k),gear=Math.min(3,Math.floor(v/11.5)),fr=78+(v-gear*11.5)*7.5+gear*26+(bo?48:0)+(air?55:0);S(E.o.frequency,fr);S(E.o2.frequency,fr*.5);S(E.o3.frequency,fr*1.505);S(E.f.frequency,650+v*42+(bo?900:0),.08);S(E.g.gain,.022+v*.0004+(bo?.012:0),.07);S(E.tf.frequency,420+v*22,.1);S(E.tg.gain,air?0:Math.min(1,v/36)*.13,.06);S(E.ng.gain,dr?1.25:0,.04);S(E.sg.gain,dr?.17:0,.05);S(E.nf.frequency,1700+v*14,.05);S(E.sq.frequency,980+v*7,.05)}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&KART.on)kEngine(false)})
 /* ---- 조작 ---- */
 const kIn0=()=>{K.in.l=K.in.r=K.in.d=0;for(const e of document.querySelectorAll('#kUI .dn'))e.classList.remove('dn')}
