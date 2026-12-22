@@ -1712,7 +1712,7 @@ for(const [x,z,w,d,c] of [[-275,20,5,11,'8fb3dc'],[-268,35,16,3.5,'f3f3ef'],[-27
 const tower=(P,y,c,t,f=128)=>prism(P,0,y,c,f,t)
 /* 유리 고층: 기둥마다 꼭대기 높이가 다르고, 면이 향한 쪽과 높이에 따라 비치는 밝기가 다름 */
 const GL3=(n)=>{const l=Math.hypot(...n)||1,d=(n[0]*-.62+n[1]*.78)/l;return .66+.5*Math.max(0,d)+.1*Math.max(0,-d)}
-function glass(P,H,c,o={}){const col=hex(c),n=P.length,m=[0,1].map(k=>P.reduce((s,p)=>s+p[k],0)/n),R=o.rows||7,tp=o.taper||0,y0=o.y0||0,top=hex(o.top||'8fa6b4');for(let i=0;i<n;i++){const j=(i+1)%n,a=P[i],b=P[j],tx=b[0]-a[0],tz=b[1]-a[1];let nm=[tz,-tx];if(nm[0]*((a[0]+b[0])/2-m[0])+nm[1]*((a[1]+b[1])/2-m[1])<0)nm=[-tz,tx];const s=GL3(nm)*(o.dim||1),f=o.f||(Math.abs(tx+tz)<Math.abs(tx-tz)?145:140),pt=(p,h,t)=>{const k=1+tp*(1-t);return [m[0]+(p[0]-m[0])*k,y0+(h-y0)*t,m[1]+(p[1]-m[1])*k]}
+function glass(P,H,c,o={}){const col=hex(c),n=P.length,m=[0,1].map(k=>P.reduce((s,p)=>s+p[k],0)/n),R=o.rows||7,tp=o.taper||0,y0=o.y0||0,top=hex(o.top||'8fa6b4');for(let i=0;i<n;i++){const j=(i+1)%n,a=P[i],b=P[j],tx=b[0]-a[0],tz=b[1]-a[1];let nm=[tz,-tx];if(nm[0]*((a[0]+b[0])/2-m[0])+nm[1]*((a[1]+b[1])/2-m[1])<0)nm=[-tz,tx];const s=GL3([nm[0]*(o.mx||1),nm[1]])*(o.dim||1),f=o.f||(Math.abs(tx+tz)<Math.abs(tx-tz)?145:140),pt=(p,h,t)=>{const k=1+tp*(1-t);return [m[0]+(p[0]-m[0])*k,y0+(h-y0)*t,m[1]+(p[1]-m[1])*k]}
   for(let r=0;r<R;r++){const t0=r/R,t1=(r+1)/R,A0=pt(a,H[i],t0),B0=pt(b,H[j],t0),B1=pt(b,H[j],t1),A1=pt(a,H[i],t1),s0=s*(.8+.32*t0),s1=s*(.8+.32*t1);V(cur,...A0,col,s0,f);V(cur,...B0,col,s0,f);V(cur,...B1,col,s1,f);V(cur,...A0,col,s0,f);V(cur,...B1,col,s1,f);V(cur,...A1,col,s1,f)}
   const hm=H.reduce((q,v)=>q+v,0)/n;V(cur,m[0],hm,m[1],top,1,255);V(cur,a[0],H[i],a[1],top,1,255);V(cur,b[0],H[j],b[1],top,1,255)}}
 const curve=K=>t=>{const u=Math.min(.9999,Math.max(0,t))*(K.length-1),i=u|0,f=u-i,s=f*f*(3-2*f);return K[i]+(K[i+1]-K[i])*(s*.5+f*.5)}
@@ -1739,8 +1739,24 @@ const curve=K=>t=>{const u=Math.min(.9999,Math.max(0,t))*(K.length-1),i=u|0,f=u-
  /* 왼쪽 갈색 고층 아파트: 층마다 발코니 선, 파란 유리 세로줄, 옥상 유리 관 */
  {const x=446,z=-168,h=192;prism(R4(x-13,z-26,x+13,z+26),0,h,'4c627a',140,'8f9aa0');prism(R4(x-14.5,z-27.5,x-4,z-2),0,h+5,'6d645f',255,'8a8784');for(let y=4;y<h+3;y+=3.9)prism(R4(x-15.6,z-28.4,x-3,z-1.4),y,y+1.15,'b1a89f',255,'b1a89f');for(let y=4;y<h-3;y+=3.9)prism(R4(x-13.5,z+1,x+13.5,z+26.5),y,y+.8,'75879a',255)
   for(const q of [2,8.4,14.8,21.2])prism(R4(x-14.4,z+q,x-12.6,z+q+1.7),0,h+1.5,'c8c0b4');for(const q of [-28,26])prism(R4(x-14.6,z+q-.2,x+14.6,z+q+2.2),0,h+2.5,'b9b0a5');prism(R4(x-9,z-22,x+7,z-6),h+5,h+13,'5f97a0',140,'9fc6c8');prism(R4(x-10,z-23,x+8,z-5),h+12.4,h+14,'d3dcda');prism(R4(x-18,z-33,x+18,z+33),0,12,'8c857d',180,'a9a49c')}
- prism(NG(-424,-36,15,16),0,146,'4f86a0',128,'cfe3e4');prism(NG(-424,-36,15,16),146,156,'cfe3e4',128,null,NG(-424,-36,7,16));prism(NG(-424,34,15,16),0,138,'4f86a0',128,'cfe3e4');prism(NG(-424,34,15,16),138,148,'cfe3e4',128,null,NG(-424,34,7,16));prism(NG(-480,34,16,16),0,150,'4f86a0',128,'3f8f63')
- disc(1,-424,-36,16,blk);disc(1,-424,34,16,blk)}
+/* 서쪽 두 동: 층마다 밝은 띠가 있는 곡면 유리, 옆으로 붙은 낮은 동, 왼쪽은 비스듬한 유리 지붕, 오른쪽은 둥근 돔 */
+ {const el=(x,z,u,v,ru,rv,n=20)=>Array.from({length:n},(_,i)=>{const a=-i/n*6.2832;return [x+v+Math.cos(a)*rv,z-u+Math.sin(a)*ru]})
+  const lt=(P,i)=>{const a=P[i],b=P[(i+1)%P.length],tx=b[0]-a[0],tz=b[1]-a[1],m=P.reduce((s,p)=>[s[0]+p[0]/P.length,s[1]+p[1]/P.length],[0,0]);let q=[tz,-tx];if(q[0]*(a[0]-m[0])+q[1]*(a[1]-m[1])<0)q=[-tz,tx];return GL3([-q[0],q[1]])}
+  const grow=(P,k)=>{const m=P.reduce((s,p)=>[s[0]+p[0]/P.length,s[1]+p[1]/P.length],[0,0]);return P.map(p=>{const l=Math.hypot(p[0]-m[0],p[1]-m[1]);return [m[0]+(p[0]-m[0])*(1+k/l),m[1]+(p[1]-m[1])*(1+k/l)]})}
+  const body=(P,h,c,sl)=>{glass(P,P.map(()=>h),c,{rows:6,top:'b9c3c4',mx:-1});const R=grow(P,.35),n=P.length;for(let y=6;y<h-1;y+=3.9)for(let i=0;i<n;i++){const a=R[i],b=R[(i+1)%n];if((a[0]+b[0])/2<P.reduce((s,p)=>s+p[0],0)/n-6)continue;Q(cur,[a[0],y,a[1]],[b[0],y,b[1]],[b[0],y+.95,b[1]],[a[0],y+.95,a[1]],hex(sl),.78+.3*lt(P,i),255)}
+   const E=grow(P,.7);for(let i=0;i<n;i++){const a=E[i],b=E[(i+1)%n];Q(cur,[a[0],h-1.4,a[1]],[b[0],h-1.4,b[1]],[b[0],h+1.2,b[1]],[a[0],h+1.2,a[1]],hex('e2ddcd'),1,255)}}
+  /* 유리 지붕: 흰 살이 격자로 지나감. top(u) = 그 자리의 높이 */
+  const dome=(x,z,u0,v0,ru,rv,y0,top)=>{const n=20,m=7,pt=(i,j)=>{const a=i/n*6.2832,f=j/m*1.45,r=Math.cos(f),cu=Math.cos(a);return [x+v0+Math.sin(a)*rv*r,y0+Math.sin(f)*top(cu*r),z-u0-cu*ru*r]},ln=(a,b,w)=>{const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],flat=Math.abs(d[1])<.6*Math.hypot(d[0],d[2]),o=1.012,k=p=>[x+v0+(p[0]-x-v0)*o,p[1]+.12,z-u0+(p[2]-z+u0)*o],A=k(a),B=k(b),l=Math.hypot(d[0],d[2])||1,e=flat?[0,w,0]:[-d[2]/l*w,0,d[0]/l*w],q=Math.hypot(d[0],d[2])<.01?[0,0,w]:e;Q(cur,[A[0]-q[0],A[1]-q[1],A[2]-q[2]],[B[0]-q[0],B[1]-q[1],B[2]-q[2]],[B[0]+q[0],B[1]+q[1],B[2]+q[2]],[A[0]+q[0],A[1]+q[1],A[2]+q[2]],hex('eef3f2'),1,255)}
+   for(let i=0;i<n;i++)for(let j=0;j<m;j++){const a=pt(i,j),b=pt(i+1,j),c=pt(i+1,j+1),d=pt(i,j+1),s=.8+.35*Math.max(0,Math.sin((i+.5)/n*6.2832))+.12*j/m;Q(cur,a,b,c,d,hex((i+j)%3?'86adb8':'9cc0c8'),s,255);const h=[a[0],a[1],a[2]];ln(h,b,.22);
+    const tz=.26,t=[-(a[2]-z+u0),0,a[0]-x-v0],l=Math.hypot(t[0],t[2])||1,w=[t[0]/l*tz,0,t[2]/l*tz],k=p=>[x+v0+(p[0]-x-v0)*1.012,p[1]+.12,z-u0+(p[2]-z+u0)*1.012],A=k(a),B=k(d);Q(cur,[A[0]-w[0],A[1],A[2]-w[2]],[A[0]+w[0],A[1],A[2]+w[2]],[B[0]+w[0],B[1],B[2]+w[2]],[B[0]-w[0],B[1],B[2]-w[2]],hex('f1f5f4'),1,255)}}
+  const spine=(x,z,u,v,h,w=1.5)=>box3(x+v,0,z-u,2.4,h,w,'e0d9c6'),BL='4a84a6',SL='d5d6cb'
+  /* 왼쪽 높은 동 */
+  {const x=-424,z=34,h=150;box3(x-6,0,z,20,h-2,30,'5d7f90',140);body(el(x,z,11,0,11.5,14),h-9,'5a93a6',SL);body(el(x,z,-5,1.5,15.5,16.5,24),h,BL,SL);spine(x,z,8.8,13,h+2,1.7);spine(x,z,-13,15.8,h,1);spine(x,z,17.6,11.5,h-8,1)
+   prism(el(x,z,-5,1.5,15.7,16.7,24),h+1,h+6,'2f6d97',140);dome(x,z,-5,1.5,15.4,16.4,h+6,u=>19-9.5*u);dome(x,z,11,0,11,13.5,h-8,u=>15-8*u);prism(el(x,z,0,0,25,21),0,8,'7f8f94',140,'a7a99f')}
+  /* 오른쪽 돔 지붕 동 */
+  {const x=-424,z=-36,h=112;box3(x-6,0,z,18,h-3,26,'4a6b7d',140);body(el(x,z,-12.5,-1.5,9,12.5),h-9,'437791',SL);body(el(x,z,12.5,-1.5,9,12.5),h-22,'3f7089',SL);body(el(x,z,0,1.5,14.5,16,24),h,'3f7ba0',SL);for(const s of [-1,1])spine(x,z,s*10.4,13,h+1,1.5)
+   prism(el(x,z,0,1.5,14.7,16.2,24),h+1,h+5,'2f6d97',140);dome(x,z,0,1.5,14.3,15.8,h+5,()=>17);prism(el(x,z,0,0,25,20),0,8,'7f8f94',140,'a7a99f')}}
+ disc(1,-424,-36,22,blk);disc(1,-424,34,22,blk)}
 /* 배경 건물에 붙는 디테일: 모서리 기둥, 옥상 난간, 가운데 세로 유리, 아래층 상가, 꼭대기 층 */
 let dq=531;const dr=()=>(dq=dq*48271%2147483647)/2147483647
 function deco(x,z,w,d,h,c,f){if(Math.hypot(x-60,z+60)>760)return;const gl=f<150,ac=gl?'c3d2dc':['8f7f74','7c8c9a','a08a72','6f8a92','9a7466'][dr()*5|0],hi=gl?'9db3c2':'f1ece1',t=dr()
