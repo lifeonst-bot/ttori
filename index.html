@@ -2972,7 +2972,7 @@ gl_FragColor=vec4(mix(o,fogc,smoothstep(fg.x,fg.y,ds)*.92),1.);}`)
  sh(S,g.VERTEX_SHADER,'attribute vec3 pos;attribute vec2 uv;varying vec2 v;'+VS+'void main(){v=uv;gl_Position=pj(pos);}');sh(S,g.FRAGMENT_SHADER,'precision mediump float;uniform sampler2D t;uniform vec3 tint;varying vec2 v;void main(){gl_FragColor=vec4(texture2D(t,v).rgb*tint,1.);}');g.linkProgram(S)
  kartMark(W);const up=(a,key)=>{let [b,n]=W.pack(a),nk;if(key!=null)[b,n,nk]=kartSort(b,n,key);const B=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,B);g.bufferData(g.ARRAY_BUFFER,b,g.STATIC_DRAW);WK.verts=(WK.verts||0)+n;return {B,n,nk}}
  const cm=m=>[...m].map(([k,a])=>{const [i,j]=k.split(',').map(Number);return {...up(a,k),x:(i+.5)*W.CH,z:(j+.5)*W.CH}})
- WK.base=up(W.base);WK.gr=cm(W.ground);WK.decal=up(W.decal);WK.ch=cm(W.ch);WK.big=up(W.big,'');KCUT.lo=KCUT.hi=KCUT.W=null
+ WK.base=up(W.base);WK.gr=cm(W.ground);WK.decal=up(W.decal);WK.ch=cm(W.ch);WK.big=up(W.big,'');KCUT.lo=KCUT.hi=KCUT.W=KCUT.tr=null
  /* 간판 글씨 */
  const cv=document.createElement('canvas');cv.width=1024;cv.height=2048;const x=cv.getContext('2d'),rows=W.SIGN.length,H=2048/rows,sv=[]
  W.SIGN.forEach(([t,bg,fg,sx,sy,sz,sw,shh,dir],i)=>{x.fillStyle=bg;x.fillRect(0,i*H,1024,H);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.font='bold '+H*.62+'px sans-serif';const tw=x.measureText(t).width,rx=sw/shh/(1024/H);x.save();x.translate(512,i*H+H*.53);const kx=Math.min(940/tw,1/rx);x.scale(kx,Math.min(1,1));x.fillText(t,0,0);x.restore()
@@ -3062,9 +3062,9 @@ const KP=[[-185,-178,.35,15,'r'],[-140,-178,.35,15],[-90,-178,.35,15],[-40,-178,
  [124,273.5,1.6,17,'s'],[114,284,1.3,15],[101,292.5,1.3,13],[86,293,1.3,13],[74,283,1.5,13],[70.5,267,2,12],[74,250,2.7,12],[80,234,3.1,12],[79.5,217,3.1,12],[70,203.5,2,12],[55,197.4,.8,11],[40,197,.5,11,'c'],[27,199.4,.5,11],[16,208.5,.5,11],[6,220,.6,11],[-3,231,2.2,11],[-9.5,239,4.6,11,'J'],
  [-47,285,1.6,17,'s'],[-57,297,1.3,15],[-70,306.5,1.3,13],[-86,307,1.3,13],[-98,297,1.4,13],[-102,281,1.8,12],[-97,264,2.6,12],[-93,248,3.2,12],[-97,231,3.4,12],[-108,216,3,12],[-124,206.5,1.4,11],[-142,204,.5,11,'c'],[-170,204,.5,11],[-200,204,.5,11],[-226,204,.6,11],
  [-246,204,1.6,12,'p'],[-263,197,2.8,12],[-270,180,4.2,12],[-263,163,5.6,12],[-246,156,7,12],[-229,163,8.4,12],[-222,180,9.8,12],[-229,197,11.2,12],[-246,204,12.6,12],[-263,197,14,12],[-271,180,15.2,12],[-273,162,16,12],
- [-270,142,16.4,12,'k'],[-262,122,16.2,11],[-264,102,16.4,11],[-280,86,17,11],[-296,70,18.4,11],[-297,50,18.6,11],[-284,34,17.4,11],[-272,18,16.4,11],[-270,0,15.8,11],[-264,-18,14.6,11],[-252,-34,12.4,11],[-236,-51,9.6,11],[-220,-68,7.4,11],[-208,-84,6.2,12],[-196,-93.5,5.6,12],[-187,-90,5.2,12],[-183,-78,4.8,11],[-183,-62,4.6,11],[-181,-46,4,12],[-169,-36,2.6,12],[-150,-34,.9,12],
+ [-270,142,16.4,12,'k'],[-262,122,16.2,11],[-264,102,16.4,11],[-280,86,17,11],[-296,70,18.4,11],[-297,50,18.6,11],[-284,34,17.4,11],[-272,18,16.4,11],[-270,0,15.8,11],[-264,-18,14.6,11],[-252,-34,12.4,11],[-236,-51,9.6,11],[-220,-68,7.4,11],[-208,-84,6.2,12],[-196,-93.5,5.6,12],[-187,-90,5.2,12],[-183,-78,4.8,11],[-184.6,-62,4.6,11],[-183,-46,4,12],[-169,-36,2.6,12],[-150,-34,.9,12],
  [-128,-34,.35,12,'g'],[-95,-34,.35,12],[-62,-34,.35,12],[-40,-33,.35,12],[-24,-28,.35,12],[-17.5,-14,.35,11],[-15.6,0,.35,11],[-10,11,.35,11],[0,15,.35,11],[10,11,.35,11],[15.6,0,.35,11],[17.5,-14,.35,11],[25,-28,.35,12],[42,-35,.35,12],[75,-36,.35,12],[110,-36,.35,12],[145,-36,.35,12],[175,-36.5,.35,12],
- [195,-41,.6,12,'h'],[207,-54,1.6,12],[212,-71,2.4,12],[207,-87,2,12],[194,-99,1.2,12],[180,-109.5,.6,11],[163,-123,.5,11],[143,-132.5,.6,11],[122,-136.4,1.4,11],[104,-136.4,4.6,11],[88,-136.4,7,11],[72,-136.4,4.6,11],[56,-136.4,2.4,11],[38,-135,5,11],[22,-135,8,11],[6,-135,5,11],[-10,-135,2.4,11],[-28,-135,5,11],[-44,-135,7.6,11],[-60,-135,5,11],[-76,-135,2.6,11],[-94,-135,4.6,11],[-110,-135,6.4,11],[-128,-135,5,11],[-146,-135,4.2,11],[-166,-135,3.2,11],
+ [195,-41,.6,12,'h'],[207,-54,1.6,12],[212,-71,2.4,12],[207,-87,2,12],[196,-101,1.2,12],[183,-113,.6,11],[165.5,-126,.5,11],[144,-134.3,.6,11],[122,-136.4,1.4,11],[104,-136.4,4.6,11],[88,-136.4,7,11],[72,-136.4,4.6,11],[56,-136.4,2.4,11],[38,-135,5,11],[22,-135,8,11],[6,-135,5,11],[-10,-135,2.4,11],[-28,-135,5,11],[-44,-135,7.6,11],[-60,-135,5,11],[-76,-135,2.6,11],[-94,-135,4.6,11],[-110,-135,6.4,11],[-128,-135,5,11],[-146,-135,4.2,11],[-166,-135,3.2,11],
  [-186,-136,2.4,12,'r'],[-200,-142,2.4,12],[-207,-154,2.2,12],[-206,-168,1.4,13],[-198,-176.5,.6,14]]
 /* 부드러운 곡선으로 잇고 약 2m 간격으로 나눔 */
 const KRAW=(()=>{const n=KP.length,raw=[];let th='r';const E=1e-6
@@ -3100,15 +3100,19 @@ function kPlace(){KST=KIDX(-110,-178);KPAD=[[-30,-178],[235,-121],[326,150],[-16
 kPlace()
 /* 코스가 지나가는 자리에 걸리는 나뭇잎·주차된 차 같은 작은 것들은 카트에서만 안 그림 (맨 뒤로 모아 두고 그때만 빼고 그림) */
 const KCUT={lo:null,ck:new Set()}
-function kartMark(W){const add=[];for(const B of KT.br)for(const q of B.S)add.push({...q,w:B.w});const n=W.GW*W.GD,K=KCUT;K.lo=[new Float32Array(n).fill(99),new Float32Array(n).fill(99)];K.hi=[new Float32Array(n),new Float32Array(n)];K.W=W
- for(const o of [...KT.S,...add]){if(o.j)continue;const r=o.w/2+1;for(let a=-r;a<=r;a+=.7)for(const e of [-.6,.6]){const x=Math.floor(o.x-o.tz*a+o.tx*e),z=Math.floor(o.z+o.tx*a+o.tz*e),i=x-W.GX,j=z-W.GZ;if(i<0||j<0||i>=W.GW||j>=W.GD)continue;const k=j*W.GW+i
+function kartMark(W){const add=[];for(const B of KT.br)for(const q of B.S)add.push({...q,w:B.w});const n=W.GW*W.GD,K=KCUT;K.lo=[new Float32Array(n).fill(99),new Float32Array(n).fill(99)];K.hi=[new Float32Array(n),new Float32Array(n)];K.W=W;K.tr=new Float32Array(n).fill(99)
+ for(const o of [...KT.S,...add]){if(o.j)continue;for(let a=-o.w/2-2.8;a<=o.w/2+2.8;a+=.7)for(const e of [-.6,.6]){const i=Math.floor(o.x-o.tz*a+o.tx*e)-W.GX,j=Math.floor(o.z+o.tx*a+o.tz*e)-W.GZ;if(i>=0&&j>=0&&i<W.GW&&j<W.GD)K.tr[j*W.GW+i]=Math.min(K.tr[j*W.GW+i],o.y)}const r=o.w/2+1;for(let a=-r;a<=r;a+=.7)for(const e of [-.6,.6]){const x=Math.floor(o.x-o.tz*a+o.tx*e),z=Math.floor(o.z+o.tx*a+o.tz*e),i=x-W.GX,j=z-W.GZ;if(i<0||j<0||i>=W.GW||j>=W.GD)continue;const k=j*W.GW+i
   for(let q=0;q<2;q++){if(K.lo[q][k]==99){K.lo[q][k]=K.hi[q][k]=o.y;break}if(o.y>K.lo[q][k]-4&&o.y<K.hi[q][k]+4){K.lo[q][k]=Math.min(K.lo[q][k],o.y);K.hi[q][k]=Math.max(K.hi[q][k],o.y);break}}
-  for(const a of [-8,8])for(const b of [-8,8])K.ck.add(Math.floor((x+a)/W.CH)+','+Math.floor((z+b)/W.CH))}}}
-function kartSort(b,n,key){if(key&&!KCUT.ck.has(key))return [b,n];const f=new Float32Array(b),W=KCUT.W,L=KCUT.lo,H=KCUT.hi,T=n/3,cut=[];let st=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9
- const fl=e=>{if(e>st){const w=Math.max(x1-x0,z1-z0);if(w<7||y1-y0<.13&&y0>.3&&y1<2){const i0=Math.max(0,Math.floor(x0)-W.GX),i1=Math.min(W.GW-1,Math.floor(x1)-W.GX),j0=Math.max(0,Math.floor(z0)-W.GZ),j1=Math.min(W.GD-1,Math.floor(z1)-W.GZ);let hit=false;for(let j=j0;j<=j1&&!hit;j++)for(let i=i0;i<=i1&&!hit;i++){const k=j*W.GW+i;for(let q=0;q<2;q++)if(L[q][k]<99&&y1>L[q][k]-.25&&y0<H[q][k]+4.6)hit=true}if(hit)cut.push([st,e])}}st=e;x0=y0=z0=1e9;x1=y1=z1=-1e9}
+  for(const a of [-10,10])for(const b of [-10,10])K.ck.add(Math.floor((x+a)/W.CH)+','+Math.floor((z+b)/W.CH))}}}
+function kartSort(b,n,key){if(key&&!KCUT.ck.has(key))return [b,n];const f=new Float32Array(b),W=KCUT.W,L=KCUT.lo,H=KCUT.hi,T=n/3,cut=[],u8=new Uint8Array(b),TR=KCUT.tr,LF=[],TK=[],GT=[];let st=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,z0=1e9,z1=-1e9
+ const fl=e=>{if(e>st){const w=Math.max(x1-x0,z1-z0);if(w<7||y1-y0<.13&&y0>.3&&y1<2){const i0=Math.max(0,Math.floor(x0)-W.GX),i1=Math.min(W.GW-1,Math.floor(x1)-W.GX),j0=Math.max(0,Math.floor(z0)-W.GZ),j1=Math.min(W.GD-1,Math.floor(z1)-W.GZ);let hit=false;for(let j=j0;j<=j1&&!hit;j++)for(let i=i0;i<=i1&&!hit;i++){const k=j*W.GW+i;for(let q=0;q<2;q++)if(L[q][k]<99&&y1>L[q][k]-.25&&y0<H[q][k]+4.6)hit=true}if(hit)cut.push([st,e]);
+   /* 잎과 줄기 가려내기 */const p=st*48+12,cr=u8[p],cg=u8[p+1],cb=u8[p+2],leaf=y1>2.2&&cg>cr*1.04&&cg>cb*1.12,trunk=cr>cg&&cg>cb&&cr-cb>16&&cr<185&&w<2.8&&y1-y0>.45;if(leaf||trunk){let near=hit&&trunk;for(let j=j0;j<=j1&&!near;j++)for(let i=i0;i<=i1&&!near;i++){const v=TR[j*W.GW+i];if(v<99&&y1>v-.3&&y0<v+15)near=true}const o={a:st,e,x:(x0+x1)/2,z:(z0+z1)/2,hit,near};(leaf?LF:TK).push(o)}}}st=e;x0=y0=z0=1e9;x1=y1=z1=-1e9}
  const eq=(a,c)=>f[a]==f[c]&&f[a+1]==f[c+1]&&f[a+2]==f[c+2]
  for(let t=0;t<T;t++){const o=t*12;let j=false;if(t>st)for(let q=1;q<=2&&!j&&t-q>=st;q++){const r=o-q*12;for(let a=0;a<12&&!j;a+=4)for(let c=0;c<12;c+=4)if(eq(o+a,r+c)){j=true;break}}if(!j)fl(t)
   for(let a=0;a<12;a+=4){const x=f[o+a],y=f[o+a+1],z=f[o+a+2];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z}}fl(T)
+ for(const o of LF)if(o.near||o.hit){let q=null,qd=4.6;for(const t of TK){const d=Math.hypot(t.x-o.x,t.z-o.z);if(d<qd){qd=d;q=t}}if(q)q.near=true}
+ for(let k=0;k<3;k++)for(const t of TK)if(!t.near&&TK.some(q=>q.near&&Math.hypot(q.x-t.x,q.z-t.z)<1.7))t.near=true
+ for(const o of LF){let q=null,qd=6.2;for(const t of TK){const d=Math.hypot(t.x-o.x,t.z-o.z);if(d<qd){qd=d;q=t}}if(!o.hit&&(o.near||q&&q.near)){o.hit=1;cut.push([o.a,o.e])}}for(const t of TK)if(t.near&&!t.hit)cut.push([t.a,t.e]);cut.sort((p,q)=>p[0]-q[0])
  if(!cut.length)return [b,n];const u=new Uint8Array(b),r=new Uint8Array(b.byteLength);let p=0,last=0,c=0;for(const [a,e] of cut){r.set(u.subarray(last*48,a*48),p);p+=(a-last)*48;last=e}r.set(u.subarray(last*48),p);p+=(T-last)*48;const nk=p/16;for(const [a,e] of cut){r.set(u.subarray(a*48,e*48),p);p+=(e-a)*48;c+=e-a}KCUT.n=(KCUT.n||0)+c;return [r.buffer,n,nk]}
 
 /* ---- 코스 모양과 카트 만들기 ---- */
@@ -3209,21 +3213,22 @@ function kMsg(t,ms=1300,c=''){const e=$('kMsg');e.className=c;e.textContent=t;cl
 /* ---- 소리 ---- */
 function kMusic(on){window._kart=on;if(master)master.gain.value=musicVol();if(musicTimer&&ac)beat=1e9;KM.i=0}
 /* 카트 달리기 음악: 직접 만든 빠른 신시사이저 곡 (가락, 베이스, 반주, 드럼) */
-const KM={i:0,nb:null,sp:60/154/4,
+const KM={i:0,nb:null,sp:60/172/4,
  ch:[[48,52,55],[43,47,50],[45,48,52],[41,45,48],[48,52,55],[43,47,50],[41,45,48],[43,47,50],[41,45,48],[43,47,50],[40,43,47],[45,48,52],[41,45,48],[43,47,50],[48,52,55],[43,47,50]],
  ml:[[76,79,0,76,72,0,74,76],[74,0,71,74,79,0,0,77],[76,0,72,76,81,0,79,76],[77,0,76,74,72,0,74,0],[76,79,0,84,79,0,76,79],[83,0,79,81,83,0,0,81],[81,0,84,81,79,0,77,76],[74,0,79,0,83,0,86,0],
   [84,0,81,84,0,81,77,81],[83,0,79,83,0,79,74,79],[79,0,83,88,0,86,83,79],[84,0,0,81,76,0,81,84],[89,0,88,86,84,0,81,0],[86,0,84,83,79,0,83,0],[84,0,79,76,79,0,84,0],[88,0,86,0,83,0,79,0]]}
 function kSyn(ty,n,t,L,v,cut,dt=0){const o=ac.createOscillator(),h=ac.createGain();o.type=ty;o.frequency.value=hz(n);o.detune.value=dt;h.gain.setValueAtTime(.0001,t);h.gain.linearRampToValueAtTime(v,t+.008);h.gain.setTargetAtTime(v*.55,t+.02,.06);h.gain.setTargetAtTime(.0001,t+L,.03);if(cut){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;o.connect(f);f.connect(h)}else o.connect(h);h.connect(master);o.start(t);o.stop(t+L+.2)}
 function kDrum(k,t,v){const h=ac.createGain();h.connect(master);if(k=='k'){const o=ac.createOscillator();o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(48,t+.1);h.gain.setValueAtTime(v,t);h.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(h);o.start(t);o.stop(t+.2);return}
  if(!KM.nb||KM.a!=ac){KM.a=ac;KM.nb=ac.createBuffer(1,ac.sampleRate/2,ac.sampleRate);const d=KM.nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
- const L=k=='s'?.16:k=='c'?.45:.045,n=ac.createBufferSource(),f=ac.createBiquadFilter();n.buffer=KM.nb;f.type=k=='s'?'bandpass':'highpass';f.frequency.value=k=='s'?1900:7000;f.Q.value=.6;h.gain.setValueAtTime(v,t);h.gain.exponentialRampToValueAtTime(.001,t+L);n.connect(f);f.connect(h);n.start(t);n.stop(t+L+.02)}
-function kSched(){while(nextT<ac.currentTime+.8){const i=KM.i++,b=(i>>4)%16,s=i%16,rd=(i>>8)%2,C=KM.ch[b],t=nextT,sp=KM.sp,fill=b%8==7&&s>=12
- /* 가락: 다음 음이 나올 때까지 이어짐 */
- if(s%2==0){const M=KM.ml[b],k=s/2,n=M[k];if(n){let e=k+1;while(e<8&&!M[e])e++;const L=Math.min(4,(e-k)*2)*sp*.86;kSyn('square',n,t,L,.115,3600);kSyn('sawtooth',n,t,L,.07,3000,9);if(rd)kSyn('square',n-12,t,L,.05,2000)}
-  kSyn('sawtooth',C[0]-12+(s%4==2?12:0),t,sp*1.5,.2,620)}
- /* 반주: 통통 튀는 화음과 빠른 아르페지오 */
- if(s%8==3||s%8==6)for(const n of C)kSyn('sawtooth',n+12,t,sp*1.1,.042,2200);if(rd||b>7)kSyn('triangle',C[s%3]+24+(s%6>2?12:0),t,sp*.7,.06)
- if(s%4==0)kDrum('k',t,.55);if(s==4||s==12||fill)kDrum('s',t,fill?.2+(s-12)*.06:.34);if(s%4==2)kDrum('h',t,.16);else if(s%2)kDrum('h',t,.06);if(b%8==0&&s==0)kDrum('c',t,.2)
+ const L=k=='s'?.16:k=='c'?.6:k=='o'?.13:.04,n=ac.createBufferSource(),f=ac.createBiquadFilter();n.buffer=KM.nb;f.type=k=='s'?'bandpass':'highpass';f.frequency.value=k=='s'?1900:7000;f.Q.value=.6;h.gain.setValueAtTime(v,t);h.gain.exponentialRampToValueAtTime(.001,t+L);n.connect(f);f.connect(h);n.start(t);n.stop(t+L+.02)}
+function kSched(){const last=K.ph=='race'&&K.laps*KT.LEN-K.P.prog<900;while(nextT<ac.currentTime+.6){const i=KM.i++,b=(i>>4)%16,s=i%16,rd=(i>>8)%3,up=rd==1?2:rd==2?4:0,C=KM.ch[b].map(n=>n+up),t=nextT,sp=KM.sp*(last?.92:1),fill=b%4==3&&s>=12,roll=b==15&&s>=8
+ /* 가락: 3도 화음을 겹쳐 밝게. 한 바퀴 돌 때마다 음이 한 단계씩 올라감 */
+ if(s%2==0){const M=KM.ml[b],k=s/2,n0=M[k];if(n0){const n=n0+up;let e=k+1;while(e<8&&!M[e])e++;const L=Math.min(4,(e-k)*2)*sp*.84;kSyn('square',n,t,L,.115,4600);kSyn('sawtooth',n,t,L,.08,4200,11);let h=n-3;for(const d of [3,4,5])if(C.some(q=>(q-(n-d))%12==0)){h=n-d;break}kSyn('square',h,t,L,.05,3000);if(b>7||rd)kSyn('sawtooth',n+12,t,L*.6,.028,6000)}}
+ /* 베이스: 말 달리듯 둥-두두 */
+ if(s%4!=1)kSyn('sawtooth',C[0]-12+(s%4==3?12:0),t,sp*.95,s%4==0?.22:.16,s%4==0?900:700)
+ /* 반주 화음과 반짝이는 아르페지오 */
+ if([3,6,11,14].includes(s))for(const n of C)kSyn('sawtooth',n+12,t,sp*.9,.046,3200);if(b>3||rd)kSyn('triangle',C[[0,1,2,1][s%4]]+24+(s%8>3?12:0),t,sp*.7,.065)
+ if(s%4==0||(b%2&&s==10))kDrum('k',t,.62);if(s==4||s==12)kDrum('s',t,.42);if(roll)kDrum('s',t,.12+(s-8)*.04);else if(fill&&s>12)kDrum('s',t,.26);if(s%4==2){kDrum('h',t,.2);kDrum('o',t,.1)}else kDrum('h',t,s%2?.08:.11);if(b%4==0&&s==0)kDrum('c',t,.26)
  nextT+=sp}}
 /* 카트 소리는 배경음악과 따로, 더 크게 */
 function kAC(){try{const a=ac||window.__ac||(window.__ac=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'}));if(a.state!='running')a.resume().catch(()=>{});return a}catch(e){return null}}
