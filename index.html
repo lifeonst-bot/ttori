@@ -4,7 +4,7 @@
 <meta name=mobile-web-app-capable content=yes>
 <meta name=apple-mobile-web-app-status-bar-style content=black-translucent>
 <meta name=apple-mobile-web-app-title content="또리">
-<meta name=theme-color content="#52aff6"><style>html{background:#3a2a1c}#xlights{position:absolute;inset:4px;pointer-events:none;z-index:2}#xlights i{position:absolute;width:6px;height:7px;border-radius:50% 50% 45% 45%;transform:translate(-50%,-50%);animation:xbl 1.4s steps(1) infinite}#xlights i.b{animation-delay:-.7s}@keyframes xbl{0%{opacity:1;box-shadow:0 0 6px 2px var(--c)}50%{opacity:.35;box-shadow:none}}</style>
+<meta name=theme-color content="#52aff6"><style>html{background:#52aff6}#xlights{position:absolute;inset:4px;pointer-events:none;z-index:2}#xlights i{position:absolute;width:6px;height:7px;border-radius:50% 50% 45% 45%;transform:translate(-50%,-50%);animation:xbl 1.4s steps(1) infinite}#xlights i.b{animation-delay:-.7s}@keyframes xbl{0%{opacity:1;box-shadow:0 0 6px 2px var(--c)}50%{opacity:.35;box-shadow:none}}</style>
 <link rel=apple-touch-icon id=icon>
 <link rel=manifest href=manifest.json>
 <title>또리</title>
@@ -22,7 +22,7 @@ document.body.appendChild(d);document.getElementById('copyUrl').onclick=function
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
-body{background:#3a2a1c;user-select:none;-webkit-user-select:none;font:bold 14px -apple-system,"Apple SD Gothic Neo",sans-serif;color:#fff;overscroll-behavior:none}
+body{background:#52aff6;user-select:none;-webkit-user-select:none;font:bold 14px -apple-system,"Apple SD Gothic Neo",sans-serif;color:#fff;overscroll-behavior:none}
 canvas{display:block;width:100vw;height:100dvh;touch-action:none}
 #title{position:fixed;top:calc(14px + env(safe-area-inset-top));left:14px;max-width:68vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 padding:9px 16px 10px;font-size:20px;font-weight:900;letter-spacing:1px;color:#fff8e6;text-shadow:2px 2px 0 #3b2a1a,-1px 0 0 #3b2a1a,0 -1px 0 #3b2a1a;
@@ -802,7 +802,7 @@ else if(ac&&ac.state!=='running'){ac.resume().catch(()=>{});return}
 startMusic();try{const b=ac.createBuffer(1,1,22050),src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start(0);ac.resume().catch(()=>{})}catch(x){}}
 const firstTouch=e=>{if(!LS.get('musicOn',true))return;if(ac&&ac.state==='running'&&musicTimer){unlockEv.forEach(ev=>removeEventListener(ev,firstTouch,true));return}gestureStart(e)}
 unlockEv.forEach(e=>addEventListener(e,firstTouch,true))
-if(LS.get('musicOn',true))startMusic()
+if(LS.get('musicOn',true)){musicUI();setTimeout(()=>{if(!musicTimer&&!document.hidden&&LS.get('musicOn',true))startMusic()},350)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(musicTimer){clearInterval(musicTimer);musicTimer=null;try{ac.suspend()}catch(e){}musicUI();window._resumeMusic=true}}else if(window._resumeMusic){window._resumeMusic=false;startMusic()}})
 musicUI()
 /* ===== 뒤로가기(이전 단계) 처리 ===== */
@@ -1222,9 +1222,12 @@ for(let i=cx*CS;i<cx*CS+CS;i++)for(let j=cz*CS;j<cz*CS+CS;j++)for(let k=0;k<AH;k
   if(b.photo){const c=[[.12,.22],[.88,.22],[.88,.78],[.12,.78]].map(([u,v])=>{const [rx,rz]=rotXZ(u,.085,r);return [x+rx,y+v,z+rz]});fr.push(c)}}}
 return {op:new Float32Array(op),gl:new Float32Array(gl),tr:new Float32Array(tr),fr}}
 function upload(ch){for(const k of ['op','gl','tr']){if(!ch.buf[k])ch.buf[k]=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,ch.buf[k]);g.bufferData(g.ARRAY_BUFFER,ch.mesh[k],g.STATIC_DRAW)}}
-function rebuildChunk(cx,cz){if(cx<0||cz<0||cx>=NCX||cz>=NCZ)return;const ch=CHUNKS[cz*NCX+cx];ch.mesh=buildChunk(cx,cz);upload(ch);FRAMES=CHUNKS.flatMap(c=>c.mesh.fr);dirty=true}
+function rebuildChunk(cx,cz){if(cx<0||cz<0||cx>=NCX||cz>=NCZ)return;const ch=CHUNKS[cz*NCX+cx];ch.todo=null;ch.mesh=buildChunk(cx,cz);upload(ch);FRAMES=CHUNKS.flatMap(c=>c.mesh.fr);dirty=true}
 function rebuildAround(i,j){const cx=Math.floor(i/CS),cz=Math.floor(j/CS);rebuildChunk(cx,cz);if(i%CS==0)rebuildChunk(cx-1,cz);if(i%CS==CS-1)rebuildChunk(cx+1,cz);if(j%CS==0)rebuildChunk(cx,cz-1);if(j%CS==CS-1)rebuildChunk(cx,cz+1)}
-function initWorld(){if(!g)return;loadWorld();for(let cz=0;cz<NCZ;cz++)for(let cx=0;cx<NCX;cx++){const ch={buf:{}};CHUNKS.push(ch);ch.mesh=buildChunk(cx,cz);upload(ch)}FRAMES=CHUNKS.flatMap(c=>c.mesh.fr)}
+function initWorld(){if(!g)return;loadWorld();for(let cz=0;cz<NCZ;cz++)for(let cx=0;cx<NCX;cx++){const E=new Float32Array(0);CHUNKS.push({buf:{},mesh:{op:E,gl:E,tr:E,fr:[]},todo:[cx,cz]})}setTimeout(worldSome,900)}
+/* 집짓기 땅은 앱이 켜진 뒤 조금씩 만들고, 집짓기에 들어가면 남은 것을 한 번에 만듦 */
+function worldPart(until){let n=0;for(const ch of CHUNKS){if(!ch.todo)continue;if(performance.now()>until)break;const [x,z]=ch.todo;ch.todo=null;ch.mesh=buildChunk(x,z);upload(ch);n++}if(n){FRAMES=CHUNKS.flatMap(c=>c.mesh.fr);dirty=true}return CHUNKS.some(c=>c.todo)}
+function worldSome(){if(worldPart(performance.now()+5))setTimeout(worldSome,30)}
 let A_POS=-1,A_COL=-1
 function bindMain(buf){if(A_POS<0){A_POS=g.getAttribLocation(p,'pos');A_COL=g.getAttribLocation(p,'col')}g.bindBuffer(g.ARRAY_BUFFER,buf);g.enableVertexAttribArray(A_POS);g.enableVertexAttribArray(A_COL);g.vertexAttribPointer(A_POS,3,g.FLOAT,false,24,0);g.vertexAttribPointer(A_COL,3,g.FLOAT,false,24,12)}
 
@@ -1417,7 +1420,7 @@ async function leaveLandscape(){$('rotHint').hidden=true;let ok=false
  if(!ok){try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}
  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
 addEventListener('resize',()=>{if(innerWidth>innerHeight)$('rotHint').hidden=true})
-function enterBuild(){if(!g)return toast('이 폰에서는 건축 모드를 쓸 수 없어요');if(BUILD.on||anySheet())return;setTimeout(goLandscape,0)
+function enterBuild(){if(!g)return toast('이 폰에서는 건축 모드를 쓸 수 없어요');if(BUILD.on||anySheet())return;worldPart(1e15);setTimeout(goLandscape,0)
  BUILD.saved={X,Z,A,B,CY};BUILD.on=true;pushLayer('build');X=(LX0()+LX1())/2;Z=(LZ0()+LZ1())/2+14;CY=7;A=0;B=-.42;dirty=true
  document.body.classList.add('building');renderHotbar();showName();$('titleText').textContent=dogName()+'와 함께 집짓기';$('candleMark').hidden=true;fetchS=null;ballPos=null;RM.t=null;renderBuildUI();toast('짧게 누르면 놓기, 길게 누르면 부수기예요 ⛏️',4000)}
 function exitBuild(){if(!BUILD.on)return;leaveLandscape();BUILD.on=false;BUILD.vy=0;const s0=BUILD.saved;X=s0.X;Z=s0.Z;A=s0.A;B=s0.B;CY=s0.CY;document.body.classList.remove('building');applyText();dogX=0;dogZ=10;dogY=0;dogYaw=0;for(const L of legLoc){L[0]=L[1]=L[2]=0}dirty=true}
@@ -3806,7 +3809,7 @@ function gunDraw(t,dt){const T=t/1000,cw=c.width,chh=c.height,ff=gF(cw,chh),fx=f
  /* 내 앞발과 무기 */if(!G.P.dead&&(G.ph=='play'||G.ph=='count'||G.ph=='rend'||G.ph=='end')&&G.P.bw<=0&&G.zm<.5&&!(G.ph=='end'&&G.et>.8)){const r=G.P;g.clear(g.DEPTH_BUFFER_BIT);g.uniform1f(m1('nz'),.12);const cb=Math.cos(B),sb=Math.sin(B),bb=Math.sin(r.ph*.9)*.018*Math.min(1,r.mv/4),kk=(r.kick||0)*1.1,rs=r.rl>0?1-Math.min(1,r.rl/r.H.rl):0,sn=Math.sin(rs*Math.PI),sty=[2,1,1,3,3,2,2,1,0,0,3,1][r.hi],rl=rs?(sty==0?sn*.3:sty==2?sn*.12:sn*.08):0,rP=sty==2?sn*1.05:sty==0?-sn*.5:sn*.2,rR=sty==3?rs*6.283:sty==1?sn*.55:0,rZ=sty==1?Math.abs(Math.sin(rs*9.42))*.13:0,vk=G.vk||0,PT=chh>cw,W=(x,y,z)=>{if(PT){x-=.14;y+=.07}const fz=z*cb-y*sb,fy=z*sb+y*cb;return [X+x*q+fz*s,CY+fy,Z+x*s-fz*q]},yw=Math.PI-A;const sw=r.H.id=='jindo'&&r.kick>0?r.kick*4:0;go(P.w[wi(r)],...W(.37+bb-sw*.5,-.4-rl+Math.abs(bb),1.0-kk-vk*.55-rZ),yw+.06+sw,r.H.big||r.hi==7?.46:.55,-B-rP-vk*1.1,rR);if(G.mz>0&&r.hi!=10)for(let i=0;i<4;i++)go(P.fl[[0,3,4][r.hi%3]==0?1:i%2?2:4],...W(.37+(Math.random()-.5)*.12-.03,-.36+(Math.random()-.5)*.12,1.52-kk),T*40+i,.05+Math.random()*.06);g.uniform3f(ut,...[[1,1,1],[.95,.68,.4],[1,.95,.88],[.95,.78,.5],[.95,.68,.38],[.9,.72,.42],[.86,.62,.34],[.32,.25,.22],[.62,.4,.26],[1,1,1],[1,1,1],[.3,.3,.34]][r.hi]);go(P.paw,...W(.37+bb,-.58-rl,.82-kk-vk*.5),yw+.1,.6,-B-.35);go(P.paw,...W(.24+bb,-.52-rl-(sty==1?rZ:sn*.12),1.12-kk-vk*.5-rZ),yw+.75,.5,-B-.2);g.uniform3f(ut,1,1,1)}
  g.uniform1f(us,1);g.uniform1f(up,0);g.uniform1f(ur,0);g.uniform2f(m1('nf'),1.001,.08)}
 
-if(location.protocol=='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})
+if(location.protocol=='https:'&&'serviceWorker' in navigator){const S=navigator.serviceWorker;let hit=false;for(const k of ['pointerdown','keydown'])addEventListener(k,()=>hit=true,{once:true,capture:true});/* 새 버전을 받았으면, 아직 아무것도 안 눌렀을 때만 조용히 새로 열기 */S.addEventListener('message',e=>{if(e.data=='new'&&!hit&&performance.now()<9000){try{if(sessionStorage.swr)return;sessionStorage.swr=1}catch(x){return}location.reload()}});S.register('sw.js').catch(()=>{});if(S.controller)S.controller.postMessage('upd')}
 
 /* 폰 위쪽 시계줄 색을 지금 하늘 맨 위 색에 맞춤 (낮·노을·밤·날씨) */
 function updateBarColor(){try{const m=document.querySelector('meta[name=theme-color]'),bg=$('sky').style.background||'',c=(bg.match(/#[0-9a-f]{6}|rgb\([^)]*\)/i)||['#52aff6'])[0];if(m&&m.content!==c)m.content=c}catch(e){}}
