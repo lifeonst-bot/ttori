@@ -532,7 +532,7 @@ if(s<.5){dogZ=2.4;dogY=0;dogYaw=0;setLegs(0,0)}
 else if(s<3.96){const k=(s-.5)/3.46;dogZ=2.4+7.6*ease(k);const ph=(dogZ-2.4)/7.6*Math.PI*2*6,amp=Math.min(1,(k<.5?k:1-k)*8);setLegs(ph,amp);dogY=Math.abs(Math.sin(ph))*.035*amp;dogYaw=0}
 else if(s<5.96){dogZ=10;dogY=0;dogYaw*=.92;setLegs(0,0);const w=Math.abs(Math.sin((s-4.16)*Math.PI*2));if(s>4.16){legLoc[3][1]=.42*w;legLoc[3][2]=.22*w}}
 else{dogZ=10;dogY=0;setLegs(0,0);gDone=true}
-if(s>4.06&&bubble.hidden){bubble.textContent='안녕! 잘 있었어? 💕';bubble.hidden=false;placeBubble();bubble.animate([{transform:'translate(-50%,-100%) scale(0)'},{transform:'translate(-50%,-100%) scale(1.15)'},{transform:'translate(-50%,-100%) scale(1)'}],{duration:450,easing:'ease-out'});sparkle();setTimeout(()=>bubble.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>{bubble.hidden=true;bubble.getAnimations().forEach(a=>a.cancel())},5000)}
+if(s>4.06&&bubble.hidden){bubble.textContent='안녕! 잘 있었어? 💕';setTimeout(helloBark,5700);bubble.hidden=false;placeBubble();bubble.animate([{transform:'translate(-50%,-100%) scale(0)'},{transform:'translate(-50%,-100%) scale(1.15)'},{transform:'translate(-50%,-100%) scale(1)'}],{duration:450,easing:'ease-out'});sparkle();setTimeout(()=>bubble.animate([{opacity:1},{opacity:0}],{duration:700,fill:'forwards'}).onfinish=()=>{bubble.hidden=true;bubble.getAnimations().forEach(a=>a.cancel())},5000)}
 dirty=true}
 let sayT=null,sayWho=null
 function say(text,ms,who){sayWho=who||null;bubble.getAnimations().forEach(a=>a.cancel());clearTimeout(sayT);bubble.textContent=text;bubble.hidden=false;placeBubble()
@@ -1314,6 +1314,8 @@ function bark(){try{const a=ac||window.__ac;if(!a)return;if(a.state!=='running')
  const o=a.createOscillator(),g1=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(980,t);o.frequency.exponentialRampToValueAtTime(560,t+.11);g1.gain.setValueAtTime(0,t);g1.gain.linearRampToValueAtTime(1,t+.012);g1.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g1).connect(bp);o.start(t);o.stop(t+.15)
  const nb=a.createBuffer(1,a.sampleRate*.08,a.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const ns=a.createBufferSource(),g2=a.createGain();ns.buffer=nb;g2.gain.value=.35;ns.connect(g2).connect(bp);ns.start(t)}catch(e){}}
 function woof(){bark();setTimeout(bark,200)}
+/* 인사말이 끝나면 멍멍 (홈 화면에 있을 때만) */
+function helloBark(){const a=ac||window.__ac;if(document.hidden||!a||a.state!=='running'||WALK.on||KART.on||GUN.on||ROOM.on||BUILD.on||anySheet())return;woof()}
 function dogSidestep(){woof();const side=Math.random()<.5?-1:1,s0=Math.sin(A),q=Math.cos(A),d=1.6+Math.random()*1.2
  let tx=cl(dogX+q*side*d,LX0()+.6,LX1()-.6),tz=cl(dogZ+s0*side*d,LZ0()+.6,LZ1()-.6);if(Math.abs(groundY(tx,tz)-groundY(dogX,dogZ))>1.05){tx=cl(dogX-q*side*d,LX0()+.6,LX1()-.6);tz=cl(dogZ-s0*side*d,LZ0()+.6,LZ1()-.6)}
  RM.tx=tx;RM.tz=tz;RM.ph='walk';RM.t=performance.now()/1000;RM.fast=1;headPitch=-.15}
