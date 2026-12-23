@@ -1004,27 +1004,36 @@ function sunTimes(){try{const p=LS.get('lastPos',null)||{lat:35.163,lon:129.164}
  const c=Math.cos(90.833*R)/(Math.cos(p.lat*R)*Math.cos(dec))-Math.tan(p.lat*R)*Math.tan(dec);if(c>1||c<-1)return {rise:6,set:18}
  const ha=Math.acos(c)/R,off=-d.getTimezoneOffset()/60
  return {rise:(720-4*(p.lon+ha)-eq)/60+off,set:(720-4*(p.lon-ha)-eq)/60+off}}catch(e){return {rise:6.5,set:18}}}
+const SKYK=[[.9,[1,1,1],[.77,.91,1],[82,175,246],[190,235,255],[200,239,255],1],
+[.2,[1,.86,.76],[.98,.74,.6],[91,107,184],[244,154,122],[255,210,154],.78],
+[-.2,[.76,.67,.74],[.66,.46,.48],[52,62,124],[176,104,122],[214,150,128],.48],
+[-.5,[.55,.54,.74],[.27,.24,.4],[22,30,74],[66,64,112],[112,92,132],.27],
+[-.8,[.42,.47,.72],[.1,.13,.28],[6,11,36],[23,33,71],[45,58,107],.17]]
+const WXSKY={cloudy:[[143,163,181],[211,219,226],.9],fog:[[185,194,202],[227,230,233],.92],rain:[[95,111,128],[169,180,190],.8],thunder:[[95,111,128],[169,180,190],.8],snow:[[169,185,200],[230,237,242],.95]}
+function skyMix(x){const K=SKYK;if(x>=K[0][0])return K[0];const n=K.length-1;if(x<=K[n][0])return K[n];let i=0;while(x<K[i+1][0])i++
+const a=K[i],b=K[i+1],t=(a[0]-x)/(a[0]-b[0]),m=(u,v)=>u+(v-u)*t;return a.map((v,j)=>Array.isArray(v)?v.map((q,k)=>m(q,b[j][k])):m(v,b[j]))}
+function skyReal(x){const [,T,F,c0,c1,c2,l]=skyMix(x),w=LS.get('wxOn',true)&&WXSKY[WX.kind],css=c=>'rgb('+c.map(v=>Math.round(v))+')'
+SKY.night=x<-.5;SKY.dark=x<.5;SKY.tint=[...T];SKY.fog=[...F]
+if(!w){$('sky').style.background='linear-gradient('+css(c0)+','+css(c1)+' 55%,'+css(c2)+')';return true}
+const cool=[1-(1-l)*.12,1-(1-l)*.06,1+(1-l)*.2],g=(c,own)=>c.map((v,i)=>v*l*cool[i]*.86+own[i]*.14),A=g(w[0],c0),B=g(w[1],c1)
+SKY.tint=T.map(v=>v*w[2]);SKY.fog=B.map(v=>v/255);$('sky').style.background='linear-gradient('+css(A)+','+css(B)+' 70%)';return false}
 function applySky(){const on=LS.get('autoSky',true),h=on&&!window._walkDay?hourNow():12 /* 산책은 항상 낮 */
-const ST=sunTimes();let mode='day';if(h>=ST.set+.6||h<ST.rise-.6)mode='night';else if(h>=ST.set-.5||h<ST.rise+.5)mode='dusk'
-if(window._km)mode=window._km
+const ST=sunTimes();let clear=true
+if(window._km){const mode=window._km
 SKY.night=mode=='night';SKY.dark=mode!='day'
 if(mode=='day'){SKY.tint=[1,1,1];SKY.fog=[.77,.91,1];$('sky').style.background='linear-gradient(#52aff6,#c8efff 60%)'}
 if(mode=='dusk'){SKY.tint=[1,.86,.76];SKY.fog=[.98,.74,.6];$('sky').style.background='linear-gradient(#5b6bb8,#f49a7a 55%,#ffd29a)'}
 if(mode=='night'){SKY.tint=[.42,.47,.72];SKY.fog=[.1,.13,.28];$('sky').style.background='linear-gradient(#060b24,#1b2550 70%,#2d3a6b)'}
-if(window._kSnow){SKY.tint=[.95,.97,1];SKY.fog=[.85,.89,.94];$('sky').style.background='linear-gradient(#9db4c8,#e6eef5 60%)'}
-if(!window._km&&WX.kind&&LS.get('wxOn',true)){const k=WX.kind,dk=SKY.night;const g2=(a,b)=>$('sky').style.background='linear-gradient('+a+','+b+' 70%)'
-if(k=='cloudy'){SKY.tint=SKY.tint.map(v=>v*.9);if(!dk)g2('#8fa3b5','#d3dbe2')}
-if(k=='fog'){SKY.tint=SKY.tint.map(v=>v*.92);SKY.fog=dk?[.25,.27,.32]:[.82,.84,.86];if(!dk)g2('#b9c2ca','#e3e6e9')}
-if(k=='rain'||k=='thunder'){SKY.tint=SKY.tint.map(v=>v*.8);SKY.fog=dk?[.12,.14,.2]:[.6,.66,.72];if(!dk)g2('#5f6f80','#a9b4be')}
-if(k=='snow'){SKY.tint=SKY.tint.map(v=>v*.95);if(!dk)g2('#a9b9c8','#e6edf2')}}
+if(window._kSnow){SKY.tint=[.95,.97,1];SKY.fog=[.85,.89,.94];$('sky').style.background='linear-gradient(#9db4c8,#e6eef5 60%)'}}
+else clear=skyReal(Math.min(h-ST.rise,ST.set-h))
 document.body.style.background='transparent'
-const st=$('sky');st.querySelectorAll('.star').forEach(e=>e.remove())
-if(SKY.night)for(let i=0;i<60;i++){const d=document.createElement('div');d.className='star';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*45+'%';d.style.animationDelay=Math.random()*2.4+'s';st.append(d)}
+const st=$('sky'),sn=SKY.night&&clear;if(!sn)st.querySelectorAll('.star').forEach(e=>e.remove())
+else if(!st.querySelector('.star'))for(let i=0;i<60;i++){const d=document.createElement('div');d.className='star';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*45+'%';d.style.animationDelay=Math.random()*2.4+'s';st.append(d)}
 $('skySet').textContent=on?'🌗 시간 따라 바뀜 (누르면 항상 낮)':'☀️ 항상 낮 (누르면 시간 따라)';dirty=true}
 function wxUI(){$('wxInfo').textContent=LS.get('wxOn',true)?wxText():'꺼져 있어요';$('wxSet').textContent=LS.get('wxOn',true)?'🌦️ 켜짐 (누르면 끄기)':'꺼짐 (누르면 켜기)'}
 $('wxSet').onclick=()=>{LS.set('wxOn',!LS.get('wxOn',true));if(LS.get('wxOn',true)){LS.set('wx',null);updateWeather()}applySky();applySeason();wxUI()}
 $('skySet').onclick=()=>{LS.set('autoSky',!LS.get('autoSky',true));applySky()}
-applySky();setInterval(applySky,5*60*1000)
+applySky();setInterval(applySky,60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)applySky()})
 
 /* ---- 실제 날씨 (폰 위치, 실패하면 해운대) : Open-Meteo 무료 날씨 ---- */
 const WXNAME={clear:'맑음',cloudy:'흐림',fog:'안개',rain:'비',snow:'눈',thunder:'천둥번개'}
