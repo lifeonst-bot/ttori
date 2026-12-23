@@ -814,6 +814,7 @@ try{const e=await navigator.storage.estimate(),mb=v=>v>1e9?(v/1e9).toFixed(1)+'G
 try{const pz=navigator.storage&&navigator.storage.persisted&&await navigator.storage.persisted();txt+='<br>저장공간 보호: '+(pz?'켜짐 ✅':'꺼짐 (홈 화면 앱으로 쓰면 더 안전해요)')}catch(e){}
 info.innerHTML=txt}
 $('setSave').onclick=()=>{LS.set('birth',$('setBirth').value);LS.set('family',$('setFamily').value);annivShown=false;const n=$('setName').value.trim()||'또리';LS.set('name',n);LS.set('title',$('setTitle').value.trim()||'사랑해 '+n+'야 ❤️');applyText();toast('저장했어요')}
+for(const [id,k] of [['setBirth','birth'],['setFamily','family']])$(id).onchange=()=>{const ok=LS.set(k,$(id).value);annivShown=false;toast(ok?'저장했어요':'저장하지 못했어요. 홈 화면의 또리 앱으로 열어 주세요.')}
 $('persistBtn').onclick=async()=>{const ok=await askPersist();toast(ok?'저장공간 보호가 켜졌어요.':'브라우저가 아직 허용하지 않았어요. 홈 화면에 추가한 뒤 다시 눌러 보세요.',4500);renderSettings()}
 $('wipeBtn').onclick=async()=>{if(!confirm('사진과 영상을 모두 삭제할까요?'))return;if(!confirm('정말 삭제할까요? 되돌릴 수 없어요.'))return;try{await wipeAll();await refresh('photo');await refresh('video');renderSettings();toast('모두 삭제했어요')}catch(e){dbError(e)}}
 
