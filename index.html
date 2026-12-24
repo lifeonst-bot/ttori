@@ -3124,7 +3124,7 @@ function palsBuild(W){const keep=data,ks=SHADE;data=[];SHADE=[.8,.97,.86,.82,.72
   dog({name:'큰 리트리버',k:.8,sp:1.02,leg:.62,body:[.9,.8,1.7],head:[.84,.78,.76],muz:[.48,.38,.44],c:'c98a3c',c2:'e3b56a',ec:'a86c28',el:.55,fluff:'e3b56a',tail:'plume',collar:'2f6fb8'}),
   dog({name:'흰 푸들',k:.5,sp:1.08,leg:.58,body:[.74,.62,1.1],head:[.7,.68,.62],muz:[.32,.28,.34],c:'f3f0ea',c2:'ffffff',curl:1,top:1,ear:'puff',tail:'pom',collar:'8e5bd0'}),
   dog({name:'말티즈',k:.47,sp:1.05,leg:.4,body:[.92,.68,1.3],head:[.98,.88,.8],muz:[.46,.32,.24],c:'ffffff',c2:'fbf8f2',ear:'flop',ec:'f4efe6',el:.62,tail:'curl',lw:.29,fluff:'fbf8f2',rib:'ff7fa8',collar:'ff7fa8'}),
-  dog({name:'보더콜리',k:.56,sp:1.25,leg:.58,body:[.8,.68,1.46],head:[.76,.7,.66],muz:[.36,.3,.42],c:'25232a',c2:'faf8f3',lc:'25232a',sock:'faf8f3',paw:'faf8f3',blaze:'faf8f3',eye:'5e3d22',fluff:'faf8f3',coat:'2f2c34',ear:'semi',tail:'plume',tip:'faf8f3',tc:'2f2c34',collar:'e2453c'})]
+  dog({name:'보더콜리',k:.84,sp:1.25,leg:.58,body:[.8,.68,1.46],head:[.76,.7,.66],muz:[.36,.3,.42],c:'25232a',c2:'faf8f3',lc:'25232a',sock:'faf8f3',paw:'faf8f3',blaze:'faf8f3',eye:'5e3d22',fluff:'faf8f3',coat:'2f2c34',ear:'semi',tail:'plume',tip:'faf8f3',tc:'2f2c34',collar:'e2453c'})]
  /* 비글 얼굴의 갈색 무늬 */
  {const b=M[4],s=data.length/6,y=-.7*.32;for(const q of [-1,1])box(q*.25,y+.2,.12,.3,.52,.67,'a8663a');const n=data.length/6-s;b.P.head2=[s,n]}
  const man=o=>{const P={},H=o.hair;P.body=part(()=>{box(0,.92,0,.54,.7,.3,o.top);box(0,.88,0,.5,.1,.29,o.belt||o.pants);if(o.zip)box(0,.95,.155,.04,.62,.02,o.zip);if(o.scarf){box(0,1.55,0,.4,.12,.34,o.scarf);box(.1,1.2,.17,.12,.38,.05,o.scarf)}if(o.skirt)box(0,.62,0,.58,.36,.36,o.skirt);if(o.stripe)for(const y of [1.05,1.25,1.45])box(0,y,0,.55,.07,.31,o.stripe)})
