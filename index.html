@@ -896,17 +896,19 @@ function ensureGuard(){if(guard||!$('exitDlg').hidden)return;try{history.replace
 for(const ev of ['pointerup','touchend','click','keydown'])addEventListener(ev,ensureGuard,{capture:true})
 function pushLayer(l){ensureGuard();try{history.pushState({l},'')}catch(e){}}
 function goBack(){history.back()}
+/* 게임에서 나오면 홈이 아니라 게임 폴더로 (폴더 단계는 게임 밑에 그대로 남아 있음) */
+function gameBack(){if(history.state&&history.state.l=='games')$('gameBox').hidden=false}
 function anySheet(){return [...document.querySelectorAll('.sheet')].some(s=>!s.hidden)}
 addEventListener('popstate',()=>{
-if(!$('gameBox').hidden){$('gameBox').hidden=true;const f=window._goGame;window._goGame=null;if(f)f();return}
+if(!$('gameBox').hidden){$('gameBox').hidden=true;return}
 if(!$('viewer').hidden){closeViewer();return}
 if(anySheet()){closeSheets();return}
 if(BUILD.on){exitBuild();return}
 if(WALK.on){exitWalk();return}
-if(KART.on){exitKart();return}
-if(GUN.on){exitGun();return}
-if(MOB.on){exitMob();return}
-if(XRUN.on){exitRun();return}
+if(KART.on){exitKart();gameBack();return}
+if(GUN.on){exitGun();gameBack();return}
+if(MOB.on){exitMob();gameBack();return}
+if(XRUN.on){exitRun();gameBack();return}
 if(ROOM.on){exitRoom();return}
 if(guard){guard=false;$('exitDlg').hidden=false}})
 $('homeMini').onclick=e=>{e.stopPropagation();goBack()}
@@ -4844,7 +4846,7 @@ function mAim(){const a=LM.aim,P=LM.P,s=a.i==4?LFS:P.H.sk[a.i];if(!a.on)return {
  addEventListener('keydown',e=>{if(!MOB.on||e.repeat||LM.ph!='play')return;const i={Digit1:0,Digit2:1,Digit3:2,Digit4:3,KeyQ:0,KeyE:2,KeyR:3}[e.code];if(i!=null)lCast(LM.P,i);if(e.code=='Space'){e.preventDefault();LM.atk=lPick(LM.P);LM.at0=LM.t}if(e.code=='KeyF')cast(4);if(e.code=='KeyB')$('mRc').onpointerdown(e)});addEventListener('blur',mIn0)}
 
 /* 게임 폴더: 고르면 폴더를 닫고(뒤로 가기 한 칸) 그 게임으로 */
-{const B=$('gameBox');$('gameBtn').onclick=()=>{if(!gDone||anySheet()||fetchS||kissS||MAP.busy||!B.hidden)return;window._goGame=null;pushLayer('games');B.hidden=false;kSnd('item');B.firstChild.animate([{transform:'scale(.35)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:230,easing:'ease-out'})};B.onclick=e=>{if(!e.target.closest('#gameLs button'))goBack()};for(const [id,f] of [['kartBtn',enterKart],['gunBtn',enterGun],['mobBtn',enterMob],['runBtn',enterRun]])$(id).onclick=e=>{e.stopPropagation();if(window._goGame)return;kAC();window._goGame=f;goBack()}}
+{const B=$('gameBox');$('gameBtn').onclick=()=>{if(!gDone||anySheet()||fetchS||kissS||MAP.busy||!B.hidden)return;pushLayer('games');B.hidden=false;kSnd('item');B.firstChild.animate([{transform:'scale(.35)',opacity:0},{transform:'scale(1.03)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:230,easing:'ease-out'})};B.onclick=e=>{if(!e.target.closest('#gameLs button'))goBack()};for(const [id,f] of [['kartBtn',enterKart],['gunBtn',enterGun],['mobBtn',enterMob],['runBtn',enterRun]])$(id).onclick=e=>{e.stopPropagation();if(B.hidden||MAP.busy)return;kAC();B.hidden=true;f();const chk=()=>{if(MAP.busy)return setTimeout(chk,100);if(!KART.on&&!GUN.on&&!MOB.on&&!XRUN.on)gameBack()};chk()}}
 /* ==== 멍멍 장애물 달리기: 16마리가 세 판을 달려 한 마리가 왕관을 씀 ==== */
 const XR={ph:'',R:[],P:null,t:0,T:0,rd:0,in:{x:0,y:0,j:0,d:0},bits:[],used:[],lv:3}
 const XRN=[[-1,'또리','🐶'],[0,'웰시코기','🦊'],[1,'푸들','🐩'],[2,'진돗개','🐕'],[3,'골든리트리버','🦮'],[4,'비글','🐶'],[5,'닥스훈트','🌭'],[6,'큰 리트리버','🐻'],[7,'흰 푸들','🐑'],[8,'말티즈','🎀'],[100,'치즈냥','🐱'],[101,'턱시도냥','🐈‍⬛'],[1,'까망 푸들','🖤',[.32,.3,.36]],[2,'은빛 진돗개','🐺',[.72,.78,.9]],[8,'초코 말티즈','🍫',[.62,.42,.3]],[7,'분홍 푸들','🌸',[1,.66,.8]]]
