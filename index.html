@@ -95,6 +95,7 @@ input[type=date]{width:100%;border:3px solid #1d140c;border-radius:6px;padding:1
 .fG{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}#voc .fG button{background:#fff;border-radius:18px;padding:6px 4px 9px;box-shadow:0 3px 0 #ecdcbd;border:3px solid transparent}.fG canvas{width:88px;height:88px;display:block;margin:0 auto}.fG b{font-size:13.5px}.fG small{display:block;font-size:11.5px;color:#a07a35}#voc .fG .r1{background:linear-gradient(#f2ecff,#fff)}#voc .fG .r2{background:linear-gradient(#ffe9a8,#fff)}#voc .fG .on{border-color:#ff8a3d}.fG .no canvas{filter:brightness(0) opacity(.22)}.fG .no b{color:#b3a48f}#vNw{width:130px;height:130px}
 #voc.duel #vT{color:#fff}#vNw{display:block;margin:0 auto}.duelB canvas[hidden]{display:none}
 .vEw{margin-top:9px;font-size:29px;font-weight:900}#voc #vEar{width:66px;height:66px;font-size:30px}
+.vQ s.u{min-width:0;border-bottom:3px solid #ff8a3d;color:#c2540f}#vPk{min-height:1.4em}#voc .vTab{display:grid;grid-template-columns:repeat(4,1fr)}
 body.xword #xMsg{top:63%}@media(orientation:landscape){body #gameIn{width:min(470px,90vw)}body #gameLs{grid-template-columns:repeat(3,1fr)}}body.xword #xD{display:none}#xWd[hidden]{display:none}#xWd{position:absolute;inset:0;pointer-events:none}#xWd h2{position:absolute;left:50%;top:calc(96px + var(--st));transform:translateX(-50%);margin:0;padding:7px 24px 9px;border-radius:20px;background:#fff;color:#33206b;font-size:min(34px,8.6vw);font-weight:900;text-shadow:none;border:4px solid #ffc928;box-shadow:0 6px 0 #0003;white-space:nowrap}#xWd b{position:absolute;transform:translate(-50%,-50%);padding:5px 9px;border-radius:12px;color:#fff;font-weight:900;line-height:1.15;text-align:center;text-shadow:0 1px 2px #0008;border:2.5px solid #fff;box-shadow:0 3px 8px #0006;box-sizing:border-box;word-break:keep-all;width:max-content}#xWd .c0{background:#e5322d}#xWd .c1{background:#d99a00}#xWd .c2{background:#2a62cf}#xWd .bad{background:#777;opacity:.55;text-decoration:line-through}.xwL{display:block;max-height:30vh;overflow-y:auto;touch-action:pan-y;margin-top:9px;text-align:left}.xwL i{display:flex;gap:10px;font-style:normal;padding:6px 10px;margin:3px 0;border-radius:10px;background:#ffffff1c;font-size:15px}.xwL i b{min-width:42%}.xwL .no b{color:#ffd23f}@media(orientation:landscape){#xWd h2{top:calc(8px + var(--st))}}#gameBox{position:fixed;inset:0;z-index:20;background:#0b1f2ab0;display:flex;align-items:center;justify-content:center;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}#gameBox[hidden]{display:none}#gameIn{width:min(340px,90vw);background:#e8f4fb33;border:2px solid #ffffff55;border-radius:32px;padding:14px 14px 18px;color:#fff;text-align:center;box-shadow:0 12px 40px #0008}#gameIn h3{margin:0 0 12px;font-size:21px;text-shadow:1px 1px 2px #0008}#gameLs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 8px}#runBtn i{background:linear-gradient(#bfe9ff,#7ac0ff)}#gameLs button{background:none;border:0;color:#fff;font:inherit;padding:0;display:flex;flex-direction:column;align-items:center}#gameLs i{display:flex;align-items:center;justify-content:center;width:78px;height:78px;border-radius:19px;box-shadow:0 3px 8px #0007;margin-bottom:7px}#kartBtn i{background:linear-gradient(#ffe27a,#ff9d4a)}#gunBtn i{background:linear-gradient(#8fe0ff,#2f8fe0)}#mobBtn i{background:linear-gradient(#3f7a5a,#0f2136)}#gameLs svg{width:60px;height:56px;pointer-events:none}#gameLs b{font-size:14.5px;white-space:nowrap;text-shadow:1px 1px 2px #000a}#gameLs small{font-size:11px;opacity:.9;margin-top:2px;white-space:nowrap}#gameLs button:active i{transform:scale(.92)}
 #walkBtn{display:flex;align-items:center;justify-content:center;position:fixed;right:84px;bottom:calc(168px + env(safe-area-inset-bottom));z-index:4;width:58px;height:58px;border-radius:50%;border:3px solid #fff9;background:#132f3899;font-size:28px;padding:0}#roomBtn{display:flex;align-items:center;justify-content:center;position:fixed;right:16px;bottom:calc(168px + env(safe-area-inset-bottom));z-index:4;width:58px;height:58px;border-radius:50%;border:3px solid #fff9;background:#132f3899;font-size:28px;padding:0}body.walking #roomBtn,body.inroom #roomBtn,body.building #roomBtn{display:none!important}#walkHome{display:none;position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:6;width:50px;height:46px;background:#00000066;border:2px solid #ffffff88;color:#fff;font-size:22px;border-radius:6px;padding:0}
 #kartBtn svg{pointer-events:none}body.walking #kartBtn,body.inroom #kartBtn,body.building #kartBtn{display:none!important}
@@ -5329,14 +5330,325 @@ const VFM=Object.fromEntries('admit:admission;advantage:disadvantage;affect:affe
 /* 뜻이 같은 단어: 첫 번째 뜻이 서로 같은 것만 */
 const VHM=new Set('sheep knight inquire biography spectacle panel pear weave tribe sculpture session thief'.split(' ')),vSyn=o=>VHM.has(o.w)?[]:(VMT.get(o.m.split(/,\s*/)[0])||[]).filter(([q,i])=>!i&&q.w!=o.w&&!VHM.has(q.w)).map(a=>a[0])
 /* 풀이 상자 */
-const vNote=o=>{const y=vSyn(o).slice(0,4).map(q=>q.w).join(', '),f=VFM[o.w];return '<div class=vX><b>'+vE(o.w)+'</b> '+vE(o.m)+(y?'<p><u>비슷한 말</u> '+vE(y)+'</p>':'')+(f?'<p><u>파생어</u> '+vE(f)+'</p>':'')+(o.s?'<p><u>예문</u> '+vE(o.s)+'<br>'+vE(o.k)+'</p>':'')+'</div>'}
-const VN=['3등급','2등급','1등급','빈칸','내 단어']
+const vNote=o=>{const y=vSyn(o).slice(0,4).map(q=>q.w).join(', '),f=VFM[o.w];return '<div class=vX><b>'+vE(o.w)+'</b> '+vE(o.m)+(y?'<p><u>비슷한 말</u> '+vE(y)+'</p>':'')+(o.x?'<p><u>다른 뜻</u> '+vE(o.x.join(', '))+'</p>':'')+(f?'<p><u>파생어</u> '+vE(f)+'</p>':'')+(o.s?'<p><u>예문</u> '+vE(o.s)+'<br>'+vE(o.k)+'</p>':'')+'</div>'}
+/* 숙어(id)와 여러 뜻을 가진 단어(po). ②는 덜 알려진 뜻이라는 표시 */
+const VID=`account for|차지하다, 설명하다|Women account for half of the workforce.|여성이 노동 인구의 절반을 차지한다.
+adjust to|~에 적응하다|It took months to adjust to the new school.|새 학교에 적응하는 데 몇 달이 걸렸다.|1
+aim at|~을 겨냥하다|These ads aim at young parents.|이 광고들은 젊은 부모를 겨냥한다.
+apply to|~에 적용되다|These rules apply to everyone.|이 규칙은 모두에게 적용된다.
+as a result|그 결과|It rained for days, and as a result the river flooded.|며칠간 비가 왔고 그 결과 강이 범람했다.
+as well as|~뿐만 아니라|He speaks French as well as English.|그는 영어뿐만 아니라 프랑스어도 한다.
+at first glance|언뜻 보기에는|The puzzle looks easy at first glance.|그 퍼즐은 언뜻 보기에는 쉬워 보인다.
+at random|무작위로|The winners were chosen at random.|당첨자는 무작위로 뽑혔다.
+at the expense of|~을 희생하여|He gained fame at the expense of his health.|그는 건강을 희생하여 명성을 얻었다.
+at the mercy of|~에 좌우되는|Small boats are at the mercy of the wind.|작은 배는 바람에 좌우된다.
+back up|뒷받침하다|You need facts to back up your claim.|주장을 뒷받침할 사실이 필요하다.|2
+be about to|막 ~하려고 하다|The train will be about to leave when we arrive.|우리가 도착할 때쯤 기차는 막 떠나려 할 것이다.
+bear in mind|명심하다|Please bear in mind that the store closes early.|가게가 일찍 닫는다는 것을 명심하세요.|3
+break down|고장 나다|Old buses often break down in winter.|낡은 버스는 겨울에 자주 고장 난다.|4
+break out|발생하다|Fires can break out easily in dry forests.|건조한 숲에서는 불이 쉽게 발생할 수 있다.|5
+bring about|야기하다|One invention can bring about great change.|발명 하나가 큰 변화를 야기할 수 있다.|6
+bring up|양육하다, 화제를 꺼내다|It is not easy to bring up three children alone.|혼자 세 아이를 양육하는 것은 쉽지 않다.
+build up|쌓아 올리다|Regular training will build up your strength.|규칙적인 훈련은 힘을 쌓아 올려 줄 것이다.|7
+by accident|우연히|The scientist discovered the medicine by accident.|그 과학자는 우연히 그 약을 발견했다.
+by means of|~을 이용하여|Bats find food by means of sound.|박쥐는 소리를 이용하여 먹이를 찾는다.
+by no means|결코 ~이 아닌|The task is by no means simple.|그 일은 결코 간단하지 않다.
+call for|요구하다|Difficult times call for strong leaders.|어려운 시기는 강한 지도자를 요구한다.
+call off|취소하다|They had to call off the game because of rain.|비 때문에 경기를 취소해야 했다.
+care for|돌보다|Nurses care for patients day and night.|간호사는 밤낮으로 환자를 돌본다.|8
+carry on|계속하다|Please carry on with your work.|하던 일을 계속하세요.
+carry out|수행하다|The team will carry out a new experiment.|그 팀은 새 실험을 수행할 것이다.
+catch up with|따라잡다|She ran fast to catch up with her friends.|그녀는 친구들을 따라잡으려고 빨리 달렸다.|9
+check out|확인하다|You should check out the new library.|새 도서관을 확인해 보는 게 좋다.|10
+cling to|~에 매달리다|Many people cling to old habits.|많은 사람이 오래된 습관에 매달린다.|11
+come across|우연히 마주치다|You may come across strange words in old books.|오래된 책에서 낯선 단어를 우연히 마주칠 수 있다.|12
+come up with|생각해 내다|We must come up with a better idea.|우리는 더 좋은 생각을 해내야 한다.
+compensate for|~을 보상하다|Money cannot compensate for lost time.|돈은 잃어버린 시간을 보상할 수 없다.|13
+comply with|따르다, 준수하다|All players must comply with the rules.|모든 선수는 규칙을 준수해야 한다.
+concentrate on|~에 집중하다|Turn off the music and concentrate on the task.|음악을 끄고 과제에 집중해라.|14
+consist of|~으로 구성되다|Teams consist of five players.|팀은 다섯 명의 선수로 구성된다.
+contribute to|~에 기여하다|Good sleep can contribute to better grades.|충분한 잠은 더 좋은 성적에 기여할 수 있다.
+cope with|~에 대처하다|Pets help people cope with stress.|반려동물은 사람들이 스트레스에 대처하도록 돕는다.|15
+count on|~에 의지하다|You can always count on your friends.|너는 언제나 친구들에게 의지할 수 있다.|16
+cut back on|줄이다|Doctors told him to cut back on salt.|의사들은 그에게 소금을 줄이라고 했다.
+cut down|베어 넘어뜨리다|Workers cut down the dying trees.|인부들이 죽어 가는 나무를 베어 넘어뜨렸다.
+cut off|차단하다|The storm cut off the island from the mainland.|폭풍이 섬을 본토로부터 차단했다.
+deal with|~을 다루다|This chapter will deal with climate change.|이 장은 기후 변화를 다룰 것이다.|15
+depend on|~에 달려 있다|Success will depend on hard work.|성공은 노력에 달려 있을 것이다.|16
+derive from|~에서 유래하다|Many English words derive from Latin.|많은 영어 단어가 라틴어에서 유래한다.|17
+die out|멸종하다|Without help, these birds may die out.|도움이 없으면 이 새들은 멸종할지도 모른다.|18
+differ from|~와 다르다|Cats differ from dogs in many ways.|고양이는 여러 면에서 개와 다르다.
+dispose of|~을 처리하다|We need a safe way to dispose of batteries.|건전지를 처리할 안전한 방법이 필요하다.|19
+do away with|폐지하다|The school decided to do away with uniforms.|그 학교는 교복을 폐지하기로 했다.|19
+do without|~ 없이 지내다|Few people can do without their phones.|휴대폰 없이 지낼 수 있는 사람은 드물다.
+draw on|~을 활용하다|Writers often draw on their own memories.|작가는 흔히 자신의 기억을 활용한다.|20
+drop out|중퇴하다|He had to drop out of college to work.|그는 일하려고 대학을 중퇴해야 했다.
+due to|~ 때문에|The flight was late due to heavy snow.|폭설 때문에 비행기가 늦었다.|21
+dwell on|~을 곱씹다|Do not dwell on past mistakes.|지난 실수를 곱씹지 마라.
+end up|결국 ~하게 되다|If you never save, you will end up with nothing.|저축을 전혀 하지 않으면 결국 아무것도 없게 될 것이다.|22
+engage in|~에 참여하다|Children learn when they engage in play.|아이들은 놀이에 참여할 때 배운다.|23
+fall apart|무너지다|The old chair may fall apart any day.|그 낡은 의자는 언제든 무너질지도 모른다.
+fall behind|뒤처지다|Students who miss class may fall behind.|수업에 빠지는 학생은 뒤처질 수 있다.|24
+fall short of|~에 못 미치다|The results fall short of our hopes.|결과는 우리의 기대에 못 미친다.|24
+figure out|알아내다|I cannot figure out how this machine works.|이 기계가 어떻게 작동하는지 알아낼 수 없다.|25
+fill out|작성하다|Please fill out this form.|이 양식을 작성해 주세요.
+find fault with|~을 흠잡다|It is easy to find fault with others.|남을 흠잡기는 쉽다.
+focus on|~에 초점을 맞추다|Let us focus on the main problem.|주요 문제에 초점을 맞추자.|14
+for good|영원히|She left her hometown for good.|그녀는 고향을 영원히 떠났다.
+for the sake of|~을 위하여|He quit smoking for the sake of his children.|그는 자녀를 위하여 담배를 끊었다.
+from scratch|처음부터|We had to build the website from scratch.|우리는 웹사이트를 처음부터 만들어야 했다.
+get along with|~와 잘 지내다|It is important to get along with neighbors.|이웃과 잘 지내는 것은 중요하다.
+get over|극복하다|It took a year to get over the loss.|그 상실을 극복하는 데 1년이 걸렸다.
+get rid of|제거하다|I want to get rid of these old clothes.|이 낡은 옷들을 없애고 싶다.|19
+get used to|~에 익숙해지다|You will soon get used to the noise.|곧 소음에 익숙해질 것이다.|1
+give away|거저 주다|They give away free books every month.|그들은 매달 책을 거저 준다.
+give in|굴복하다|Do not give in to pressure.|압박에 굴복하지 마라.
+give off|내뿜다|Some plants give off a strong smell.|어떤 식물은 강한 냄새를 내뿜는다.
+give rise to|~을 낳다|Lies often give rise to more lies.|거짓말은 흔히 더 많은 거짓말을 낳는다.|6
+give up|포기하다|Never give up on your dream.|꿈을 절대 포기하지 마라.
+go through|겪다|Many families go through hard times.|많은 가정이 어려운 시기를 겪는다.
+hand down|물려주다|Parents hand down stories to their children.|부모는 자녀에게 이야기를 물려준다.|26
+hand in|제출하다|Students must hand in their homework today.|학생들은 오늘 숙제를 제출해야 한다.
+hang out|어울려 놀다|Teens like to hang out at the mall.|십 대들은 쇼핑몰에서 어울려 노는 것을 좋아한다.
+have access to|~을 이용할 수 있다|All students have access to the lab.|모든 학생이 실험실을 이용할 수 있다.
+have nothing to do with|~와 관계가 없다|Success may have nothing to do with luck.|성공은 운과 관계가 없을지도 모른다.
+head for|~로 향하다|The birds head for the south in autumn.|새들은 가을에 남쪽으로 향한다.
+hold back|억제하다|She could not hold back her tears.|그녀는 눈물을 억제할 수 없었다.|27
+hold on to|~을 붙잡다|Children hold on to their parents in crowds.|아이들은 군중 속에서 부모를 붙잡는다.|11
+in advance|미리|Buy your ticket in advance to save money.|돈을 아끼려면 표를 미리 사라.
+in case of|~의 경우에|Use the stairs in case of fire.|화재의 경우에 계단을 이용하라.
+in charge of|~을 담당하는|She is in charge of the kitchen.|그녀는 주방을 담당하고 있다.
+in favor of|~에 찬성하는|Most voters were in favor of the plan.|대부분의 유권자가 그 계획에 찬성했다.|2
+in line with|~와 일치하는|The results are in line with our theory.|그 결과는 우리 이론과 일치한다.|28
+in particular|특히|He loves fruit, and apples in particular.|그는 과일을 좋아하는데, 특히 사과를 좋아한다.
+in person|직접 만나서|I would rather talk in person than by phone.|전화보다 직접 만나서 이야기하고 싶다.
+in response to|~에 응하여|The law was changed in response to protests.|시위에 응하여 법이 바뀌었다.
+in search of|~을 찾아서|They traveled west in search of gold.|그들은 금을 찾아서 서쪽으로 갔다.
+in spite of|~에도 불구하고|They went out in spite of the storm.|그들은 폭풍에도 불구하고 외출했다.
+in terms of|~의 관점에서|The two cars are equal in terms of speed.|두 차는 속도의 관점에서 동등하다.|28
+in the long run|장기적으로|Honesty pays in the long run.|정직은 장기적으로 이득이 된다.
+in the wake of|~의 여파로|Many rules changed in the wake of the accident.|그 사고의 여파로 많은 규칙이 바뀌었다.
+in turn|차례로, 결국|Plants feed insects, which in turn feed birds.|식물은 곤충을 먹이고, 곤충은 차례로 새를 먹인다.
+in vain|헛되이|The doctors tried in vain to save him.|의사들은 그를 살리려 했지만 헛수고였다.
+interfere with|~을 방해하다|Noise can interfere with learning.|소음은 학습을 방해할 수 있다.
+keep an eye on|~을 지켜보다|Please keep an eye on my bag.|내 가방을 지켜봐 주세요.|14
+keep in touch|연락하고 지내다|Let us keep in touch after graduation.|졸업 후에도 연락하고 지내자.
+keep track of|~을 기록하다|Use this app to keep track of your spending.|이 앱을 써서 지출을 기록해라.
+keep up with|~에 뒤처지지 않다|It is hard to keep up with new technology.|새로운 기술에 뒤처지지 않기는 어렵다.|9
+lag behind|뒤떨어지다|Rural schools often lag behind in equipment.|시골 학교는 흔히 장비 면에서 뒤떨어진다.|24
+lay off|해고하다|The factory plans to lay off fifty workers.|그 공장은 직원 50명을 해고할 계획이다.
+lead to|~로 이어지다|Stress can lead to serious illness.|스트레스는 심각한 질병으로 이어질 수 있다.|6
+leave out|빠뜨리다|Do not leave out any important details.|중요한 세부 사항을 빠뜨리지 마라.
+let alone|~은 말할 것도 없이|He cannot walk, let alone run.|그는 달리기는 말할 것도 없이 걷지도 못한다.|29
+let down|실망시키다|I do not want to let down my team.|나는 팀을 실망시키고 싶지 않다.
+live up to|~에 부응하다|It is hard to live up to high expectations.|높은 기대에 부응하기는 어렵다.
+look after|~을 보살피다|My aunt will look after the dog.|이모가 개를 보살펴 줄 것이다.|8
+look down on|얕보다|Never look down on people with less money.|돈이 적은 사람을 절대 얕보지 마라.
+look forward to|~을 고대하다|We look forward to seeing you soon.|곧 만나기를 고대합니다.
+look into|조사하다|The police will look into the case.|경찰이 그 사건을 조사할 것이다.|10
+look up to|존경하다|Young players look up to their coach.|어린 선수들은 코치를 존경한다.
+lose sight of|~을 놓치다|Do not lose sight of your goal.|목표를 놓치지 마라.
+make do with|~으로 그럭저럭 때우다|We had to make do with bread and water.|우리는 빵과 물로 그럭저럭 때워야 했다.
+make fun of|놀리다|It is cruel to make fun of others.|남을 놀리는 것은 잔인하다.
+make sense|이치에 맞다|Your explanation does not make sense.|네 설명은 이치에 맞지 않는다.
+make sure|확실히 하다|Always make sure the door is locked.|문이 잠겼는지 항상 확실히 해라.
+make up for|~을 만회하다|He worked late to make up for lost time.|그는 잃은 시간을 만회하려고 늦게까지 일했다.|13
+make use of|~을 이용하다|Good cooks make use of every part.|훌륭한 요리사는 모든 부분을 이용한다.|20
+no longer|더 이상 ~않다|The old bridge is no longer safe.|그 낡은 다리는 더 이상 안전하지 않다.
+not to mention|~은 말할 것도 없고|The trip was long, not to mention expensive.|그 여행은 비싼 것은 말할 것도 없고 길었다.|29
+object to|~에 반대하다|Many residents object to the new road.|많은 주민이 새 도로에 반대한다.
+on account of|~ 때문에|The game was canceled on account of rain.|비 때문에 경기가 취소되었다.|21
+on behalf of|~을 대표하여|She spoke on behalf of the workers.|그녀는 노동자를 대표하여 연설했다.|2
+on purpose|일부러|He broke the cup on purpose.|그는 일부러 컵을 깼다.
+on the contrary|그와는 반대로|He is not lazy; on the contrary, he works hard.|그는 게으르지 않다. 그와는 반대로 열심히 일한다.
+on the verge of|~하기 직전인|The species is on the verge of extinction.|그 종은 멸종하기 직전이다.
+on time|제시간에|The train always arrives on time.|그 기차는 항상 제시간에 도착한다.
+out of order|고장 난|The elevator is out of order again.|엘리베이터가 또 고장 났다.|4
+out of reach|손이 닿지 않는|Keep medicine out of reach of children.|약은 아이들 손이 닿지 않는 곳에 두어라.
+over and over|되풀이해서|He practiced the song over and over.|그는 그 노래를 되풀이해서 연습했다.
+participate in|~에 참가하다|Ten schools will participate in the contest.|열 개 학교가 대회에 참가할 것이다.|23
+pass away|돌아가시다|Many great artists pass away before people love their work.|많은 위대한 예술가는 사람들이 작품을 사랑하기 전에 돌아가신다.
+pass down|전하다|Elders pass down traditions to the young.|어른들은 젊은이에게 전통을 전한다.|26
+pay attention to|~에 주의를 기울이다|Drivers must pay attention to the road.|운전자는 도로에 주의를 기울여야 한다.|14
+pay off|성과를 내다|All your hard work will pay off someday.|너의 모든 노력은 언젠가 성과를 낼 것이다.
+pick up|집어 들다|He bent down to pick up a coin.|그는 동전을 집어 들려고 몸을 굽혔다.
+play a role in|~에서 역할을 하다|Genes play a role in our health.|유전자는 우리 건강에서 역할을 한다.
+point out|지적하다|A good friend will point out your mistakes.|좋은 친구는 네 실수를 지적해 줄 것이다.
+prior to|~ 이전에|Check your seat belt prior to takeoff.|이륙 이전에 안전띠를 확인하세요.
+put aside|제쳐 두다, 저축하다|Let us put aside our differences.|우리의 차이는 제쳐 두자.|30
+put off|미루다|Never put off until tomorrow what you can do today.|오늘 할 수 있는 일을 내일로 미루지 마라.
+put out|불을 끄다|It took hours to put out the fire.|불을 끄는 데 몇 시간이 걸렸다.
+put up with|~을 참다|I cannot put up with this noise any longer.|이 소음을 더 이상 참을 수 없다.|3
+refer to|~을 가리키다|The red marks refer to dangerous areas.|빨간 표시는 위험 지역을 가리킨다.
+refrain from|~을 삼가다|Please refrain from smoking here.|여기서는 흡연을 삼가 주세요.|27
+regardless of|~에 상관없이|Anyone can join regardless of age.|나이에 상관없이 누구나 가입할 수 있다.
+relate to|~와 관련되다|These questions relate to your health.|이 질문들은 당신의 건강과 관련된다.|28
+rely on|~에 의존하다|Many towns rely on tourism.|많은 마을이 관광에 의존한다.|16
+resort to|~에 기대다|He did not want to resort to violence.|그는 폭력에 기대고 싶지 않았다.
+result from|~에서 비롯되다|Many accidents result from carelessness.|많은 사고가 부주의에서 비롯된다.|17
+result in|~을 초래하다|Small errors can result in huge losses.|작은 실수가 큰 손실을 초래할 수 있다.|6
+rule out|배제하다|Doctors could not rule out cancer.|의사들은 암을 배제할 수 없었다.
+run into|우연히 만나다|I often run into old friends at the market.|나는 시장에서 옛 친구를 우연히 만나곤 한다.|12
+run out of|~을 다 써 버리다|We will run out of water by noon.|정오까지 물을 다 써 버릴 것이다.|31
+run the risk of|~의 위험을 무릅쓰다|Smokers run the risk of heart disease.|흡연자는 심장병의 위험을 무릅쓴다.
+see to it that|~하도록 하다|Please see to it that the lights are off.|불이 꺼져 있도록 해 주세요.
+set aside|따로 떼어 두다|Try to set aside an hour for reading.|독서를 위해 한 시간을 따로 떼어 두도록 해라.|30
+set out|출발하다|They set out before sunrise.|그들은 해 뜨기 전에 출발했다.
+set up|설립하다, 설치하다|She plans to set up her own company.|그녀는 자기 회사를 설립할 계획이다.|7
+settle down|정착하다|He wants to settle down in a small town.|그는 작은 마을에 정착하고 싶어 한다.
+show off|과시하다|Birds show off their feathers to attract mates.|새는 짝을 끌려고 깃털을 과시한다.
+show up|나타나다|He did not show up for the meeting.|그는 회의에 나타나지 않았다.
+sort out|정리하다|We need to sort out these papers.|우리는 이 서류들을 정리해야 한다.|25
+speak up|크게 말하다|Please speak up so everyone can hear.|모두가 들을 수 있게 크게 말해 주세요.
+stand for|~을 상징하다|The stars stand for the fifty states.|별은 50개 주를 상징한다.
+stand out|눈에 띄다|Bright colors help the sign stand out.|밝은 색은 표지판이 눈에 띄게 돕는다.
+stand up for|~을 옹호하다|We must stand up for the weak.|우리는 약자를 옹호해야 한다.|2
+stem from|~에서 생겨나다|His fears stem from childhood.|그의 두려움은 어린 시절에서 생겨난다.|17
+stick to|~을 고수하다|It is hard to stick to a diet.|식단을 고수하기는 어렵다.|11
+subject to|~의 영향을 받는|Prices are subject to change.|가격은 변동의 영향을 받는다.
+substitute for|~을 대신하다|Nothing can substitute for real experience.|그 무엇도 실제 경험을 대신할 수 없다.
+succeed in|~에 성공하다|Few people succeed in business alone.|혼자서 사업에 성공하는 사람은 드물다.
+suffer from|~으로 고통받다|Many people suffer from back pain.|많은 사람이 허리 통증으로 고통받는다.
+take advantage of|~을 이용하다|Take advantage of the free lessons.|무료 수업을 이용하세요.|20
+take after|~을 닮다|Most children take after one parent.|대부분의 아이는 부모 중 한 명을 닮는다.
+take into account|고려하다|You should take into account the cost.|비용을 고려해야 한다.
+take off|이륙하다, 벗다|The plane will take off in ten minutes.|비행기는 10분 후에 이륙할 것이다.
+take on|떠맡다|She is ready to take on more work.|그녀는 더 많은 일을 떠맡을 준비가 되어 있다.
+take over|인계받다|His son will take over the farm.|그의 아들이 농장을 인계받을 것이다.
+take part in|~에 참여하다|All students take part in the festival.|모든 학생이 축제에 참여한다.|23
+take place|열리다, 일어나다|The wedding will take place in June.|결혼식은 6월에 열릴 것이다.|5
+take pride in|~을 자랑스러워하다|Farmers here take pride in their apples.|이곳 농부들은 사과를 자랑스러워한다.
+take the place of|~을 대체하다|Robots may take the place of some workers.|로봇이 일부 노동자를 대체할지도 모른다.
+take up|시작하다, 차지하다|He decided to take up painting after retiring.|그는 은퇴 후 그림을 시작하기로 했다.
+tend to|~하는 경향이 있다|People tend to remember bad news.|사람들은 나쁜 소식을 기억하는 경향이 있다.
+throw away|버리다|Do not throw away empty bottles.|빈 병을 버리지 마라.|19
+to some extent|어느 정도|I agree with you to some extent.|나는 어느 정도 네 말에 동의한다.
+turn down|거절하다|She had to turn down the job offer.|그녀는 그 일자리 제안을 거절해야 했다.
+turn into|~으로 변하다|Caterpillars turn into butterflies.|애벌레는 나비로 변한다.|22
+turn out|~으로 밝혀지다|The rumor may turn out to be false.|그 소문은 거짓으로 밝혀질지도 모른다.|22
+turn to|~에 도움을 청하다|In trouble, children turn to their parents.|곤경에 처하면 아이들은 부모에게 도움을 청한다.
+use up|다 써 버리다|Do not use up all the hot water.|뜨거운 물을 다 써 버리지 마라.|31
+wear out|닳아 해지다|Cheap shoes wear out quickly.|싼 신발은 빨리 닳아 해진다.
+wipe out|전멸시키다|A single disease could wipe out the crop.|질병 하나가 농작물을 전멸시킬 수 있다.|18
+with regard to|~에 관하여|I have a question with regard to your order.|당신의 주문에 관하여 질문이 있습니다.|28
+with respect to|~에 대하여|The laws differ with respect to privacy.|사생활에 대하여 법이 서로 다르다.|28
+work out|해결하다, 운동하다|They tried to work out their problems.|그들은 문제를 해결하려고 노력했다.|25`.split('\n').map(l=>{const [w,m,s,k,gr]=l.split('|');return {w,m,s,k,id:1,gr:gr||''}}),VPO=`address|다루다|주소;연설|The report fails to address the real cause of the problem.|그 보고서는 문제의 진짜 원인을 다루지 못한다.
+subject|실험 대상자|과목;주제|Each subject was asked to sleep in the lab for a week.|각 실험 대상자는 일주일 동안 실험실에서 자도록 요청받았다.
+article|물품|기사;관사|Every article in the shop is made by hand.|그 가게의 모든 물품은 손으로 만든다.
+condition|질환|조건;상태|She has a heart condition and must avoid stress.|그녀는 심장 질환이 있어서 스트레스를 피해야 한다.
+sentence|형을 선고하다|문장;문장을 쓰다|The judge will sentence the thief to two years in prison.|판사는 그 도둑에게 징역 2년형을 선고할 것이다.
+term|임기|용어;조건|The mayor's second term ends next spring.|시장의 두 번째 임기는 내년 봄에 끝난다.
+novel|새로운|소설의;긴|The engineer found a novel way to store energy.|그 기술자는 에너지를 저장하는 새로운 방법을 찾았다.
+sound|건전한, 타당한|시끄러운;소리의|He gave me sound advice about saving money.|그는 돈을 모으는 것에 대해 타당한 조언을 해 주었다.
+fine|벌금|좋은 것;미세한 가루|He had to pay a fine for parking on the grass.|그는 잔디에 주차한 것에 대해 벌금을 내야 했다.
+charge|기소하다|충전하다;요금을 청구하다|The police decided to charge the driver with a crime.|경찰은 그 운전자를 범죄로 기소하기로 했다.
+bear|참다|곰;낳다|I can hardly bear the thought of losing her.|그녀를 잃는다는 생각을 거의 참을 수 없다.
+matter|중요하다|문제;물질|Small acts of kindness matter more than you think.|작은 친절은 생각보다 더 중요하다.
+capital|자본|수도;대문자|The company needs more capital to build a factory.|그 회사는 공장을 지을 자본이 더 필요하다.
+issue|발행하다|문제;쟁점|The bank will issue a new card next week.|은행은 다음 주에 새 카드를 발행할 것이다.
+present|제시하다|선물하다;참석하다|She will present her findings at the meeting.|그녀는 회의에서 연구 결과를 제시할 것이다.
+object|반대하다|물체;목적으로 삼다|Some neighbors object when dogs bark at night.|어떤 이웃은 밤에 개가 짖으면 반대한다.
+even|평평한|심지어;훨씬|Place the camera on an even surface.|카메라를 평평한 표면에 놓아라.
+odd|홀수의|이상한;가끔의|Houses on this side have odd numbers, such as 3 and 5.|이쪽 집들은 3과 5 같은 홀수 번호를 가진다.
+leave|휴가|떠남;남은 것|She is on leave until the baby is three months old.|그녀는 아기가 3개월이 될 때까지 휴가 중이다.
+order|주문하다|순서를 정하다;명령하다|We should order the books before they sell out.|책이 다 팔리기 전에 주문해야 한다.
+party|정당|잔치;일행|The party won most of the seats in the election.|그 정당은 선거에서 대부분의 의석을 얻었다.
+plant|공장|식물;나무를 심음|The power plant provides electricity to the whole city.|그 발전소는 도시 전체에 전기를 공급한다.
+bill|법안|계산서;지폐|The bill to protect animals was passed last night.|동물을 보호하는 법안이 어젯밤 통과되었다.
+draft|초안|징병;외풍|This is only the first draft of my essay.|이것은 내 글의 첫 번째 초안일 뿐이다.
+figure|인물|숫자;도표|She was an important figure in the civil rights movement.|그녀는 시민권 운동의 중요한 인물이었다.
+interest|이자|관심;흥미|The bank pays three percent interest on savings.|그 은행은 예금에 3퍼센트의 이자를 준다.
+account|설명|계좌;고객|He gave a detailed account of the accident.|그는 사고에 대해 자세한 설명을 했다.
+balance|잔액|균형;저울|Check the balance in your bank account.|은행 계좌의 잔액을 확인해라.
+beat|이기다|때리다;박자|No one could beat her at chess.|아무도 체스에서 그녀를 이길 수 없었다.
+board|탑승하다|판자;위원회|Passengers may board the plane now.|승객은 이제 비행기에 탑승할 수 있다.
+book|예약하다|책;장부에 적다|You should book a table in advance.|미리 자리를 예약하는 것이 좋다.
+break|휴식|깨짐;고장|Let us take a short break after this lesson.|이 수업 후에 짧은 휴식을 갖자.
+cast|던지다|깁스를 하다;출연시키다|The fisherman cast his net into the sea.|그 어부는 바다에 그물을 던졌다.
+cell|세포|감방;휴대 전화|Every living cell needs energy.|살아 있는 모든 세포는 에너지가 필요하다.
+channel|돌리다, 쏟다|방송국;해협|She tried to channel her anger into art.|그녀는 분노를 예술에 쏟으려고 했다.
+class|계층|수업;학급|The new tax will hurt the working class.|새 세금은 노동자 계층에게 해가 될 것이다.
+coin|새로 만들어 내다|동전;돈을 모으다|Scientists often coin new words for new discoveries.|과학자는 새로운 발견을 위해 흔히 새 단어를 만들어 낸다.
+column|칼럼, 정기 기고|기둥;세로줄|He writes a weekly column for a newspaper.|그는 신문에 매주 칼럼을 쓴다.
+command|구사 능력|명령;지휘|She has an excellent command of English.|그녀는 영어 구사 능력이 뛰어나다.
+company|함께 있음, 동행|회사;중대|I enjoy the company of my old friends.|나는 옛 친구들과 함께 있는 것을 즐긴다.
+complex|복합 단지|복잡한 것;열등감|They built a new sports complex near the river.|그들은 강 근처에 새 스포츠 복합 단지를 지었다.
+concrete|구체적인|콘크리트의;단단한|Please give me a concrete example.|구체적인 예를 들어 주세요.
+conduct|수행하다|지휘하다;행동|Researchers will conduct a survey of 500 people.|연구원들은 500명을 대상으로 설문 조사를 수행할 것이다.
+content|만족하는|내용물의;가득 찬|He is content with his simple life.|그는 소박한 삶에 만족한다.
+contract|병에 걸리다|계약하다;줄어들다|Travelers can contract the disease from dirty water.|여행자는 더러운 물에서 그 병에 걸릴 수 있다.
+count|중요하다|세다;포함하다|Every vote will count in this close election.|이 접전 선거에서는 모든 표가 중요할 것이다.
+course|강이나 배의 진로|강의;음식 한 접시|The storm forced the ship to change its course.|폭풍은 그 배가 진로를 바꾸게 했다.
+cover|다루다, 보도하다|덮다;표지|The newspaper sent someone to cover the trial.|그 신문사는 재판을 보도할 사람을 보냈다.
+critical|매우 중요한|비판적인;비평가의|The first hour is critical in saving a life.|생명을 구하는 데 첫 한 시간이 매우 중요하다.
+culture|배양|문화;교양|The lab grew a culture of bacteria.|그 실험실은 세균 배양을 했다.
+current|해류, 흐름|현재의 것;전류|The strong current carried the swimmer away.|강한 해류가 수영하던 사람을 떠내려 보냈다.
+deal|양, 정도|거래;카드를 돌림|It takes a great deal of time to learn a language.|언어를 배우는 데는 상당한 양의 시간이 걸린다.
+degree|학위|정도;온도|She earned a degree in biology.|그녀는 생물학 학위를 받았다.
+deliver|연설하다|배달하다;아기를 낳다|The president will deliver a speech tonight.|대통령은 오늘 밤 연설할 것이다.
+desert|버리다|사막;후식|A true friend will not desert you in trouble.|진정한 친구는 곤경에 처한 너를 버리지 않을 것이다.
+develop|병이 생기다|개발하다;필름을 현상하다|Smokers are more likely to develop lung disease.|흡연자는 폐 질환이 생길 가능성이 더 크다.
+direct|감독하다|직접적인;길을 안내하다|He hopes to direct his own film one day.|그는 언젠가 자신의 영화를 감독하기를 바란다.
+discipline|학문 분야|훈육;자제력|Economics is a discipline that studies choices.|경제학은 선택을 연구하는 학문 분야이다.
+draw|끌다|그리다;비기다|The festival will draw thousands of visitors.|그 축제는 수천 명의 방문객을 끌 것이다.
+drive|욕구, 추진력|운전;진입로|His drive to succeed surprised everyone.|성공하려는 그의 추진력은 모두를 놀라게 했다.
+due|지불해야 하는|~ 때문에;적절한|The rent is due on the first day of the month.|집세는 매월 1일에 지불해야 한다.
+engage|끌어들이다|약혼시키다;고용하다|Good teachers engage students with questions.|좋은 교사는 질문으로 학생을 끌어들인다.
+fair|박람회|공정함;금발의 사람|We sold our crafts at the village fair.|우리는 마을 박람회에서 공예품을 팔았다.
+fashion|방식|유행;의류 산업|The machine works in a simple fashion.|그 기계는 단순한 방식으로 작동한다.
+fast|단식하다|빠르게 하다;단단히 묶다|Some people fast during the day for religious reasons.|어떤 사람들은 종교적인 이유로 낮 동안 단식한다.
+firm|회사|단단한 것;확고함|She works for a large law firm.|그녀는 큰 법률 회사에서 일한다.
+flat|바람 빠진|평평한;아파트의|We were late because of a flat tire.|우리는 바람 빠진 타이어 때문에 늦었다.
+grave|심각한|무덤의;조각한|The country is facing a grave crisis.|그 나라는 심각한 위기에 처해 있다.
+ground|근거|땅;운동장|There is no ground for such a serious claim.|그런 심각한 주장에는 근거가 없다.
+hold|주장하다, 생각하다|잡다;열다|Many experts hold that the climate is changing.|많은 전문가는 기후가 변하고 있다고 주장한다.
+identify|동일시하다|신원을 확인하다;찾아내다|Readers often identify with the hero of a story.|독자는 흔히 이야기의 주인공과 자신을 동일시한다.
+initial|머리글자|처음의 것;시작|He carved the initial of his name on the tree.|그는 나무에 자기 이름의 머리글자를 새겼다.
+last|지속되다|마지막이다;지난|The meeting may last for three hours.|회의는 세 시간 동안 지속될지도 모른다.
+lead|납|이끔;선두|Old pipes made of lead can poison water.|납으로 만든 오래된 관은 물을 오염시킬 수 있다.
+long|간절히 바라다|길게 하다;오래|Many soldiers long to return home.|많은 병사가 집에 돌아가기를 간절히 바란다.
+lot|부지|많음;운명|They built a house on an empty lot.|그들은 빈 부지에 집을 지었다.
+mean|못된|평균의;의미 있는|It was mean of him to laugh at her.|그녀를 비웃다니 그는 못됐다.
+means|수단|의미;평균|Bicycles are a cheap means of transport.|자전거는 값싼 교통수단이다.
+meet|충족시키다|만나다;모이다|The product does not meet our safety standards.|그 제품은 우리의 안전 기준을 충족시키지 못한다.
+minute|아주 작은|분의;짧은 시간의|Minute details can change the whole picture.|아주 작은 세부 사항이 전체 그림을 바꿀 수 있다.
+note|주목하다|쪽지를 쓰다;음표|Please note that the shop is closed on Mondays.|가게가 월요일에 문을 닫는다는 점에 주목해 주세요.
+observe|준수하다|관찰하다;말하다|Visitors must observe the rules of the temple.|방문객은 사원의 규칙을 준수해야 한다.
+operate|수술하다|작동하다;운영하다|The surgeon had to operate on his knee.|그 의사는 그의 무릎을 수술해야 했다.
+organ|장기|오르간;기관지|The heart is the most important organ in the body.|심장은 몸에서 가장 중요한 장기이다.
+patient|환자|참을성;손님|The patient was moved to a quiet room.|그 환자는 조용한 방으로 옮겨졌다.
+physical|물리적인|건강 검진의;체육의|The physical world follows certain laws.|물리적 세계는 일정한 법칙을 따른다.
+pose|제기하다|자세를 취하다;~인 체하다|Plastic bags pose a threat to sea turtles.|비닐봉지는 바다거북에게 위협을 제기한다.
+practice|관행|연습;개업|The practice of tipping is not common here.|팁을 주는 관행은 여기서 흔하지 않다.
+principal|주요한|교장의;학교의|Rice is the principal crop of the region.|쌀은 그 지역의 주요한 작물이다.
+promote|승진시키다|홍보하다;촉진하다|The company will promote her to manager.|회사는 그녀를 관리자로 승진시킬 것이다.
+property|특성|재산;부동산|One property of metal is that it conducts heat.|금속의 한 가지 특성은 열을 전도한다는 것이다.
+raise|기르다|들어 올리다;모금하다|They raise sheep on a small farm.|그들은 작은 농장에서 양을 기른다.
+rate|평가하다|비율;속도|Customers rate the service on a scale of one to five.|고객은 서비스를 1에서 5까지로 평가한다.
+reason|이성|이유;근거|Humans are guided by both emotion and reason.|인간은 감정과 이성 모두에 이끌린다.
+reflect|곰곰이 생각하다|반사하다;반영하다|Take a moment to reflect on what you have learned.|배운 것을 잠시 곰곰이 생각해 보아라.
+reserve|남겨 두다|예약하다;내성적이다|Please reserve some energy for the final lap.|마지막 바퀴를 위해 힘을 좀 남겨 두어라.
+resolve|결심하다|해결하다;분해하다|Every January, people resolve to exercise more.|매년 1월 사람들은 운동을 더 하겠다고 결심한다.
+save|~을 제외하고|구하다;저축하다|The room was empty save for a single chair.|그 방은 의자 하나를 제외하고 비어 있었다.
+settle|정착하다|해결하다;가라앉다|Many immigrants settle in large cities.|많은 이민자가 대도시에 정착한다.
+spell|기간|철자;주문|We had a long spell of cold weather.|추운 날씨가 오랜 기간 이어졌다.
+state|진술하다|상태;국가|Please state your name and address.|이름과 주소를 진술해 주세요.
+strike|파업|치기;공습|Bus drivers went on strike for better pay.|버스 기사들은 더 나은 임금을 위해 파업에 들어갔다.
+sustain|부상을 입다|지속시키다;떠받치다|Drivers can sustain serious injuries without a seat belt.|운전자는 안전띠가 없으면 심각한 부상을 입을 수 있다.
+tender|부드러운|제출하는;민감한|Cook the meat slowly until it is tender.|고기가 부드러워질 때까지 천천히 익혀라.
+tie|동점, 무승부|넥타이;유대|The game ended in a tie, two to two.|경기는 2 대 2 동점으로 끝났다.
+utter|완전한|말하는;발언의|The project was an utter failure.|그 프로젝트는 완전한 실패였다.
+vessel|선박|그릇;혈관|The fishing vessel returned to the harbor at dawn.|그 어선은 새벽에 항구로 돌아왔다.
+want|결핍|원함;소원|The plants died for want of water.|그 식물들은 물의 결핍으로 죽었다.
+weather|견뎌 내다|날씨;풍화되다|The small shop managed to weather the crisis.|그 작은 가게는 위기를 간신히 견뎌 냈다.
+yield|항복하다, 굴복하다|산출하다;수확량|She refused to yield to their demands.|그녀는 그들의 요구에 굴복하기를 거부했다.`.split('\n').map(l=>{const [q,m,x,s,k]=l.split('|');return {w:q+' ②',q,m,x:x.split(';'),s,k,po:1}}),VXB=new Map([...VID,...VPO].map(o=>[o.w,o]))
+const VN=['3등급','2등급','1등급','빈칸','내 단어','숙어','여러 뜻']
 let VD=null
 const vE=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),vDay=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),vSh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},vSave=()=>{if(!LS.set('voc',VD)&&!VOC.full){VOC.full=1;toast('저장 공간이 부족해 기록을 남기지 못했어요')}}
 const vGet=w=>VD.w[w]||[0,0,0,0]
 /* 맞히면 다음 복습이 1, 3, 7, 14, 30, 60일 뒤로 밀리고, 틀리면 바로 다시 나옴 */
 function vMark(w,ok){const e=vGet(w).slice(),d=vDay();if(ok){if(!e[0]||e[1]<=d){e[0]=Math.min(6,e[0]+1);e[1]=d+[0,1,3,7,14,30,60][e[0]]}VD.day[d]=(VD.day[d]||0)+1}else{e[0]=0;e[1]=d;e[3]++}VD.w[w]=e;vSave()}
-const vFind=w=>VBY.get(w)||VD.own.flatMap(s=>s.l).find(o=>o.w==w),vDue=()=>{const d=vDay();return Object.keys(VD.w).filter(w=>{const e=VD.w[w];return (e[0]||e[3])&&e[1]<=d}).map(vFind).filter(Boolean)}
+const vFind=w=>VBY.get(w)||VXB.get(w)||VD.own.flatMap(s=>s.l).find(o=>o.w==w),vDue=()=>{const d=vDay();return Object.keys(VD.w).filter(w=>{const e=VD.w[w];return (e[0]||e[3])&&e[1]<=d}).map(vFind).filter(Boolean)}
 const VR=[[0,'새내기 강아지','🐶'],[500,'산책 강아지','🐾'],[1500,'똑똑이 강아지','🎀'],[4000,'공부 대장','🎒'],[9000,'단어 박사','🎓'],[18000,'수능 챔피언','👑'],[32000,'전설의 강아지','🌟']],vRk=x=>VR.reduce((a,q,i)=>x>=q[0]?i:a,0)
 const vDm=()=>{const d=vDay();if(!VD.dm||VD.dm.d!=d)VD.dm={d,n:0,c:0,g:0,x:0};return VD.dm},vMis=()=>{const m=vDm();return [['정답 30개',m.n,30],['7문제 연속 정답',m.c,7],['대결이나 60초 도전 1번',m.g,1]]}
 /* 점수 주기. 등급이 오르거나 오늘의 도전을 다 하면 알려 줌 */
@@ -5345,7 +5657,7 @@ function vHit(cb,x=1){const m=vDm();m.n++;m.c=Math.max(m.c,cb);vXp((10+Math.min(
 function vMd(){const m=vDm();if(!m.x&&vMis().every(q=>q[1]>=q[2])){m.x=1;vXp(150);toast('🎁 오늘의 도전 성공! 뼈다귀 150개!',3500);vBones()}}
 function vStreak(){let d=vDay(),n=0;if(!VD.day[d])d--;while(VD.day[d]){n++;d--}return n}
 /* 발음 */
-function vSay(t){try{const y=window.speechSynthesis;if(!y)return;y.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.88;const L=y.getVoices(),v=L.find(v=>/en[-_]US/i.test(v.lang)&&/samantha|google|ava|allison/i.test(v.name))||L.find(v=>/en[-_]US/i.test(v.lang));if(v)u.voice=v;y.speak(u)}catch(e){}}
+function vSay(t){try{const y=window.speechSynthesis;if(!y)return;y.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/ ②/g,''));u.lang='en-US';u.rate=.88;const L=y.getVoices(),v=L.find(v=>/en[-_]US/i.test(v.lang)&&/samantha|google|ava|allison/i.test(v.name))||L.find(v=>/en[-_]US/i.test(v.lang));if(v)u.voice=v;y.speak(u)}catch(e){}}
 const vAuto=t=>{if(VD.auto)vSay(t)}
 /* 또리 반응: 앱 속 3D 또리를 몇 장면 찍어 두고 넘겨 가며 보여 줌. 안 되는 폰은 네모 얼굴 그대로 */
 function vShots(){if(VOC.sh||VOC.shx)return;try{if(!g)throw 0;if(!KX.ok&&!KX.bad)kxInit();if(!KX.ok)throw 0;const N=Math.min(360,c.width,c.height),L=KXL.run,ln=Math.hypot(-.35,.7,.75),sh=document.createElement('canvas');sh.width=N*8;sh.height=N;const x=sh.getContext('2d'),far=[0,0,0,0,0,1,0,0,0,0,0,0,9,0,0,1],S=1
@@ -5375,16 +5687,16 @@ function vLd(){const d={w:{},own:[],best:{},sc:{},m:{},day:{},auto:1,tab:0,xp:0,
 function enterVoc(){if(anySheet())return;vLd();VOC.on=window._voc=true;VOC.st=[];sceneOn=false;$('voc').hidden=false;vDuck(.2);vHd();vShots();vPuppy();vGo(vHome)}
 const vHd=()=>$('vS').textContent=VD.auto?'🔊':'🔇'
 const vHTML=h=>$('vB').innerHTML=h,vTi=t=>$('vT').textContent=t,vAll=(q,f)=>$('vB').querySelectorAll(q).forEach(f)
-const vSets=t=>t==4?VD.own.map((s,i)=>({k:'o'+(s.id||i),n:s.n,l:s.l,own:i})):(L=>Array.from({length:Math.ceil(L.length/(t==3?20:30))},(_,i)=>({k:'g'+t+'-'+i,n:VN[t]+' '+(i+1)+(t==3?'회':'일차'),l:L.slice(i*(t==3?20:30),(i+1)*(t==3?20:30)),s:t==3})))(t==3?VSN:VW[t])
+const vSets=t=>t>4?(L=>Array.from({length:Math.ceil(L.length/20)},(_,i)=>({k:'g'+t+'-'+i,n:VN[t]+' '+(i+1)+'회',l:L.slice(i*20,i*20+20),x:1})))(t==5?VID:VPO):t==4?VD.own.map((s,i)=>({k:'o'+(s.id||i),n:s.n,l:s.l,own:i})):(L=>Array.from({length:Math.ceil(L.length/(t==3?20:30))},(_,i)=>({k:'g'+t+'-'+i,n:VN[t]+' '+(i+1)+(t==3?'회':'일차'),l:L.slice(i*(t==3?20:30),(i+1)*(t==3?20:30)),s:t==3})))(t==3?VSN:VW[t])
 function vHome(){const d=vDay(),due=vDue(),star=Object.keys(VD.w).filter(w=>VD.w[w][2]).map(vFind).filter(Boolean),bad=Object.keys(VD.w).filter(w=>VD.w[w][3]&&VD.w[w][0]<2).map(vFind).filter(Boolean),n=VD.day[d]||0,y=VD.day[d-1]||0,know=Object.keys(VD.w).filter(w=>VD.w[w][0]&&vFind(w)).length,nx=vSets(VD.tab).find(s=>s.l.some(o=>!vGet(o.w)[0]))||vSets(VD.tab)[0];vTi('수능 단어장')
  vDog(due.length?'까먹을 때쯤 된 단어 '+due.length+'개! 복습하면 뼈다귀가 2배야':!VD.pl?'먼저 실력 진단부터! 네 수준에 맞는 단어를 골라 줄게':n?(n>y?'오늘 '+n+'개! 어제의 너를 이겼어!':'오늘 '+n+'개 맞혔어. 어제는 '+y+'개였지!'):'새 친구 만나러 가자!')
- const rk=vRk(VD.xp),nr=VR[rk+1],M=vMis(),dn=M.filter(q=>q[1]>=q[2]).length;vHTML((VD.pl?'':'<button class="vb b" data-q=pl>🎯 먼저 실력 진단 20문제</button>')+'<button class="vb duelB" data-q=duel><canvas id=vNf></canvas><span>⚔️ 오늘의 대결<small>'+(VD.nf>=0?(VPL[VD.nf][2]?VRA[VPL[VD.nf][2]]+' 친구':'새 친구')+'가 기다려요!':'문제를 맞혀서 새 친구를 만들어요')+'</small></span></button><button class=fS data-q=fr><b>🐾 모은 친구 '+vFr()+' / '+VPL.length+'</b><span>'+(vFr()?Object.keys(VD.fr).slice(-5).reverse().map(i=>'<canvas data-p='+i+'></canvas>').join(''):'<small>대결에서 이기면 여기에 모여요</small>')+'</span></button>'+(due.length?'<button class=vb data-q=due>🔁 복습 '+due.length+'문제<small>뼈다귀 2배!</small></button>':'')+'<div class=r><button class="vb p" data-q=rush>⚡ 60초 도전<small>'+(VD.rush?'최고 '+VD.rush+'점':'세 번 틀리면 끝!')+'</small></button><button class="vb g" data-q=go>✏️ 문제 풀기<small>'+(nx?vE(nx.n):'')+'</small></button></div><div class=vRk><em>'+VR[rk][2]+'</em><div><b>'+VR[rk][1]+'</b><u><i style="width:'+(nr?(VD.xp-VR[rk][0])/(nr[0]-VR[rk][0])*100:100)+'%"></i></u><small>🦴 '+VD.xp+' · 외운 단어 '+know+' · 🔥'+vStreak()+'일 연속</small></div></div><div class=vMs><h4>🎁 오늘의 도전 '+(dn==3?'성공!':dn+' / 3')+'</h4>'+M.map(q=>'<div'+(q[1]>=q[2]?' class=ok':'')+'><span>'+q[0]+'</span><u><i style="width:'+Math.min(1,q[1]/q[2])*100+'%"></i></u><b>'+(q[1]>=q[2]?'✔':Math.min(q[1],q[2])+'/'+q[2])+'</b></div>').join('')+'</div><div class=r>'+(star.length?'<button class="vb g" data-q=star>⭐ 별표 '+star.length+'</button>':'')+(bad.length?'<button class="vb g" data-q=bad>📝 오답 '+bad.length+'</button>':'')+'<button class="vb g" data-q=find>🔍 찾기</button>'+(VD.pl?'<button class="vb g" data-q=pl>🎯 다시 진단</button>':'')+'</div><div class=vTab>'+VN.map((t,i)=>'<button data-t='+i+(i==VD.tab?' class=on':'')+'>'+t+'</button>').join('')+'</div>'+(VD.tab==4?'<button class="vb b" data-q=new>＋ 내 단어장 만들기</button>':VD.tab<3?'<p class=vN style="margin:0 0 8px">등급은 이 앱에서 정한 단어 난이도예요</p>':'')+'<div class=vGr>'+vSets(VD.tab).map((s,i)=>{const k=s.l.filter(o=>vGet(o.w)[0]).length;return '<button data-i='+i+'>'+vE(s.n)+(VD.sc[s.k]>=80?' 🦴':'')+'<small>'+k+' / '+s.l.length+(VD.sc[s.k]!=null?' · '+VD.sc[s.k]+'점':'')+'</small><u><i style="width:'+k/s.l.length*100+'%"></i></u></button>'}).join('')+'</div>')
+ const rk=vRk(VD.xp),nr=VR[rk+1],M=vMis(),dn=M.filter(q=>q[1]>=q[2]).length;vHTML((VD.pl?'':'<button class="vb b" data-q=pl>🎯 먼저 실력 진단 20문제</button>')+'<button class="vb duelB" data-q=duel><canvas id=vNf></canvas><span>⚔️ 오늘의 대결<small>'+(VD.nf>=0?(VPL[VD.nf][2]?VRA[VPL[VD.nf][2]]+' 친구':'새 친구')+'가 기다려요!':'문제를 맞혀서 새 친구를 만들어요')+'</small></span></button><button class=fS data-q=fr><b>🐾 모은 친구 '+vFr()+' / '+VPL.length+'</b><span>'+(vFr()?Object.keys(VD.fr).slice(-5).reverse().map(i=>'<canvas data-p='+i+'></canvas>').join(''):'<small>대결에서 이기면 여기에 모여요</small>')+'</span></button>'+(due.length?'<button class=vb data-q=due>🔁 복습 '+due.length+'문제<small>뼈다귀 2배!</small></button>':'')+'<div class=r><button class="vb p" data-q=rush>⚡ 60초 도전<small>'+(VD.rush?'최고 '+VD.rush+'점':'세 번 틀리면 끝!')+'</small></button><button class="vb g" data-q=go>✏️ 문제 풀기<small>'+(nx?vE(nx.n):'')+'</small></button></div><div class=vRk><em>'+VR[rk][2]+'</em><div><b>'+VR[rk][1]+'</b><u><i style="width:'+(nr?(VD.xp-VR[rk][0])/(nr[0]-VR[rk][0])*100:100)+'%"></i></u><small>🦴 '+VD.xp+' · 외운 단어 '+know+' · 🔥'+vStreak()+'일 연속</small></div></div><div class=vMs><h4>🎁 오늘의 도전 '+(dn==3?'성공!':dn+' / 3')+'</h4>'+M.map(q=>'<div'+(q[1]>=q[2]?' class=ok':'')+'><span>'+q[0]+'</span><u><i style="width:'+Math.min(1,q[1]/q[2])*100+'%"></i></u><b>'+(q[1]>=q[2]?'✔':Math.min(q[1],q[2])+'/'+q[2])+'</b></div>').join('')+'</div><div class=r>'+(star.length?'<button class="vb g" data-q=star>⭐ 별표 '+star.length+'</button>':'')+(bad.length?'<button class="vb g" data-q=bad>📝 오답 '+bad.length+'</button>':'')+'<button class="vb g" data-q=find>🔍 찾기</button>'+(VD.pl?'<button class="vb g" data-q=pl>🎯 다시 진단</button>':'')+'</div><div class=vTab>'+[0,1,2,3,5,6,4].map(i=>'<button data-t='+i+(i==VD.tab?' class=on':'')+'>'+VN[i]+'</button>').join('')+'</div>'+(VD.tab==4?'<button class="vb b" data-q=new>＋ 내 단어장 만들기</button>':VD.tab<3?'<p class=vN style="margin:0 0 8px">등급은 이 앱에서 정한 단어 난이도예요</p>':VD.tab==6?'<p class=vN style="margin:0 0 8px">아는 단어의 덜 알려진 뜻을 문장에서 찾아요</p>':'')+'<div class=vGr>'+vSets(VD.tab).map((s,i)=>{const k=s.l.filter(o=>vGet(o.w)[0]).length;return '<button data-i='+i+'>'+vE(s.n)+(VD.sc[s.k]>=80?' 🦴':'')+'<small>'+k+' / '+s.l.length+(VD.sc[s.k]!=null?' · '+VD.sc[s.k]+'점':'')+'</small><u><i style="width:'+k/s.l.length*100+'%"></i></u></button>'}).join('')+'</div>')
  vNextPal();$('vNf').hidden=!vPut($('vNf'),VD.nf,0);if(WALK.ready){vPt(1);vAll('[data-p]',C=>vPut(C,+C.dataset.p,0))}
  vAll('[data-t]',b=>b.onclick=()=>{VD.tab=+b.dataset.t;vSave();const y=$('vB').scrollTop;vShow();$('vB').scrollTop=y});vAll('[data-i]',b=>b.onclick=()=>vOpen(vSets(VD.tab)[+b.dataset.i]))
  vAll('[data-q]',b=>b.onclick=()=>{const q=b.dataset.q;if(q=='new')return vGo(vNew);if(q=='find')return vGo(vSeek);kAC();if(q=='duel')return vGo(()=>VFN.duel());if(q=='fr')return vGo(vFriends);if(q=='pl')return vGo(()=>VFN.place());if(q=='rush')return vGo(()=>VFN.rush());if(q=='go'){if(nx)vGo(()=>VFN.quiz(nx));else vGo(vNew);return}const S=q=='due'?{k:'due',n:'오늘 복습',l:due.slice(0,30)}:q=='star'?{k:'star',n:'별표 단어',l:star}:{k:'bad',n:'오답 노트',l:bad.slice(0,30)};q=='star'?vOpen(S):vGo(()=>VFN.quiz(S))})}
 function vOpen(s){vGo(()=>vMenu(s))}
 const VM={spell:['⌨️','철자 쓰기','뜻을 보고 직접 쓰기'],say:['🎤','말하기','영어로 소리 내어 답하기'],match:['🧩','짝 맞추기','시간 기록에 도전'],test:['💯','시험 20문제','80점 넘으면 뼈다귀!']}
-function vMenu(s){vTi(s.n);const m=VD.m[s.k]||{},b=VD.best[s.k],k0=s.l.filter(o=>vGet(o.w)[0]).length;vDog(k0==s.l.length?'다 맞혔네! 시험 볼까?':k0?'벌써 '+k0+'개 맞혔어. 이어서 풀자!':'5개 중에 답은 하나! 풀어 보자');vHTML('<button class="vb go" id=vQz>✏️ 문제 풀기<small>5지선다 · '+(k0<s.l.length?'남은 단어 '+(s.l.length-k0)+'개':'다시 풀기')+'</small></button><div class=vMo>'+['test','match','spell','say'].filter(k=>k!='match'||s.l.length>=4).map(k=>'<button data-m='+k+'><em>'+VM[k][0]+'</em>'+VM[k][1]+(m[k]?' ✅':'')+'<small>'+(k=='match'&&b?'최고 기록 '+b.toFixed(1)+'초':k=='test'&&VD.sc[s.k]!=null?'최고 '+VD.sc[s.k]+'점':VM[k][2])+'</small></button>').join('')+'</div>'+(s.own!=null?'<button class="vb g" id=vDel>🗑 이 단어장 지우기</button>':'')+vList(s.l))
+function vMenu(s){vTi(s.n);const m=VD.m[s.k]||{},b=VD.best[s.k],k0=s.l.filter(o=>vGet(o.w)[0]).length;vDog(k0==s.l.length?'다 맞혔네! 시험 볼까?':k0?'벌써 '+k0+'개 맞혔어. 이어서 풀자!':'5개 중에 답은 하나! 풀어 보자');vHTML('<button class="vb go" id=vQz>✏️ 문제 풀기<small>5지선다 · '+(k0<s.l.length?'남은 단어 '+(s.l.length-k0)+'개':'다시 풀기')+'</small></button><div class=vMo>'+(s.x?['test']:['test','match','spell','say']).filter(k=>k!='match'||s.l.length>=4).map(k=>'<button data-m='+k+'><em>'+VM[k][0]+'</em>'+VM[k][1]+(m[k]?' ✅':'')+'<small>'+(k=='match'&&b?'최고 기록 '+b.toFixed(1)+'초':k=='test'&&VD.sc[s.k]!=null?'최고 '+VD.sc[s.k]+'점':VM[k][2])+'</small></button>').join('')+'</div>'+(s.own!=null?'<button class="vb g" id=vDel>🗑 이 단어장 지우기</button>':'')+vList(s.l))
  vBind();$('vQz').onclick=()=>{kAC();vGo(()=>VFN.quiz(s))};vAll('[data-m]',b=>b.onclick=()=>{kAC();const k=b.dataset.m;vGo(()=>VFN[k](s))});if(s.own!=null){let c=0;$('vDel').onclick=()=>{if(!c++){$('vDel').textContent='정말 지우려면 한 번 더 누르세요';return}VD.own=VD.own.filter(o=>'o'+o.id!=s.k);vSave();goBack()}}}
 const vList=L=>'<div class=vL>'+L.map(o=>'<div><b>'+vE(o.w)+'</b><span>'+vE(o.m)+'</span><button data-v="'+vE(o.w)+'">🔈</button><button data-s="'+vE(o.w)+'">'+(vGet(o.w)[2]?'⭐':'☆')+'</button></div>').join('')+'</div>'
 function vStar(w){const e=vGet(w).slice();e[2]=e[2]?0:1;VD.w[w]=e;vSave();return e[2]}
@@ -5404,9 +5716,15 @@ function vSim(o){let a=VSM.get(o.w);if(!a){a=VALL.filter(q=>q!=o&&q.w!=o.w).map(
 const VNO=new Map(VALL.map(o=>[o.w,new Set()]));';3,p,2s,31,6u,70,az,fj,go,kw,mx,xn,z5,zd,1d4,1gq;5o;22,31,3n,7n,7p,e3,go,j4,k9,oc,p9,zd,13a,16f,184,18e,1bf,1er,1id;gw,iv;1m,at,ov,se,tb,14c,19x,1el;1w,1y,5c,9r,ig,j1,nx,q6,rq,1k7;iw;l,60,6b,83,9h,ar,b3,gq,hg,ps,q9,sm,tx,y8,ye,109,10f,12g,15s,185,18a,199,1bu,1cu,1eo;3f;8m;2y,46,ks;14,2y,4f,5k,5x,7f,nt,16l,1do,1gk;;uy;;33,bx,1cw,1ix;2g,4f,4z,6z,a9,bz,m3,m4,sp,wr,137,1bz,1cw,1jk;;;5i,ah,gh,ne,o4,rr,ze;4b,5l,6j,88,fk,hg,m9,qm,zw,108,159,15l;;at,io,ja,kn,la,n9,p9,pl,pt,q9,uj,zi,11u,12c,13b,13t,151,16m,18b,18z,19c,19n,1cn,1fw,1gz,1ir,1jd;3u,8o,lx,vh,1bs;1k,eg,fj,ga,jq,s9,128,16g,1dp,1io;;4w,he,kk,lu,qd,rv,100,160,1ci,1j5;1au;5t,ik,yx;7g,lo,pi,zu,177,18n,18q,19p,1at,1bu;5l,7n,dj,ly,qz,15l,1fh,1k9;eb;;61,ff,fo,hy,ie,ii,km,lv,mg,po,q5,16m,17j,18m,1dv,1f0,1gm,1hv,1k2;3l,4b,5l,d4,i4,pp,st,xr,10v,12e,139,16g,1cb,1if,1je;9y,np,p8,ug;84,fj,io,kh,la,pa,uj,118,1hy;n8,p3,135,13t,1ca,1ce;4n,108;4f,bs,c0,d7,hs,j1,kh,lh,mm,10f,16l,1at,1bk;9g,ob;et,w0,19g;8h,av,rf,112,16z;jf,1ac,1ij;kc,m5,y8;1w,ko,mb,pl,t2,wo,11q,16c,1d1,1ek,1hc;kc;8i,ac,xz,1j7;c4,lq;dj,147;o6;3c,4o,5h,7v,ff,ig,nt,wg,wi,115,11u,17v,18h,1eg,1eq,1k3;;4g,5f,cw,eg,jc,yy,zy,14p;1hu;3f,an,cy,dz,eg,ep,ga,ig,jq,km,mt,128,16g,17f,1af,1fm,1g9;41,gv;5l,se,15l,19x,1el;b2,ju,1hg;;lj,o4,ty,vt,yg,1a2;7f;;4h,5c,dz,mt,p1,xk,11s,19r,1b8,1ft;2m,101,13q,18s,1au,1gn;2o,6e,74,7f,7n,88,a9,h3,ig,l9,mh,o5,pi,sr,tb,v6,wr,zk,11c,11m,12t,145,14t,1eo,1fg,1gx;;1y,9y,mb,nl,r9,su,vi,143,1cs,1dc,1dx,1e8,1fa,1il;2n,3q,m0,r0,w5,zh,1a6;5l,9y,mb,143,15l,1cs,1e8,1fa,1ft;16u;3v,fk,fs,hy,17s,1gk,1gl;9i,as,q1,vx,xw,1ae;29,4n,4o,68,ar,cn,dl,f0,gb,hg,ia,ix,ld,lm,ss,ye,12g,16f,16s,17c,199,1if;de,123;9r,ah,cm,la,o4,p7,uj,z9,148,151,1dn,1hy;4y,7f,hi,m7,v1,16t;co,1gt;ko;5q,dx,176;;6n,dc,p6,1eh;5l,62,s7,xl,15l,1c7,1ei;73,ch,sx,1b2;61,7c,7g,dj,13u;ob,13t,1ji;6z,ow,13v,14c;4z,aa,c1,fo,ga,n3,pi,s9,tb,ub,wr,xr,16g,1bz,1c4,1dp;3s,b4;;7f,cd,r8,19x;3i,ez;a8,b7;33,l3,101,108,111,1gn;5l,hz,zf,15l,18f,18h;3x,5a,6u,7z,9l,g2,go,h3,i3,1dd,1h0,1hv;150,1if;c0,im,ob,qs,rv,ty,wo,12u,17v,1eg,1ft;;75,77,bg,bs,d5,ej,ff,o9,q7,qt,t5,x1,123,1eh,1gs;;4m,8p,kl,10k;;a9,bn,j8,p3,p5;v1,10d;46,5t,6e,7g,7k,dj,ks,ro,x8,xo,z9,zn,11s,150,1bk,1g3,1hl,1iy;;5a,ee,gd,h6,pi,183,1a3,1cj;7w,15o;7x,cv,fn,nl,q0,u5,156,1g3,1jj;3y,op,qr,r7,w9,xv,108,1fb;63,h4,173;qm;mb;c8,in,10d;a3,1f4;69;;;4a,5h,17v,18e,1eg;4v,c0,cp,dc,ef,gt,gu,kt,qd,qi,rg,rl,xw,101,14i,15z,17a,17i,1cf,1fn;cu,f4,gc,jj,la,ow,uj,13r,1d3;5f,an,eg,kb,ki,n8,nd,o5,ou,14p,188,1dp,1g9;;8g;4b,88,xa,108;14a;hw,i5,ik,x4,16e,1bd;5l,7m,lb,st,1i0,1ia,1ih,1is;;8s,j4,ms,re,16f,1if;4a,79,99,io,px,14a,1fh,1ir;;hz,m0,zh;cg,jk;b4,14l,17z;;8o,g9;5x,fs;;7z,192,1dd;4j,4p,9w,g9,i1,o5,qr,1ea,1fb;db,hz,kg,n5;kq,nq,vp,16m;gv;;pi,zu,10y,1bd;;fz,jk,q2;ks,q7,za,1fl,1gj;4j,7b,ff,16m,1dv,1f0,1hy;px,xq;;7f,lf,n9,o5,18e,1es,1fh,1gc;5l,xa,xo,108,1es;82,lu,p2,pg,zf,13p;4k,hz,jq,1cn,1h5,1hc,1hv;10r;fn,jq,m4,mc,16l,192,1bz,1cw;4k,ai,ls,o0,13v,14c,14y,16q,1hv;8n,iv,mh,mj,xk;7g,9g,a9,bn,ob,1de;ff,h7,hy,r9;5q,ce,fn,g9,xs,13m,1bg;9o,193,1ia;kl,1ie;9w,go,jw,14u,1fp;hz,16s,17v,18f,19p;78,7g,fb,fp,i1,io,lv,mb,n3,ob,pl,s9,193,1ao,1g6,1ir;;;em,hv,ke,lh,m6,p1,107,179,17s,199,1ab,1ag,1gl,1i9;5z,bm,mz,qd,rj,tm,105,130;13w,15m;77,c0,cp,dc,ho,qd,ro,14o,1i1;nn,12w,1ci;5e,gs,m2,ob,pv,10u,1b9;7f,kw,v1;69,c1,np,wr,1bz,1c4;;19s;cz,d4,eg,i1,ob,1g6;k0;gm,m9,r0,10n,129,16n;;12m,13t,1ez;5t,ay,fx,13i;7r,am,ov,1aq;1aw;99,9f,dg,dz,ep,i3,km,mt,sm,16p,183,19h,1g8,1h6,1hp;da,gw,ij,qp,t8;9g,g8,gd,jt,m9,ob,rq,142,15u,19r;;;7f,7t,91,cm,eg,hl,o5,qj,v0,zy,14p;ko,wt;8w,b4,co,cy,d1,ds,ff,i3,ig,ii,l3,lv,mg,nt,po,t1,v6,wg,13o,16m,1jn;87,gh,io,1gk,1hh;;7f,d1,fo,ga,16v;7m,81,88,ad,am,bp,c3,dg,e7,ex,f9,h0,h2,hz,jf,k1,kh,kq,lm,ly,me,n9,nb,ne,nl,og,q2,qw,sm,st,sz,t5,ta,us,vp,vr,wz,x3,xo,yz,z5,zg,107,108,10j,11o,12a,12s,12t,12u,12v,13g,13o,14y,152,153,15l,15o,16l,170,175,17s,17w,187,19h,19k,1bq,1bu,1c3,1c7,1cs,1d5,1dc,1ee,1ei,1fa,1fg,1fj,1if,1is,1k0;mb;9s,gu,ht,kv,p6,1h2;;nu,1k4;dx,gs,176;9q,ie,k5,pu,wf;tx;jd,yx,15y;1am,1hz;;;8o,fp,fs,p3,r8,10j,1dm,1ga,1jn;;6h,tm,10n,145;ib,184,1cu;75,7g,cy,fg,ir,q5,180,1em,1gm,1k2;8a,jf,nw,y2,ya;fk,qv,rs,17s,1a7,1gl;8y,kp,sc,127,1fw;hr,w9,164;b7,1gk;bv,je,mn,mx,nx,nz,ob,pe,zd,18w,1cl;;np;az,gt,kw,t4,15q,15z,1gq;ar,1fp;93,100,12d;fc;be,by,cn,ig,kw,mh,pk,q9,so,13i,16f,180,1go,1gz,1io;tg;15n,1dj;as,bv,g4,ih,l8,nh,xp,129,145;;9s,jp,1cp,1i3,1ig;mn,s0,sw;8d,en,1d8;6v;;15l;;qv,17c;ct,sz,1gf,1hu;o7;by,14p,1jt;7m,81,dg,ge,go,h7,ia,vr,10j,13u,13z,16x,19h,19k;yy;74,e1;;qv,17c,17f;n8,ow,13v,1bz,1ce,1db,1jk;mx,qh,z5,1d4,1ft;c0,12u;lf;ai,hs,ii,16q;7n,ga,l9;ir;dj,fl,xu,11o,19p,1bk,1cm,1hm,1k9;ro,wx,11g,123,14o,1i1;hy,13f,1ir,1jz;169;f8,hp,nk,s6,ui;;;ji,qn,th,z1,13o;;9o,fp,ga,hl,jw,l9,nt,o5,p9,q2,qv,wi,wr,11u,164,17v,19x,1a1,1d8,1do,1ea,1ga,1gk,1gx;al,dj,fp,hc,k1,k7,pi,pm,q5,to,wf,z9,zu,11c,13u,1ao,1dd,1eo,1ih;;cy,h6,i3,ig,l3,p1,qv,12g,14t,150,17g,1jn;10l,1cq;hy,i1,kf,kw,mc,ob,s6,ye,11s,17z,1g6;c8,e9,ks,np,wq,1ci;lb,pg,pi,st,y6,zu,13u,15l,1ia,1is,1iv,1js;9z,l9,ly,sr,to,yc,yl,yp,185,18p,1bf,1ee;9d,1ej;9s,go,xx,14z,1eu;;lg,v4,1f1;xa;cm,ou,14b,14p,16b,1io;px;8g,8m,be,d7,ev,fp,g5,ig,lx,wt,zf,1iz;bv,ew,gu,nq,nx,xp;cv,fn,j3,nl,nu,o4,q0,rw,u5,13f,156,159,16m,17z,1e5,1k0;n8,14p;ow,147,1dd;9t;c4,cc,j6,jf,l4,o6,10j,15l,18g,19k;b0,st,u1,zf,1dn,1fp;qg;8b,h3,kh,pa,118;;8l,fc,fd,nw;io,m3,o7,ri,xy;ge,h3,108,11o,15l,1f2;md;8n,y2,ya;d8;b3,dq,e7,fp,il,io,v1,12g,14u,1cn,1ir,1iw;cz,d4,1ex,1fu;mq,14n,17e;w5,1j7;fb,fp,lv,wt;av,16z;az,ch,g4,kx,l2,r2,rj,vs,119,18v,18w,1j7;c7,kw,nq,ny,r0;17o;a9,fc,fd,nw,18f,1ft;qt,1cx;qp,17s,1ag,1d5,1gl,1i9;fs,g9,ki,lv,ou,pb,uz,11p,19q,1ah,1e0,1jn;;;9l,ac,g1,g6,mk,qb,wb,x3,1ap,1e7,1i2;cr,m0,uc,xk,1if;zq;dk,jt,pu,14t,17v,1eg,1et;;9r,d1,fp,hy,is,st,ub,wt,1bz,1eq;9y,jv,kw,se,w9;ev,h9,k9;l2,z4,1df;fc;au,i5,v0,14p;;m4,ul,1js;f0;tt,17b;ic,li,mk,11a,17s;d0,wl;1bv;a9,km,sm,1c5,1fq;kb,11m;cr,gy,r0;;1ej;aj;ep,iw;ob,w3,1a5,1er;ed,lm,12g,18a,1gm;q1,vx;gr,r4,ri,xb;;aq,sm,wn,1bt,1c9,1d7;;;be,k1,kh,o5,op,q9,10f,146,17v,1ea,1fb,1gl,1i9;dl,qv,17c;k5,pu,wf;an,cm,cq,dd,fb,hq,io,ly,mb,p7,pl,vp,xk,z9,12a,143,151,153,17g,1il,1k7;eg,ey,fm,ht,km,qy,xo,17j;;c0,hk,if,r8,xu,z6,14l,16v,1jk;9y,c0,mc,pl,r8,12u,14s,150,18z,1et,1jm;g9,gl,lf,n6,14c,1ho;;mc,p8,pl,14s,1cs,1cz;g8,sr,yc,15g,185,18p,1bf,1d4;ax,tv,12a;;;ad,es,fo,ga,15x,16v,1ai,1b8,1d4,1dk,1hy;ae,gl,hn,195;10c;;lf,12m,1ez;b7;h3,m4,n4,p9,pi,w9,101,10j,1bz,1js;ye,14g,16n,1bg,1bz;10e;g1,x3;if,xu,15l;hn;gm,107,1c8,1g3,1gg;1c6;cv,e5,er,gh,ne,o4,rr,so,v1,19e,1jh;ff,hl,ii,ls,13v,1hv;;d7,ox,qk,w9,111,14s;;gb,15l;cy,g7,ig,kb,lh,t5,vj,12z,143,14t,150,17f,1af,1e9,1et,1gx;;pc;km,my,sm,14n,1fm,1kb;km,ld,p1,sz,ye,107,12g,16k,199,1a7;g4,nh,vx;c9,e7,gc,hg,hq,ix,ja,ov,ox,pt,yc,14c,19n,1ga,1jd,1jk;so,u8,xn,13q;16z,1a7;c7,qd,rn,12f,136,14w,16t,18w,1fz;r9,tv,12a;jo;ef,hi,l2,t4,vs,15q;gb;hu;dj,e9;ix,lo,sm,tx,12g,13k,15s,16k,1bu,1eo,1i6,1i7;co,ds,p9,13i,16m,1do,1gz;;e7,12l,16n,17g,1il,1j1;;fa,ma,ur;cb,e9;cd,d7,ow;kt,kv,v3,1gq;ln;cq,gc,hq,io,pl,xt,118,17s,1ag,1gl,1i9,1il,1ix;bg,kw,q9,zf,17v,193,19i,1jt;g0,12s;bs,by,n0,q9,ye,zf,1gs;r0;ge,jt,nd,150,1ax,1bx,1et,1jm;fc,ul,ya;;;ny,rj,xz,10i;p5,1de;vf,15f,1a9,1c1,1de,1gp,1j8;k1,15l;;yg,11v;by,zf,1gs;;162,1d3,1eu,1hu;ew,ih,l8,nq,nx,xp;ku,yw,1dg;;kw,m4,11q,14p,176,19q,1dr,1ek,1gs,1gz,1js,1jt;v1,ye,137,17c,1bz;c2,cp,dc,hq,if,iq,mc,vc,xu,z5,11m,12u,14b,14l,16v;nu,se,wr,16m,17z,1c4,1el;it,j5,ju,14b;15l,1d7;11x;hg,p9;;he,kl,qd,uy,12f,136,16t,182,1fz,1ie;in;dz,eg,hq,ow,11g;12x;e5,e9;kq,l6,vp,10j,17v,19k,1ct,1fb,1hy;nl,q2,r8;;oo;;sx,vs,18v;;;eu,k2,133,165,1gw;j3,p3;la,ls,p7,s9,uj,14p,16m,1dn,1dp,1io;fg,gb,hg,k1,kw,16f,180,1dr;ds,jf,la,pt,uj,vj,108,13h,16m,1e6,1gr;dc,ho,k4,ll,qd,xw,101,12u,190;fi,hq,kh,vf,142,1a9,1de,1il,1j8;gy,pj,r0,18w;;s8,wc,108;;e5,fn,nl,q0,u5,156,19p,1b3,1k0,1k9;14p;ec,et,ev,ww,1i1;d1,i3,ig,ke,l3,ou,16b,17f,1af,1bk,1fm,1g9,1jn,1jv;ij,n8,qp,zy,16g,1ex;wl;h5,i3,ig,l3,nt,po,t1,wg,13o,1jn;;;xr,12e,16g,1je;ej,ji,mk,pj,qt,rl,t5,t6,x1,1dt,1eh;;dq,g5,hq,hz,k7,kh,o6,ox,p4,uk,10f,11c,11z,13z,14u,1gd,1il,1is;uz,v6,19m;;;h2,hz,j8,kf,wj,13q,17w,1jk;ov,p6,qd,tn,1eh;mb,pl;gk,123;hs,w9,wr,13i,1a9,1fl,1gx,1j8;e7,ge,h2,15l,17e,19h,1af,1cu,1g7,1g8,1kd;up,zv;ta,17q,1e7;e9,ly,pm,zn,13u,19t,1dd,1ek,1eo,1hm;iu,14t;e5,hs,ke,ld,qv,ye,17c,180,18h,199,1if;12j;l8,r7;;;ex,kp,oa,og,11o,12g,14u,16r,1hs,1ja;;ew,ji,kh,lh,m6,ox,yi,16m;;x3;;pc;176;1h8;eg,ep,km,mt,wg,wt,zq;uu,uv,1d7,1eh;;18t;fm,jk,ra,184;15q,16w;fk,oa,v1,19p,1k9;1cb;ge,h2,l3,15l,16n,172,17g,19h,1g8,1il;n0,qv,11x;jo,p2,u1,wq;;13p,1dv;;ef,15t,16h,18a,1gr;gc,gd,us,16p,1h6;hi,kt,uf,vs,17a,1cf;ey,fm,n8,qy,xo,14p,16g,1al,1d8,1fm,1g9;iz;ik,ri,18b;gp,h0,qi,qt,t5,x1,14z,1eh;fs,s3,1e0;ey;ff,gw,hv,ke,lh,p1,xo,107,199;tn;;g7,km,mt,1e6,1fm;go,qm,13h;fn,gh,ht,hy,id,la,ne,rr,11u,1bz,1c4;ga,hl,lv,re,14c,14e,16v,17c,17z,1d4,1dl,1f1;ev,w0,ww,12k,19g;133;ie,n0,qv,t8,ww,11t,12b,13a;ji,nq,qi,xp,yi;wy,11o,15l,17w,1b0;fm,qy,ud,xo,11k;j3;ix;hq;jk;;;;;;;oc,15l,1c1,1e7,1j6;ma;io,lv,ly,pl,qo,r7,uz,18m,1ef;nw,ya;hy,ui,14l,1b8;;ge,gw,h7,ht,id,ii,kw,lt,mg,ok,pf,r9,tc,zl,zu,10f,12m,16x,17z,1e8,1g6,1hv;hk;;hq,ld,p1,yb,14k,17m,1il;xn;h1,ly,nc,t8,zc,110,148,159,17s,1ac,1ag,1gl,1hm,1i9,1k9;xu,11o;jk,qy,ra,xo;gh,hz,i7,j3,lk,nl,nu,or,q0,u5,156,16m,17w,17z,1bg,1e5,1ji,1k0;ga,ig,n3,nc,po,s9,ub,xr,15x,16g,16v,1d4,1dk,1dp,1hy,1k0;h5,i1,p3,po,ub,uz,wt,zu,14u,16v,1ao,1eq,1hg,1hy,1jy;jb;hh;s3,116,1ah,1e0;qz,12l;;io,mg,10f,15v,1hy;un,1jv;13i;lx,oi,ow,1bs;mk,q2,qu,19t;i4,io,ob,uk,1ax,1dz;qb,1i2;i3,jx,1dd;wk;lz;o6;wb,16p,1cu,1g7,1i7;km,t5,xr,16g,17j,1e6;hl,hz,jq,o5,1d4,1g0,1if,1ir;1gu;l9,n3,ub,xr,159,16g,16v,1b8,1d4,1dk,1dp;hg,ig,k1,16f,180;ij,nd,p1,ts,us,vy,15l,17k,17m,1a0,1h6;i3,ub;h2,ia,jt,l3,ob,vr,x3,107,108,15o,16x,19h,1af,1et,1g8,1ja,1kd;;;hy,ne,o4,rr,ze,11u;;;;;ie,m9,129,16n,1c8,1gg;;13h,17f,19a,1fp;h0,q2,t5;yp,15s,16n,1eo;r4,yx;;nz,rg,rl,1bn;1h2;jo;ij,rs,u8;vk,1bn;;;px,qp,107,14z,15l,1eh,1jl;m0,1ac,1k9;hq,ja,kf,ks,l3,o4,p4,qz,x8,xu,101,15l,19h,1g8,1jk,1kd;ht,ie,j2,j8,ju,kw,mi,pi,tb,v6,11c,11m,14t,18j,1eo,1ih;173;nt,16v,1hg;11c,11m,14t,17g,1a3,1af,1aq,1ei;ig,pg,14j,170,1cg,1gi,1k1;sz,tt,132;tj;on;uy;;hp;11k,18v,1dg;yx;k1,ko,n1,nu,p9,u9,w7,zw,16f,16m,17z,180,1fj;;m7,vs,16t,1e7;;;i9,ii,o5,17z,1bc,1ir;mm,q3,qs;nc;l1,no,15z;1bp,1df;ja,n8,p4,vg,vj,14p,1il;;ke,p9,16q,1a9,1bk,1cb,1j8;id,kw,12r,17z,1d3;sv;ly,nc,oy,uh,xo,yf,yz,11v,12v,159,16l,17s,1ag,1fg,1gl,1i9,1ju,1jx;ou,rb,sg,ub,111,16b,188,1gc,1jv;;s9,wt,xu,11s,14l,16v,1b8,1dk,1dp,1io,1jz;i7,jq,kg,kq,pi,sx,vp,zh,12a,13q,14c,153,15g,15l,17w,18f,1fw,1g0,1g6,1gd;1fv;kf,ob,zu,1ao,1ax,1g6,1jy;;ig,l3,lx,me,ub,13r,17b,1bs,1ca,1dd,1jn;l7,pp,10v,139;;;1ji;ke,11g,16b,1ij;ly,vg,z5;;184,1d6,1ey;li,mk,11a,16d,1fe;io,kw,n1,o5,16d,17z,180,1f1,1fe,1ir;n0,wf,11l,14f,1c8,1fy,1gv,1hb;s9,xu,14l;jw,l3,mh,ox,vj,14t,17f,1af,1et,1io,1jn;l8,nq,xp,129,12h;mg,1hv;nr,p1,qp,yz,1e3;jx,o1,o6,rw,x4,zi,171,17w,18b;v1,16u,1e0;ty;;kw,ly,ob,pl,11u,1ax,1dv,1ga,1hh,1hy,1ir;ko;;;wt,1eq;no,ut,10b,11k;;xk;z8,zc,110,1ds,1dw;109,11p,11u,12e,1hl,1ia,1iv;ts,vv,199,1gm;x7,12d;136,19b;kh,l9,lh,p8,zn;;1k0;ms,p9,16f,18e,18n,1er,1id;nn,qa,yi,19t;127,15e,18v;;;jz,1id;kn,n9,pt,qv,vj,zi,13b,13t,16m,19c,19n,1cn,1fw,1jd;;;;q2,1gn;nw,zw,15l,1e6;;;z1;px,qp,rs,1jl;ra,t4;1ev;10f;13s;p2,pv,10z;u8,16m,1b8,1dv,1f0,1i3;sx,128,192,1ba,1c5,1g0;re,1aa,1ef,1f1;;k6,m9,14t,150,1co,1et,1jm;ui;;ko,qv,wi,ye,11u,17c,17v,180,199,1fp;o1,z8,1hl;189;r7;;15l,16f,17v;1ey;12k;;pu,wf,yg;;pi,11c;mk,v3,103,133;;149;m6,pa,td,yk,150,18x,1bj;qv,uj,17c;vm;1cb;lq,u1,z1,11s,15l,1e5,1eo,1g6,1jk;wy,13q,153,17w,1b3,1i0;lh,m6,o5,ox,pa,118,15l;ov,10n,1gt;;qz;120,12f,182,1f9,1ie;mt,sm,ze,17j;ok,rk,11g,1b0,1cn,1jd;la,qv,uj,w6,wt,16f,17v,180,1hh;or,14u,1fw,1gs;l6,n9,sx,vp,vr,12s,15l,1aj,1by,1ct,1fq,1gd,1ja;n0,tf,12f;np;11x,17a,1cf;1dg;1gq;m4,nq,ny,q1,q9,qw,r2,11l,13q,15q,176,17z,19q,1au,1c1,1dr,1go,1gq,1gz,1iy;y1,119;;nt,sd,vi,1fl,1js;wj;uu,1eu;ml,1df;r1,zu,172,18x,1bs,1jn;ri,10j,19k;;vp,1ct;vi;xp,zl,13x;;ow,q2,q3,uj,1hh;11p,11u,1ia;;ss,yb,ye,13k,14k,17c,17m,199,1i6;;;;m6,ox,t5,1af;mk,11a,19d;16h,1gr;;m5,ny,r0,wu;w9,15l,16h,1gm;;yk,12g,1bu,1cu;rz;z1,1e5;;ly,o0,o5,ox,13v,14c,1gj,1hv;;nm,x9;r7,14c,14e,18m,1cw,1dl,1f1,1fe,1gu;;126,1ao,1bs;nb,nc,pl,ys,yz,12l,13t,15l,17s,19t,1fh,1fj,1k9;1gw;mz,qd,vr,zh,12l,1dy,1he;;st,tc,10u;o7,ri,1f3;qz,w9,1bz,1cw,1js;ny;mc,ox,r1,xt,118,179,18x,1b8,1ix;16t;13x,1an,1dj,1fc;129,16n;ur,xd;pl,v0,xa,1cs,1gv,1hl;pl,v6,10o,10y,12u,14s,1b8;mw,17d;mh,td,yk,14y,15l,1e6;;ox,q5,zl,15x;sx,13i,15x,1io;;q2,19l;pj,tm,11a,1ao;nh,1bp;pn,1g1;pp,qf,v7,wm,10l;;x6;14n,17e;;16f;wg,wt,zq,11p;n4,tq,1b6;nd,sz,ts,17f,194,1bh;rm;z5,zd,1d4,1d7,1ft;1it;18m;oc,q9,qv,ww,ye,zf,11l,11t,11x,13b,1bu;rh,1f5;;ou,po,s9,ub,188,1dp,1hg;xs,10f,14a;o2,q9;q0,xo,1b3,1ho,1i0,1k0;qs,y8,1ev;ow,pi,qz,zg,14p,1ce,1db;nb,tk,13t,15g,15l,17v,1a8,1eg,1gc,1if,1jd;rh;13t,15l;ys,yz,1fj;oc,ts,uh,yk,150,17k,1a7,1bh,1bj,1gt,1jx;rr,15l,19e,1ga;;;1ds;;;;u5,15l;oj,x9;qa;r7,15z,18f;ug;ny,xp,129;qp;;po,wg,17n,180,1eq,1gk,1hg;16m,17z,1k0;;y2;o9,pm,xp,1dv;wu,xz,10i;rg,12s;si,13v;rw,zi,171;;;qz,rr,so,101,107,13f,150,159,1jm;op,qv,w9,wr,10o,17v,1b5,1ct,1ea,1fb,1fl,1gx,1ir;t1;sa,1gu,1hh;q1;xp,1ct;te,148,14u,16c,16h;pe,uk,w3,x3,107,10f,10u,13t,1ax,1b9,1bm,1bq,1cl,1dz,1er,1g6,1jo,1jy;qv;1f7;v0;;s5,10l,15l,17w,1f2,1ja;w1;1bx;p7,x9,179;pf;14z;t6,yh,zz,12j,1f5;w7,1d7;zp;w9;;sc,zl,1d8;19z,1ej;;rb,ub,vj,y6,16b,188,19c,1dp,1io,1jz;rk,17v,1eg;uj,13v,1ce,1db;111,15x,1gj,1hv,1jk;;;;106,1ab,1ee;pg,10z,13p;p5,r8,10j,135,13q,170,198;1jk;ri;1eh;ts,vv,z9,151,1dn;;qv,w3,ye,16m,18e,18n,1er,1gz,1id;118;19q;;;ph,x3,1cl;;12p,13p,1gi;;to,vf,wg,x6,yk,zu,10y,14p,170,183,1bd,1bu,1cj,1hj,1iv;t6,xm,yh,182,1dt;;w2,18z,193;13u,17v,1eg;w9;s9,188,1hg;w0,wm,10v,139,15b;;;12g;19n,1jd;un,wf;10z;;q8,qp,17s,1ag,1gl,1i9,1jl;;rv;rw,u5,1b3;vx,11l,1c1;qu,ve,wn,11u,15l,17v,18v;qs,uj;1hv;zl,1gm,1k2;wk,1by,1e4,1k8;;ud,147,1bj;rn,ye,zf,12c,13b,17v,193,19i,1jt;yi;1i2;;105,130,136,14i,1dy;;u6,ym,119;;1au;;zy,14p;qz,1bs,1iy;1jw;vm,11o;13o,168;116;t8,17s,1ag,1e3,1gl,1i9,1jl;;xv,111,1fb;ty,xz,y8,1ev;t5,x1,1cx,1eh;wn,18v,19t;zq,11t,11x,17c,18e,18n;12z,13a,15l;;ud,v0,xo;xt,101,107,12l,151,172,17y,188,18z,1fw;ro,vu,w5,14o;xt,155,18x,1bs;wl,1df;;;zu;14b,1hf;wp,10h,111;xu,18z;ue,143,16c,1by,1c3,1cs,1dc,1dx,1e8,1if;;;;;;;rl,17i,17v,1eg;;xb,11b;1cf,1cq;;yq,17i,1dt;;1iz;s0,w5,zn,14o,1i1;;1fy;so,19e;z4,1d6;x7;us,w0,wb,15b,1g4;ty;171;;;;w5,x5;;;12p,1e0;;;ui,11s;;1dx;ub,xu,1dp,1io;1hh,1ji;1cb,1ew;;;su,156,17v,1eg;;;;;;;;ye,15l,16l,1bu;;16f;uo,1bz;u2;vy,xs,zk,18p,1bf,1go;ye,14y,18h,199,1bu,1k3;zf,11p,18z,1dn,1i0,1ih,1iv;vi,1fa,1il;10x,1bw;;vr,yg,1ba,1g0;134,1db;ua,xr,15l,16k;;;td,vv,1bj,1hc;;15q,17l;x1,12z,150,15l,1af,1bi,1e9,1eh;xm,yh,12j,1dt;u6;1k9;;ze,13k,15l,17q;;;vv,yz,zo,14y,1a5,1bj,1bu,1e3;yl,za,1gj;12f;;;;;;;10n,12x;13o,15z;xl,1c7;;1b6;;uh,vv,yk,17k,1a7,1bh,1bj,1jx;;y5;12a;yx;12g,1i7;;;ut;u4,yi,zf,1fc;;1ay,1jc;yi,1fc;156,1i9,1k0;ym;;uz,xn,1i3;;;vj,wt,10q,124,16b,188,1b3,1dn,1dp,1eq,1ff,1gc;xk;;17w,1c3;10u,1b9;;12t,1bj,1fg;;;12g,1ax,1bq,1jo,1jy;172;;1bd;;19t;1c5,1cb;xd;ys,15l,17r,1a0,1c7,1h6;;1d7,1eh;;1gs;11l;;;14p;15c,16u,19p,1bg,1ec,1k9;;;;;zo,14t,1a3,1ji;10l;;;1im;zc,110;12u;1jh;;15f,1a9,1de,1j8;xv,10o,1ed;113;1cs,1dc,1fa,1il;188,1gc;vo,1bn;13w;1f8;;ym,16t,1jr;xm,12a,12s,141,153,15l,18v,1ct;;yg,15l,1ba,1by,1c5,1e4,1k8;;13y,16c,1ka;19a;150,1a7;;;17k;w2;15b,15e,19g;;193;ye,18e,1er;;121;12c,151,17y,18z,19e,1e3,1iy,1jm;12h,1fj;1eb;wr,xv,13i,16c,16h,186,1gx,1hy;1dh,1eh;x3,1e7;;;;;1jk;;yp,1dr,1eq;;116,1bk;;;18v,1bt,1c9,1d7;1d1;10h;;10o,13i,1bz,1c4,1gx;;1eq,1hy;;;;1ad;1b0;15l;;1eh;;12t,15l,187,1aq,1e7,1g4;;;1hj;100,12d;;;108,11j,1bt,1gv;;xw,1e7;;;158,1fw;;;;16e;17g;ys,1c7;yh,18v;1i3;109,15l,1ee;129;;12e,16g,1je;zk,14a,1cb;118,12u;14l,1dp,1io,1jk;;1ae;;;y8,10i;;119,17b;ya;;;166,1c6,1id;z6,13o,188;yq;yk,12g,1at,1ev,1ih;;;14k,18k;18p,1bf,1fp,1ga;;zf,11s,12g,16s,17c,199,1er,1fp,1if;15t,1ag,1b2,1fg;1ba;126,12j,1av;1fc;;;;1jr;;148,16c;109,12e,15s,18u,1eo;;;1c7;;;;;;;zg,11v,12v,159,15l,1a5,1bj,1e3,1fg,1ju;;1e5;;1c2,1ho;;15l,1d4;16v,1hg;;;13u,1iy;15p,1ez,1gf,1gj,1iw;;110,1ds,1dw,1k9;13a,1gq;17j;1dn,1gs,1iz;12v,159,15l,1ka;15g;1fw,1jd;;1go;13x,1iw;;150,17y,1bc,1bk,1g3,1it,1jm;14t,1a5,1gz;;;;;;10y,11o,12s,16l,18g,1ao,1bd,1bu;;14y;;14p;;1j5;1gn;;133;;130,1fn;;15l,15u,172,179,1af,1b9,1c8,1jl;11j,15l,1f2;;;12w;;14w;;12g,15v,1gl,1i9;14w;;1c1,1f9;15l,18g,19k;;1cq;12z;;1gx;;124,16b;;;176;1b9;139;;1bw;1bd,1d8,1ek,1jk;;1dw,1k9;188;16i;13t;;12o,138;;;1ix;;;;11m;;;;16j;12v;;14z;;1au,1c1;12u;;15l,1jd;18z,1hl,1ia;;;1b8,1ft;134,15q;17v,1ca,1iv;1bv;;;;16f;12f,1f9,1ie,1k7;;;;16b;;;15e;;16n;153,15l,1fg;;13b,151,17y,18z,1jm;;16g,1je;16t,1f9,1ie;13k,185,1bq,1i6,1i7,1kd;;;;;16n,17g;1bw,1ez;157;138;;136;17g,1cz;14r,153,15l,18g;145,15l,16c,187,1fg,1ju;15l,1dz;15l,19j,1ju;;;;1ck;;1cb;;19t;;;;19p,1ag,1bz;1hb;;1a6;14s,151,18z,1jd;13n;15j,18z,1fz;;159,1ir;15l,1bw,1fl,1ha;;1gx;;16p,1i6;;;;15l,168;1dv;14r,198,1iy;18h,1hp,1k3;1ic;1ce,1fh,1jd;150,1dd,1eo,1iv,1js;14c,16q,1hv;;1dj;1ka;;1bo,1h5;;1a9,1c5;1e8,1gx;186,1fp;1fg,1jq;;;17s,1ag,1gl,1hy;;1fh;16b;14e,18f,1dl,1f1,1hv;;1dl,1f1;17l;16n,1bz;;;;17m;17z,1b8;1bi;1fm;1i1;1jt;;18g;155,1fl;17g,1et;180;;;;155,15l,199,1gk;17l,1eh;1et,1jm,1jx;17y,18z,19p,1b8,1jm,1k9;15l,17h;15l,17w,1i0;;;1k9;;;1ag,1k9;;;1bg;;1cm,1ft;1a9,1gp,1j8;185,1ee,1gd;;;16t,18z,1fz;;15o,16l,170,175,17s,17w,187,19h,19k,1b0,1bq,1bu,1c3,1c7,1cs,1d5,1dc,1ee,1ei,1fa,1fg,1fj,1is,1k0;;1dj;;1bw,1ez;15z,1gq;;1eo;1ag,1b2,1d5,1k9;;1hy;;1dk,1hv;;;;1aq;1eu,1hu;;1ih;;;;;;;188,1bk,1ij,1jv;16h;1fe;;180,1bl;1al,1je;1gr;;1cz;;1bu;17z,19n,1ax,1c4,1do,1dv,1f0,1gz,1jd,1k0;17g,183,1il,1ji;1hi;1d5,1h6,1i6;;19g,1hs;;1fz,1jr;;1b8,1d4,1dk;;;;1cp;;17w,186,1fp;;;;1c3;1dr,1ek;18q,1at,1i9;1cf,1fe;17s,1ab,1ag,1gl,1i9;1cf;1ah;199,1if;1ic,1jt;19h;1af,1fj,1jm;1il,1ji;19l;;;1ag,1b2,1jg;;1dn;;;184;1e7;;1ag,1gl,1hm,1i9,1ja,1k9;196;;18f,19n,1eg,1fb,1ft;1b0,1bd,1ep,1fp;1h6;18z;1c4,1ir,1k0;;;1d6,1ie;1at,1cj;;18p,1bf;1fp;1e7;1gc,1jv;;;;;;18n,1cb,1er,1id;1cw,1ft;19k;1k3;;;;1e9;;18q,1er,1id;;1bf;1at,1i9;1ak;;;;1dg;;1bs,1hv;;19p,1b8,1jm,1k9;;;1dd;;;1jh;;;1c3;19v,1a7,1if;1fp;;1jd;;1iy;;;1af,1cj,1cu,1g7,1g8,1kd;;;;;;1jd;;1ag,1k9;1gz;1c3;;;;;;1el;;;;;;;;1bj,1e3;1d6;;1h5;1de,1j8;;;1k9;;;1jx;1b2,1gl,1hm,1i9,1j3,1k9;;;1c0,1fq,1ja;;;;;1jy;;;;;1gd,1i9;;;;1dv,1dz;1jc;;;;;1dn,1ff;1ir;1ct,1e8;;;1d4,1i3;;1c5,1d3;1hz;;1fp;;1ee;;;;1e3,1jx;1g3;;;;1h5;1df;1jo,1jy;;;1c9,1d7;1cu;;1ez,1fl;;1c3,1e4,1go,1k8;1cw,1ed,1g0,1jk;1fq;1f9,1k7;1ho;;;;1id;;1g3,1gg;1d7;;1gr;1kb;;1db;;;;;;;1jo;1ft;1jd;;1hx,1ig;;;1dc,1e8,1fa;;1g7,1g8,1k3;1fo;;;;;;;;;1dk,1ft;;;;1jk;;;;;1eo;1j8;1fk;;1eh;1in;;1dp,1hy;1f1;;1ff;1eo;1io;;1ek;;;;1f0;;1e8;;;;1gm,1gu;;;1go,1k8;1el,1jz,1k0;1hp;;1fa;1ev;1fb,1ga;;;;;1f1;1ft;1h9;1ig;;;1hg;;;;;;1id;;1jm;1hu;;;;;1gj;;1fe;1ja;1gu;;;;;;1ie;1il;;1fy;;1gk;;;;;;;1h5,1iw;1g9;;;;1ja;;;;;;1jd;;;;;;;1jj;;;1gd,1jy;1g8,1kd;1kd;;1hy;;;;;1gj;;;;;;1i9,1k7,1k9;1k2;;1k8;;;;;;1k2;;;;1h6;;;;;;;;;;;;;;;1jq;;;;;;;;1ia;1j3,1k9;;1k0;1jp;;;;;;1j9;;;;;;;;;;;;;;1k9;1is;;;1ji;;;;;;;;1is;;;1jz;;;;;;;1js;;;;;;;;1k9;;;;;;;1k9;;;;;;;;;;;;;;1jy;;;;;;;;;;;;;;;;;;;;;;;;;'.split(';').forEach((l,i)=>l&&l.split(',').forEach(x=>{const a=VALL[i].w,b=VALL[parseInt(x,36)].w;VNO.get(a).add(b);VNO.get(b).add(a)}))
 const vCf=(a,b)=>!!(VNO.get(a)&&VNO.get(a).has(b))||a.length>4&&b.includes(a)||b.length>4&&a.includes(b)
 /* 보기 5개: 닮은 단어 2개까지, 나머지는 같은 종류이면서 비슷한 난이도. 뜻이 겹치는 것은 뺌 */
-function vPick(o,s){const T=m=>m.split(/,\s*/),c=vCl(o.m),lv=VLV.get(o.w)??0,y=vSyn(o),R=[o],add=(L,n,f)=>{for(const q of L){if(R.length>=n)break;if(f&&!f(q)||y.includes(q)||vCf(o.w,q.w)||o.w.slice(0,4)==q.w.slice(0,4)&&T(o.m).some(t=>T(q.m).some(u=>t.slice(0,2)==u.slice(0,2)))||R.some(r=>r.w==q.w||T(r.m).some(t=>T(q.m).includes(t))))continue;R.push(q)}},P=vSh(VW[lv]).slice(0,260);const S=vSim(o);add(S.slice(0,3),2);add(vSh(S.filter(q=>vCl(q.m)==c).slice(0,4)),3);add(vSh(S.slice(0,5)),3);add(P,5,q=>vCl(q.m)==c);add(vSh(s.l),5);add(vSh(VALL),5);return vSh(R)}
+/* 숙어 보기: 같은 낱말이 든 숙어를 먼저 (account for, call for처럼) */
+function vPickI(o){const W=o.w.split(' ').filter(x=>x!='of'||1),R=[o],ok=q=>q!=o&&q.m!=o.m&&!(o.gr&&q.gr==o.gr)&&!R.some(r=>r==q||r.m==q.m||r.gr&&r.gr==q.gr&&r==o);for(const q of vSh(VID.filter(q=>q.w.split(' ').some(x=>W.includes(x)))))if(R.length<4&&ok(q))R.push(q);for(const q of vSh(VID))if(R.length<5&&ok(q))R.push(q);return vSh(R)}
+/* 여러 뜻 보기: 그 단어의 다른 뜻 두 개와 비슷한 모양의 다른 뜻 */
+function vPickP(o){const c=vCl(o.m),R=[{w:o.w,m:o.m},...o.x.map((m,i)=>({w:'x'+i,m}))],T=m=>m.split(/,\s*/);for(const p of [1,0])for(const q of vSh(VPO)){if(R.length>4)break;if(q==o||p&&vCl(q.m)!=c||R.some(r=>T(r.m).some(t=>T(q.m).includes(t))))continue;R.push({w:'y'+R.length,m:q.m})}return vSh(R)}
+const vUd=o=>vE(o.s).replace(new RegExp('\\b'+o.q+'\\b','i'),x=>'<s id=vBl class=u>'+x+'</s>')
+function vPick(o,s){if(o.id)return vPickI(o);if(o.po)return vPickP(o);const T=m=>m.split(/,\s*/),c=vCl(o.m),lv=VLV.get(o.w)??0,y=vSyn(o),R=[o],add=(L,n,f)=>{for(const q of L){if(R.length>=n)break;if(f&&!f(q)||y.includes(q)||vCf(o.w,q.w)||o.w.slice(0,4)==q.w.slice(0,4)&&T(o.m).some(t=>T(q.m).some(u=>t.slice(0,2)==u.slice(0,2)))||R.some(r=>r.w==q.w||T(r.m).some(t=>T(q.m).includes(t))))continue;R.push(q)}},P=vSh(VW[lv]).slice(0,260);const S=vSim(o);add(S.slice(0,3),2);add(vSh(S.filter(q=>vCl(q.m)==c).slice(0,4)),3);add(vSh(S.slice(0,5)),3);add(P,5,q=>vCl(q.m)==c);add(vSh(s.l),5);add(vSh(VALL),5);return vSh(R)}
 /* 문제 하나 보여 주기: 뜻, 영어, 빈칸, 듣기, 비슷한 말 */
-const vQs=s=>(o,done,i)=>{const ear=!!window.speechSynthesis;const y=vSyn(o),k=o.s&&(s.s||Math.random()<.7)?2:y.length&&i%4==2?4:ear&&VD.auto&&i%5==4?3:i%2,en=k==1||k==2;if(k==4){const a=y[Math.random()*y.length|0],C=vSh(vFour(o,a,s));vHTML('<p class=vK>뜻이 가장 비슷한 단어는?</p><div class=vQ>'+vE(o.w)+'</div>'+C.map((p,j)=>'<button class=vA data-a="'+vE(p.w)+'"><i>'+(j+1)+'</i><span>'+vE(p.w)+'</span></button>').join(''));vAuto(o.w);vChoose(a,ok=>{if(!ok)$('vB').insertAdjacentHTML('beforeend',vNote(o));done(ok)});return}vHTML('<p class=vK>'+['다음 단어의 뜻은?','다음 뜻을 가진 단어는?','빈칸에 들어갈 말로 가장 알맞은 것은?','잘 듣고 뜻을 고르세요'][k]+'</p><div class="vQ'+(k==2?' s':'')+'">'+(k==2?vBk(o)+'<small>'+vE(o.k)+'</small>':k==3?'<button id=vEar>🔊</button><div class=vEw>'+vE(o.w)+'</div>':vE(k?o.m:o.w))+'</div>'+vCh(o,s,en));if(!k)vAuto(o.w);if(k==3){vSay(o.w);$('vEar').onclick=()=>vSay(o.w)}vChoose(o,ok=>{if(k==2)$('vBl').textContent=o.w;if(k)vAuto(k==2?o.s:o.w);if(!ok){$('vB').insertAdjacentHTML('beforeend',vNote(o))}done(ok)})}
+const vQs=s=>(o,done,i)=>{if(o.po){vHTML('<p class=vK>밑줄 친 단어의 뜻은?</p><div class="vQ s">'+vUd(o)+'<small id=vPk></small></div>'+vCh(o,s));vAuto(o.q);vChoose(o,ok=>{$('vPk').textContent=o.k;if(!ok)$('vB').insertAdjacentHTML('beforeend',vNote(o));done(ok)});return}
+ const ear=!!window.speechSynthesis&&!o.id;const y=o.id?[]:vSyn(o),k=o.s&&(s.s||Math.random()<.7)?2:y.length&&i%4==2?4:ear&&VD.auto&&i%5==4?3:i%2,en=k==1||k==2;if(k==4){const a=y[Math.random()*y.length|0],C=vSh(vFour(o,a,s));vHTML('<p class=vK>뜻이 가장 비슷한 단어는?</p><div class=vQ>'+vE(o.w)+'</div>'+C.map((p,j)=>'<button class=vA data-a="'+vE(p.w)+'"><i>'+(j+1)+'</i><span>'+vE(p.w)+'</span></button>').join(''));vAuto(o.w);vChoose(a,ok=>{if(!ok)$('vB').insertAdjacentHTML('beforeend',vNote(o));done(ok)});return}vHTML('<p class=vK>'+['다음 단어의 뜻은?','다음 뜻을 가진 단어는?','빈칸에 들어갈 말로 가장 알맞은 것은?','잘 듣고 뜻을 고르세요'][k]+'</p><div class="vQ'+(k==2?' s':'')+'">'+(k==2?vBk(o)+'<small>'+vE(o.k)+'</small>':k==3?'<button id=vEar>🔊</button><div class=vEw>'+vE(o.w)+'</div>':vE(k?o.m:o.w))+'</div>'+vCh(o,s,en));if(!k)vAuto(o.w);if(k==3){vSay(o.w);$('vEar').onclick=()=>vSay(o.w)}vChoose(o,ok=>{if(k==2)$('vBl').textContent=o.w;if(k)vAuto(k==2?o.s:o.w);if(!ok){$('vB').insertAdjacentHTML('beforeend',vNote(o))}done(ok)})}
 /* 비슷한 말 문제의 보기 5개 */
 const vFour=(o,a,s)=>{const R=[a];for(const q of [...vPick(a,s),...vSh(VW[VLV.get(o.w)??0])]){if(R.length>4)break;if(q==o||R.includes(q)||vSyn(o).includes(q)||vCf(o.w,q.w)||vCf(a.w,q.w))continue;R.push(q)}return R}
 /* ==== 친구 만들기 대결: 정답이면 간식을 던져 마음을 얻고, 틀리면 하트를 잃음. 이기면 친구가 됨 ==== */
@@ -5425,7 +5743,7 @@ function vPut(C,i,f=0){const h=vPal(i);if(!C||!h)return false;const N=h.height;i
 function vReady(f){if(WALK.ready)return f();const n=VOC.n;vHTML('<div class="vQ end">🐾 친구들을 부르는 중…</div>');setTimeout(()=>{if(VOC.n!=n)return;try{walkBuild()}catch(e){console.error(e)}f()},80)}
 /* 다음 상대: 아직 친구가 아닌 쪽을 먼저. 귀할수록 드물게 */
 function vNextPal(){if(VD.nf>=0&&VPL[VD.nf])return VD.nf;const all=VPL.map((_,i)=>i),new1=all.filter(i=>!VD.fr[i]),L=new1.length?new1:all,w=i=>[10,3.4,vFr()<8?0:1.3][VPL[i][2]];let t=L.reduce((a,i)=>a+w(i),0),x=Math.random()*t,o=L[0];if(!t)return VD.nf=L[Math.random()*L.length|0];for(const i of L){x-=w(i);if(x<=0){o=i;break}}VD.nf=o;vSave();return o}
-function vDeck(){const lv=VD.pl?VD.pl.g:VD.tab<3?VD.tab:0,due=vSh(vDue()).slice(0,5).map(o=>({o,due:1})),nw=vSh(VW[lv].filter(o=>!vGet(o.w)[0]&&!due.some(d=>d.o==o))),q=[...due,...nw.slice(0,10-due.length).map(o=>({o}))];if(q.length<10)q.push(...vSh(VW[lv]).filter(o=>!q.some(d=>d.o==o)).slice(0,10-q.length).map(o=>({o})));return vSh(q)}
+function vDeck(){const lv=VD.pl?VD.pl.g:VD.tab<3?VD.tab:0,due=vSh(vDue()).slice(0,5).map(o=>({o,due:1})),nw=vSh(VW[lv].filter(o=>!vGet(o.w)[0]&&!due.some(d=>d.o==o))),xt=L=>{const N=L.filter(o=>!vGet(o.w)[0]&&!due.some(d=>d.o==o));return vSh(N).slice(0,lv?2:1).map(o=>({o}))},q0=[...due,...xt(VID),...xt(VPO)],q=[...q0,...nw.slice(0,10-q0.length).map(o=>({o}))];if(q.length<10)q.push(...vSh(VW[lv]).filter(o=>!q.some(d=>d.o==o)).slice(0,10-q.length).map(o=>({o})));return vSh(q)}
 const VFN={
  duel(){vTi('친구 만들기 대결');vReady(()=>{const n=VOC.n,id=vNextPal(),[,nm,ra]=VPL[id],mx=[130,165,200][ra],S={k:'duel',l:[]};let Q=vDeck(),hp=4,ga=0,cb=0,bf=0,i=0,sad=0,t0=0;const bad=[],V=$('voc');V.classList.add('duel');vDog('');
   $('vDu').innerHTML='<div class=dH id=vHp></div><div class=dG><b>'+(ra?VRA[ra]+' ':'')+vE(nm)+'</b><u><i></i></u></div><canvas id=vEn></canvas>';const C=$('vEn');let fr=0,md=0;vPut(C,id,0);VOC.iv=setInterval(()=>{if(document.hidden)return;fr++;vPut(C,id,md==1?(fr%2?2:0):md==2?3:fr%2)},230);
@@ -5455,9 +5773,9 @@ const VFN={
   const next=(y)=>{const {o,t}=Q[i];if(y){ok[t]++;vMark(o.w,true)}i++;i<Q.length?q():fin()};
   const fin=()=>{const g=ok[0]<5?0:ok[1]<6?1:2;VD.pl={ok,g,d:vDay()};VD.tab=g;vSave();vStop();vProg(1,1);kSnd('item');vDog(['차근차근 올라가 보자!','기본은 탄탄해! 이제 어려운 걸 풀자','대단해! 바로 1등급 단어에 도전하자!'][g],'ok');vBones();const s=vSets(g).find(s=>s.l.some(o=>!vGet(o.w)[0]));vHTML('<div class="vQ end">🎯 '+VN[g]+' 단어부터 시작!<small>3등급 '+ok[0]+'/6 · 2등급 '+ok[1]+'/7 · 1등급 '+ok[2]+'/7</small></div><button class=vb id=vNx>▶ '+vE(s.n)+' 문제 풀기</button><button class="vb g" id=vQt>처음으로</button><p class=vN>등급은 실제 수능 자료가 아니라<br>이 앱에서 정한 단어 난이도예요</p>');$('vNx').onclick=()=>vTo(()=>VFN.quiz(s));$('vQt').onclick=()=>goBack()}
   const q=()=>{const {o}=Q[i];let u=0;vProg(i,Q.length);$('vB').scrollTop=0;vHTML('<p class=vK>'+(i+1)+' / '+Q.length+' · 다음 단어의 뜻은?</p><div class=vQ>'+vE(o.w)+'</div>'+vCh(o,{l:[]})+'<button class="vb g" id=vDk>모르겠어요</button>');vAll('.vA',b=>b.onclick=()=>{if(u)return;u=1;b.classList.add('pk');VOC.to=setTimeout(()=>{if(VOC.n==n)next(b.dataset.a==o.w)},200)});$('vDk').onclick=()=>{if(!u){u=1;next(false)}}};q()},
- test(s){vTi(s.n+' · 시험');const n=VOC.n,Q=vSh(s.l).slice(0,20).map((o,i)=>({o,k:o.s?2:i%2}));let i=0;const bad=[];vDog('실력을 보여 줘! 답은 끝나고 알려 줄게')
+ test(s){vTi(s.n+' · 시험');const n=VOC.n,Q=vSh(s.l).slice(0,20).map((o,i)=>({o,k:o.po?3:o.s?2:i%2}));let i=0;const bad=[];vDog('실력을 보여 줘! 답은 끝나고 알려 줄게')
   const next=ok=>{const o=Q[i].o;vMark(o.w,ok);if(ok)vHit(0);else bad.push(o);i++;if(i<Q.length)return q();vDm().g=1;vMd();if(!bad.length)vXp(100);const v=Math.round((Q.length-bad.length)/Q.length*100),b=VD.sc[s.k];if(b==null||v>b)VD.sc[s.k]=v;vEnd(s,'test',v>=80?'합격! 뼈다귀는 내 거야! 🦴':'아깝다! 틀린 문제만 다시 풀어 보자',(v>=80?'🎉 ':'')+v+'점 · '+(Q.length-bad.length)+' / '+Q.length,bad)}
-  const q=()=>{const {o,k}=Q[i];let u=0;vProg(i,Q.length);$('vB').scrollTop=0;vHTML('<p class=vK>'+(i+1)+'. '+['다음 단어의 뜻은?','다음 뜻을 가진 단어는?','빈칸에 들어갈 말로 가장 알맞은 것은?'][k]+'</p><div class="vQ'+(k==2?' s':'')+'">'+(k==2?vBk(o)+'<small>'+vE(o.k)+'</small>':vE(k?o.m:o.w))+'</div>'+vCh(o,s,k));vAll('.vA',b=>b.onclick=()=>{if(u)return;u=1;b.classList.add('pk');VOC.to=setTimeout(()=>{if(VOC.n==n)next(b.dataset.a==o.w)},220)})}
+  const q=()=>{const {o,k}=Q[i];let u=0;vProg(i,Q.length);$('vB').scrollTop=0;vHTML('<p class=vK>'+(i+1)+'. '+['다음 단어의 뜻은?','다음 뜻을 가진 단어는?','빈칸에 들어갈 말로 가장 알맞은 것은?','밑줄 친 단어의 뜻은?'][k]+'</p><div class="vQ'+(k>1?' s':'')+'">'+(k==3?vUd(o):k==2?vBk(o)+'<small>'+vE(o.k)+'</small>':vE(k?o.m:o.w))+'</div>'+vCh(o,s,k==1||k==2));vAll('.vA',b=>b.onclick=()=>{if(u)return;u=1;b.classList.add('pk');VOC.to=setTimeout(()=>{if(VOC.n==n)next(b.dataset.a==o.w)},220)})}
   q()}}
 const vBk=o=>vE(o.s).replace(new RegExp('\\b'+o.w+'\\b','i'),'<s id=vBl>&nbsp;</s>')
 /* 한 문제씩: 틀리면 몇 문제 뒤에 다시 나와서 다 맞힐 때까지 */
@@ -5472,7 +5790,7 @@ function vMicB(o,done){const B=$('vMic');if(!B)return;let tries=0;B.onclick=()=>
   try{R=new VSR();R.lang='en-US';R.interimResults=false;R.maxAlternatives=5;R.onresult=e=>{if(got)return;got=1;const L=[...e.results[0]].map(a=>a.transcript.toLowerCase().replace(/[^a-z\- ]/g,'').trim()),w=o.w.toLowerCase(),ok=L.some(t=>t.replace(/ /g,'')==w||t.split(' ').some(x=>vNear(x,w)));stop();if(VOC.n!=n||$('vMic')!=B)return;if(ok){ms('들린 말: '+w);B.onclick=null;vAll('.vA',c=>c.onclick=null);done(true)}else{tries++;ms('"'+(L[0]||'?')+'"로 들렸어요. '+(tries>2?'눌러서 답해도 돼요':'한 번 더 말해 볼까요?'));kTone(300,220,.12,.2)}};R.onerror=e=>{if(got)return;got=1;stop();ms({'not-allowed':'마이크가 막혀 있어요. 폰 설정에서 마이크를 허용하거나 눌러서 답해 주세요','service-not-allowed':'이 폰에서는 음성 인식을 쓸 수 없어요. 눌러서 답해 주세요',network:'인터넷 연결이 필요해요. 눌러서 답해도 돼요'}[e.error]||'못 들었어요. 다시 누르고 말해 보세요')};R.onend=()=>{if(!got){got=1;stop();ms('못 들었어요. 다시 누르고 말해 보세요')}};VOC.sr=R;vDuck(0);B.classList.add('on');ms('듣고 있어요…');R.start()}catch(e){stop();ms('이 폰에서는 말하기가 안 돼요. 눌러서 답해 주세요')}}}
 /* 내 단어장, 찾기 */
 function vNew(){vTi('내 단어장 만들기');vDog('교과서나 학원 단어를 붙여 넣어 봐!');vHTML('<input id=vNm maxlength=14 placeholder="이름 (예: 학원 3과)"><p></p><textarea id=vTx placeholder="한 줄에 하나씩&#10;apple 사과&#10;give up 포기하다"></textarea><p class=vN>영어 다음에 뜻을 한글로 쓰면 돼요</p><button class=vb id=vMk>만들기</button>');for(const e of [$('vNm'),$('vTx')])e.onkeydown=x=>x.stopPropagation();$('vMk').onclick=()=>{const l=[],S=new Set();for(const t of $('vTx').value.split('\n')){const m=t.trim().match(/^([A-Za-z][A-Za-z'\- ]*?)[\s:=,|\t\-–]+([^A-Za-z\s\-–].*)$/);if(m&&!S.has(m[1])&&l.length<100){S.add(m[1]);l.push({w:m[1],m:m[2].slice(0,60)})}}if(!l.length)return vDog('"apple 사과"처럼 한 줄에 하나씩 써 줘','no');VD.own.push({id:Date.now(),n:$('vNm').value.trim()||'내 단어장 '+(VD.own.length+1),l});vSave();toast(l.length+'개를 담았어요');goBack()}}
-function vSeek(){vTi('단어 찾기');vDog('');vHTML('<input id=vI autocomplete=off autocapitalize=off autocorrect=off spellcheck=false placeholder="영어나 뜻으로 찾기"><div id=vR></div>');const I=$('vI');I.onkeydown=e=>e.stopPropagation();I.oninput=()=>{const t=I.value.trim().toLowerCase(),A=[...VALL,...VD.own.flatMap(s=>s.l)],L=t?[...A.filter(o=>o.w.toLowerCase().startsWith(t)),...A.filter(o=>!o.w.toLowerCase().startsWith(t)&&(o.w.toLowerCase().includes(t)||o.m.includes(t)))].slice(0,40):[];$('vR').innerHTML=L.length?vList(L):t?'<p class=vN>찾는 단어가 없어요</p>':'';vBind()}}
+function vSeek(){vTi('단어 찾기');vDog('');vHTML('<input id=vI autocomplete=off autocapitalize=off autocorrect=off spellcheck=false placeholder="영어나 뜻으로 찾기"><div id=vR></div>');const I=$('vI');I.onkeydown=e=>e.stopPropagation();I.oninput=()=>{const t=I.value.trim().toLowerCase(),A=[...VALL,...VID,...VPO,...VD.own.flatMap(s=>s.l)],L=t?[...A.filter(o=>o.w.toLowerCase().startsWith(t)),...A.filter(o=>!o.w.toLowerCase().startsWith(t)&&(o.w.toLowerCase().includes(t)||o.m.includes(t)))].slice(0,40):[];$('vR').innerHTML=L.length?vList(L):t?'<p class=vN>찾는 단어가 없어요</p>':'';vBind()}}
 $('vX').onclick=e=>{e.stopPropagation();goBack()};$('vS').onclick=()=>{VD.auto=VD.auto?0:1;vSave();vHd();if(!VD.auto)try{speechSynthesis.cancel()}catch(e){}toast(VD.auto?'발음을 자동으로 들려줘요':'자동 발음을 껐어요',1200)}
 /* 또리가 걸어오는 중이거나 공놀이·뽀뽀하러 오가는 중에도 아이콘이 바로 되게: 하던 걸음을 멈추고 새로 시킨 일을 함 */
 addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#ballBtn,#kissBtn,#walkBtn,#roomBtn,#gameLs button');if(!b||WALK.on||ROOM.on||BUILD.on||KART.on||GUN.on||MOB.on||XRUN.on||anySheet()||MAP.busy)return;const id=b.id;if(!gDone)gDone=true;if(fetchS&&id!='ballBtn'){fetchS=null;ballPos=null}if(kissS&&id!='kissBtn')kissS=null;if(fetchS||kissS||id=='ballBtn'||id=='kissBtn')return
