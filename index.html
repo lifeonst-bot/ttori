@@ -947,10 +947,17 @@ function ensureGuard(){if(guard||!$('exitDlg').hidden)return;try{history.replace
 for(const ev of ['pointerup','touchend','click','keydown'])addEventListener(ev,ensureGuard,{capture:true})
 function pushLayer(l){ensureGuard();try{history.pushState({l},'')}catch(e){}}
 function goBack(){history.back()}
+/* 산책: 무궁화 → 놀이터 → 본관 앞 → 홈으로 한 단계씩 나오도록 단계를 미리 만들어 둠.
+   뒤로가기를 누른 순간에 새로 만들면 브라우저가 그 단계를 건너뛰어 앱이 꺼지므로, 화면을 만졌을 때만 채움 */
+let navSkip=0
+function walkArm(){const h=history.state;if(!WALK.on||navSkip||!h||h.l!='walk')return;try{for(let i=(h.n||0)+1;i<3;i++)history.pushState({l:'walk',n:i},'')}catch(e){}}
+for(const ev of ['pointerup','touchend','click'])addEventListener(ev,()=>{const u=navigator.userActivation;if(!u||u.isActive)walkArm()},{capture:true})
+function navDrop(k){if(!k)return;const id=navSkip=performance.now();setTimeout(()=>{if(navSkip==id)navSkip=0},800);history.go(-k)}
 /* 게임에서 나오면 홈이 아니라 게임 폴더로 (폴더 단계는 게임 밑에 그대로 남아 있음) */
 function gameBack(){if(history.state&&history.state.l=='games')$('gameBox').hidden=false}
 function anySheet(){return window._voc||[...document.querySelectorAll('.sheet')].some(s=>!s.hidden)}
 addEventListener('popstate',()=>{
+if(navSkip){navSkip=0;return}
 if(!$('gameBox').hidden){$('gameBox').hidden=true;return}
 if(!$('viewer').hidden){closeViewer();return}
 if(window._voc){vocBack();return}
@@ -3335,11 +3342,11 @@ function walkFrame(t,dts){if(FW.on){fwStep(t/1000,Math.min(.05,Math.max(.001,dts
 function walkTap(px,py){if(MG.on)return;if(FW.on){WK.D.hop=performance.now()/1000;return}const me=project(dogX,dogY+.6,dogZ),md=me?Math.hypot(me[0]-px,me[1]-py)/me[3]:9;let pd=null,pb=1.15;for(const d of PALS.dogs){if(d.me||Math.hypot(d.x-X,d.z-Z)>32)continue;const k=project(d.x,.45,d.z);if(!k)continue;const r=Math.max(0,Math.hypot(k[0]-px,k[1]-py)-14)/k[3];if(r<pb){pb=r;pd=d}}if(pd&&pb<md)return friendTap(pd);const k=project(dogX,dogY+.6,dogZ);if(k&&Math.hypot(k[0]-px,k[1]-py)<1.1*k[3]){WK.D.hop=performance.now()/1000;woof();say('멍멍! 💕',1600)}}
 function enterWalk(){if(!g)return toast('이 폰에서는 산책 공간을 쓸 수 없어요');if(WALK.on||KART.on||GUN.on||MOB.on||XRUN.on||ROOM.on||BUILD.on||anySheet()||!gDone||fetchS||kissS)return
  toast('산책 준비 중… 🐾',0);setTimeout(()=>{try{walkBuild()}catch(err){toast('산책 공간을 불러오지 못했어요');return}
- $('toast').hidden=true;WALK.saved={X,Z,A,B,CY};WALK.on=true;wqSet(1);window._walkDay=true;applySky();pushLayer('walk');document.body.classList.add('walking');$('titleText').textContent=dogName()+'와 요트장 산책';$('candleMark').hidden=true;bubble.hidden=true;ballPos=null
+ $('toast').hidden=true;WALK.saved={X,Z,A,B,CY};WALK.on=true;wqSet(1);window._walkDay=true;applySky();pushLayer('walk');walkArm();document.body.classList.add('walking');$('titleText').textContent=dogName()+'와 요트장 산책';$('candleMark').hidden=true;bubble.hidden=true;ballPos=null
  X=0;Z=-164.5;A=Math.PI+.1;B=-.03;CY=1.75;const D=WK.D;D.x=-.44;D.z=-160.12;D.yaw=D.want=Math.PI;D.still=0;D.R=null;PLAY.k=0;PLAY.in=false;PLAY.t0=performance.now()/1000;say('산책 가자! 🐾',2200)},60)}
 /* 놀이터나 불꽃놀이에서 뒤로 가면 홈이 아니라 산책 첫 화면(본관 앞)으로. 집 단추는 바로 홈으로 */
 function walkFront(){MAP.busy=true;const F=$('mapFade');F.style.opacity=1;setTimeout(()=>{MAP.busy=false;F.style.opacity=0;if(!WALK.on)return;fwEnd();mgEnd(false);mptEnd(0);HI.L=[];HI.t0=-99;LP.on=false;if(CHASE.on){CHASE.on=false;CHASE.end=performance.now()}ballOver();thEnd();treatEnd();funReset();playEnd();if(PAT.h){PAT.h.pet=0;PAT.h=null}bubble.hidden=true;WALK.fw=0;X=0;Z=-164.5;A=Math.PI+.1;B=-.03;CY=1.75;const D=WK.D,T=performance.now()/1000;D.x=-.44;D.z=-160.12;D.yaw=D.want=Math.PI;D.R=null;D.look=0;PLAY.k=0;PLAY.in=false;PLAY.gt=T;D.still=PLAY.t0=T},190)}
-function walkBack(){if(WALK.hm){WALK.hm=0;return false}if(MAP.busy){pushLayer('walk');return true}if(MG.on){pushLayer('walk');mgEnd(true);return true}if(FW.on||WALK.fw||MAP.lawn){pushLayer('walk');walkFront();return true}return false}
+function walkBack(){const h=history.state,k=h&&h.l=='walk'?(h.n||0)+1:0;if(k&&!WALK.hm){if(MG.on){mgEnd(true);return true}if(MAP.busy||FW.on||WALK.fw||MAP.lawn){walkFront();return true}}/* 홈으로: 남은 산책 단계는 한꺼번에 비움 */WALK.hm=0;navDrop(k);return false}
 function exitWalk(){if(!WALK.on)return;WALK.fw=WALK.hm=0;fwEnd();mptEnd(0);HI.L=[];HI.t0=-99;LP.on=false;mgEnd(false);ballOver();thEnd();funReset();for(const e of CHAT.el)e.hidden=true;document.body.classList.remove('atLawn');MAP.lawn=null;playEnd();PLAY.k=0;if(PAT.h){PAT.h.pet=0;PAT.h=null}sayWho=null;WALK.on=false;wqSet(0);window._walkDay=false;applySky();const s=WALK.saved;X=s.X;Z=s.Z;A=s.A;B=s.B;CY=s.CY;document.body.classList.remove('walking');applyText();bubble.hidden=true;dogX=0;dogZ=10;dogY=0;dogYaw=0;for(const L of legLoc){L[0]=L[1]=L[2]=0}dirty=true}
 WALK.ds=.5
 $('roomBtn').onclick=e=>{e.stopPropagation();if(g)enterRoom();else openSheet('house')}
