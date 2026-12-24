@@ -940,7 +940,7 @@ if(!$('viewer').hidden){closeViewer();return}
 if(window._voc){vocBack();return}
 if(anySheet()){closeSheets();return}
 if(BUILD.on){exitBuild();return}
-if(WALK.on){exitWalk();return}
+if(WALK.on){if(walkBack())return;exitWalk();return}
 if(KART.on){exitKart();gameBack();return}
 if(GUN.on){exitGun();gameBack();return}
 if(MOB.on){exitMob();gameBack();return}
@@ -2454,10 +2454,10 @@ function mapSpot(x,z){const {GX,GZ,GW,GD}=WK.w,ok=MAP.ok,f=(a,b)=>{const i=a-GX,
  let best=null,bd=1e9;for(let r=0;r<140&&r*r<=bd;r++)for(let i=-r;i<=r;i++)for(const j of Math.abs(i)==r?Array.from({length:2*r+1},(_,n)=>n-r):[-r,r]){const d=i*i+j*j;if(d<bd&&f(x+i,z+j)){bd=d;best=[x+i+.5,z+j+.5]}}
  return best}
 /* 놀이터 바로가기: 놀이터 입구로 이동해 잔디밭을 바라봄 */
-function parkGo(e){e.stopPropagation();if(!WALK.on||MAP.busy)return;const p=mapSpot(86.5,-74.5);if(!p)return;MAP.busy=true;const F=$('mapFade');F.style.opacity=1;setTimeout(()=>{MAP.busy=false;F.style.opacity=0;if(!WALK.on)return;playEnd();PLAY.in=false;PLAY.gt=performance.now()/1000;const D=WK.D;D.x=p[0];D.z=p[1];D.R=null;A=Math.PI/2;B=-.03;D.yaw=D.want=Math.PI/2;PLAY.k=0;D.still=PLAY.t0=performance.now()/1000},190)}
+function parkGo(e){e.stopPropagation();if(!WALK.on||MAP.busy)return;const p=mapSpot(86.5,-74.5);if(!p)return;MAP.busy=true;const F=$('mapFade');F.style.opacity=1;setTimeout(()=>{MAP.busy=false;F.style.opacity=0;if(!WALK.on)return;playEnd();PLAY.in=false;PLAY.gt=performance.now()/1000;const D=WK.D;D.x=p[0];D.z=p[1];D.R=null;WALK.fw=0;A=Math.PI/2;B=-.03;D.yaw=D.want=Math.PI/2;PLAY.k=0;D.still=PLAY.t0=performance.now()/1000},190)}
 $('parkBtn').onclick=parkGo
 function mapGo(e){e.stopPropagation();e.preventDefault();if(!WALK.on||MAP.busy)return;const b=$('mapCv').getBoundingClientRect(),p=mapSpot(MAP.x0+(e.clientX-b.left)/b.width*MAP.w,MAP.z0+(e.clientY-b.top)/b.height*MAP.h);if(!p)return
- MAP.busy=true;const F=$('mapFade');F.style.opacity=1;setTimeout(()=>{MAP.busy=false;F.style.opacity=0;if(!WALK.on)return;playEnd();PLAY.in=false;PLAY.gt=performance.now()/1000;const D=WK.D;D.x=p[0];D.z=p[1];D.R=null;PLAY.k=0;D.still=PLAY.t0=performance.now()/1000},190)}
+ MAP.busy=true;const F=$('mapFade');F.style.opacity=1;setTimeout(()=>{MAP.busy=false;F.style.opacity=0;if(!WALK.on)return;playEnd();PLAY.in=false;PLAY.gt=performance.now()/1000;const D=WK.D;D.x=p[0];D.z=p[1];D.R=null;WALK.fw=0;PLAY.k=0;D.still=PLAY.t0=performance.now()/1000},190)}
 $('miniMap').addEventListener('pointerdown',mapGo)
 function mapMark(){const L=inLawn(WK.D.x,WK.D.z,1.3);if(L!==MAP.lawn){MAP.lawn=L;document.body.classList.toggle('atLawn',L)}const D=WK.D,s=$('mapMe').style;s.left=cl((D.x-MAP.x0)/MAP.w,0,1)*100+'%';s.top=cl((D.z-MAP.z0)/MAP.h,0,1)*100+'%';s.transform='rotate('+(PLAY.on?Math.PI-D.yaw:A)+'rad)'}
 
@@ -3255,7 +3255,10 @@ function enterWalk(){if(!g)return toast('이 폰에서는 산책 공간을 쓸 �
  toast('산책 준비 중… 🐾',0);setTimeout(()=>{try{walkBuild()}catch(err){toast('산책 공간을 불러오지 못했어요');return}
  $('toast').hidden=true;WALK.saved={X,Z,A,B,CY};WALK.on=true;window._walkDay=true;applySky();pushLayer('walk');document.body.classList.add('walking');$('titleText').textContent=dogName()+'와 요트장 산책';$('candleMark').hidden=true;bubble.hidden=true;ballPos=null
  X=0;Z=-164.5;A=Math.PI+.1;B=-.03;CY=1.75;const D=WK.D;D.x=-.44;D.z=-160.12;D.yaw=D.want=Math.PI;D.still=0;D.R=null;PLAY.k=0;PLAY.in=false;PLAY.t0=performance.now()/1000;say('산책 가자! 🐾',2200)},60)}
-function exitWalk(){if(!WALK.on)return;fwEnd();mptEnd(0);HI.L=[];HI.t0=-99;LP.on=false;mgEnd(false);ballOver();thEnd();funReset();for(const e of CHAT.el)e.hidden=true;document.body.classList.remove('atLawn');MAP.lawn=null;playEnd();PLAY.k=0;if(PAT.h){PAT.h.pet=0;PAT.h=null}sayWho=null;WALK.on=false;window._walkDay=false;applySky();const s=WALK.saved;X=s.X;Z=s.Z;A=s.A;B=s.B;CY=s.CY;document.body.classList.remove('walking');applyText();bubble.hidden=true;dogX=0;dogZ=10;dogY=0;dogYaw=0;for(const L of legLoc){L[0]=L[1]=L[2]=0}dirty=true}
+/* 놀이터나 불꽃놀이에서 뒤로 가면 홈이 아니라 산책 첫 화면(본관 앞)으로. 집 단추는 바로 홈으로 */
+function walkFront(){MAP.busy=true;const F=$('mapFade');F.style.opacity=1;setTimeout(()=>{MAP.busy=false;F.style.opacity=0;if(!WALK.on)return;fwEnd();mgEnd(false);mptEnd(0);HI.L=[];HI.t0=-99;LP.on=false;if(CHASE.on){CHASE.on=false;CHASE.end=performance.now()}ballOver();thEnd();treatEnd();funReset();playEnd();if(PAT.h){PAT.h.pet=0;PAT.h=null}bubble.hidden=true;WALK.fw=0;X=0;Z=-164.5;A=Math.PI+.1;B=-.03;CY=1.75;const D=WK.D,T=performance.now()/1000;D.x=-.44;D.z=-160.12;D.yaw=D.want=Math.PI;D.R=null;D.look=0;PLAY.k=0;PLAY.in=false;PLAY.gt=T;D.still=PLAY.t0=T},190)}
+function walkBack(){if(WALK.hm){WALK.hm=0;return false}if(MAP.busy){pushLayer('walk');return true}if(MG.on){pushLayer('walk');mgEnd(true);return true}if(FW.on||WALK.fw||MAP.lawn){pushLayer('walk');walkFront();return true}return false}
+function exitWalk(){if(!WALK.on)return;WALK.fw=WALK.hm=0;fwEnd();mptEnd(0);HI.L=[];HI.t0=-99;LP.on=false;mgEnd(false);ballOver();thEnd();funReset();for(const e of CHAT.el)e.hidden=true;document.body.classList.remove('atLawn');MAP.lawn=null;playEnd();PLAY.k=0;if(PAT.h){PAT.h.pet=0;PAT.h=null}sayWho=null;WALK.on=false;window._walkDay=false;applySky();const s=WALK.saved;X=s.X;Z=s.Z;A=s.A;B=s.B;CY=s.CY;document.body.classList.remove('walking');applyText();bubble.hidden=true;dogX=0;dogZ=10;dogY=0;dogYaw=0;for(const L of legLoc){L[0]=L[1]=L[2]=0}dirty=true}
 WALK.ds=.5
 $('roomBtn').onclick=e=>{e.stopPropagation();if(g)enterRoom();else openSheet('house')}
 $('walkBtn').onclick=e=>{e.stopPropagation();newsClose();if(!LS.get('walkTried',false)){LS.set('walkTried',true);$('walkBtn').classList.remove('thump')}enterWalk()}
@@ -3265,7 +3268,7 @@ if(!LS.get('walkTried',false))$('walkBtn').classList.add('thump')
 if(g&&!LS.get('walkNews',false)){const iv=setInterval(()=>{if(!gDone||WALK.on||KART.on||GUN.on||MOB.on||XRUN.on||BUILD.on||anySheet())return;clearInterval(iv);if(LS.get('walkTried',false))return
  $('walkNews').textContent=dogName()+'와 산책 메뉴가 추가되었어요 🐾';$('walkNews').hidden=false;setTimeout(()=>LS.set('walkNews',true),2500);setTimeout(newsClose,12000)},400)}
 $('walkNews').onclick=e=>{e.stopPropagation();newsClose()}
-$('walkHome').onclick=e=>{e.stopPropagation();goBack()}
+$('walkHome').onclick=e=>{e.stopPropagation();WALK.hm=1;goBack()}
 
 /* ==== 또리 카트: 요트경기장 한 바퀴 코스 ==== */
 /* [x, z, 높이, 폭, 표시]  표시: 구간 이름과 꾸밈 종류를 바꾸거나(문자) 뛰어넘는 자리(J) */
@@ -6272,10 +6275,10 @@ function fwBang(o){const F=FW.bf;if(!F)return;/* 모든 불꽃이 같은 '펑' �
 /* ---- 시작과 끝 ---- */
 function fwStart(e){if(e)e.stopPropagation();if(!WALK.on||FW.on||MG.on||MAP.busy||CHASE.on)return;kAC();fwInit();if(FW.bad)return toast('이 폰에서는 불꽃놀이를 볼 수 없어요');MAP.busy=true;const F=$('mapFade');F.style.opacity=1
  setTimeout(()=>{MAP.busy=false;F.style.opacity=0;if(!WALK.on)return;try{const a=ac||window.__ac;if(a){fwSnds(a);fwLoad(a)}}catch(x){}
-  ballOver();thEnd();treatEnd();playEnd();LP.on=false;PLAY.k=0;PLAY.in=false;if(PAT.h){PAT.h.pet=0;PAT.h=null}FW.bk={x:WK.D.x,z:WK.D.z};FW.on=true;FW.t=0;FW.i=0;FW.act=[];FW.W=cl(232*(innerWidth/innerHeight)/.462,190,420);FW.ev=fwPlan();FW.L=[0,0,0];FW.lk=0
+  ballOver();thEnd();treatEnd();playEnd();LP.on=false;PLAY.k=0;PLAY.in=false;if(PAT.h){PAT.h.pet=0;PAT.h=null}FW.bk={x:WK.D.x,z:WK.D.z};FW.on=true;WALK.fw=1;FW.t=0;FW.i=0;FW.act=[];FW.W=cl(232*(innerWidth/innerHeight)/.462,190,420);FW.ev=fwPlan();FW.L=[0,0,0];FW.lk=0
   const D=WK.D;FW.cx=2.5;FW.cz=-83.2;FW.ax=2.5;FW.az=-78.7;FW.mt=-9;D.R=null;if(!LS.get('fwPad',false)){LS.set('fwPad',true);setTimeout(()=>{if(FW.on)toast('조그셔틀을 밀면 또리와 돌아다닐 수 있어요')},3200)}WALK.ds=.74;try{fwCrowd()}catch(x){console.error('fwc',x&&x.message);FW.cb=null}FW.ch=0;D.x=2.2;D.z=-78.8;D.yaw=D.want=0;D.R=null;A=Math.PI;B=.37;Object.assign(FW.dog,{m:'look',t:2.6,P:[],v:0,gal:0,hy:0,hp:-.4,sp:0,say:3.4});document.body.classList.add('fw');window._km='night';applySky();window._tvDuck=.14;if(master)master.gain.value=musicVol();say('불꽃놀이다! 🎆',2600);m=n=0},260)}
 function fwEnd(){if(!FW.on)return;FW.on=false;WALK.ds=.5;document.body.classList.remove('fw');window._km=null;applySky();window._tvDuck=1;if(master)master.gain.value=musicVol();const a=FW.au&&FW.au.a;for(const o of FW.vo)try{o.g.gain.setTargetAtTime(0,a.currentTime,.12);o.s.stop(a.currentTime+.6)}catch(e){}FW.vo=[];FW.ev=[];FW.act=[];const D=WK.D,T=performance.now()/1000;D.R=null;D.look=0;D.still=PLAY.t0=T;D.want=D.yaw;B=-.03;dogY=0;if(!WK.w.walk(D.x,D.z)){const p=mapSpot(D.x,D.z);if(p)[D.x,D.z]=p}}
-$('fwBtn').onclick=fwStart;$('fwQuit').onclick=e=>{e.stopPropagation();fwEnd()}
+$('fwBtn').onclick=fwStart;$('fwQuit').onclick=e=>{e.stopPropagation();if(!MAP.busy)walkFront()}
 /* ---- 또리: 구경하고, 깡총 뛰고, 후다닥 돌아다님 ---- */
 const FWS=['우와! 🎆','예쁘다! ✨','또 터진다! 💥','진짜 크다! 😲','신난다! 멍멍! 💕','저것 봐, 저것 봐! 🎇','반짝반짝해! ⭐','최고야! 🐾']
 const dts3=d=>d*3
