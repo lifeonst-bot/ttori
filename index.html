@@ -1972,17 +1972,17 @@ function glass(P,H,c,o={}){const col=hex(c),n=P.length,m=[0,1].map(k=>P.reduce((
   const hm=H.reduce((q,v)=>q+v,0)/n;V(cur,m[0],hm,m[1],top,1,255);V(cur,a[0],H[i],a[1],top,1,255);V(cur,b[0],H[j],b[1],top,1,255)}}
 const curve=K=>t=>{const u=Math.min(.9999,Math.max(0,t))*(K.length-1),i=u|0,f=u-i,s=f*f*(3-2*f);return K[i]+(K[i+1]-K[i])*(s*.5+f*.5)}
 {/* 돛 모양 세 동: 보는 쪽에서 가로로 넓은 렌즈꼴, 꼭대기가 곡선으로 잘림 */
- const sail=(x0,z0,hw,hd,h,K,tp,seam,du=0,dv=0,pod)=>{const th=Math.atan2(z0+30,x0-60),x=x0-Math.sin(th)*du+Math.cos(th)*dv,z=z0+Math.cos(th)*du+Math.sin(th)*dv,W=[-Math.sin(th),Math.cos(th)],N=[Math.cos(th),Math.sin(th)],n=30,pr=curve(K),L=[];for(let i=0;i<n;i++){const a=i/n*6.2832,e=v=>Math.sign(v)*Math.abs(v)**.78;L.push([e(Math.cos(a)),e(Math.sin(a))])}
-  const at2=(u,v,k=1)=>[x+(W[0]*u*hw+N[0]*v*hd)*k,z+(W[1]*u*hw+N[1]*v*hd)*k],P=L.map(([u,v])=>at2(u,v)),H=L.map(([u])=>h*pr((u+1)/2));glass(P,H,'5c7073',{taper:tp,rows:8,top:'7d9296'})
+ const sail=(x0,z0,hw,hd,h,K,tp,seam,du=0,dv=0,pod=0,col='547584')=>{const th=Math.atan2(z0+30,x0-60),x=x0-Math.sin(th)*du+Math.cos(th)*dv,z=z0+Math.cos(th)*du+Math.sin(th)*dv,W=[-Math.sin(th),Math.cos(th)],N=[Math.cos(th),Math.sin(th)],n=30,pr=curve(K),L=[];for(let i=0;i<n;i++){const a=i/n*6.2832,e=v=>Math.sign(v)*Math.abs(v)**.78;L.push([e(Math.cos(a)),e(Math.sin(a))])}
+  const at2=(u,v,k=1)=>[x+(W[0]*u*hw+N[0]*v*hd)*k,z+(W[1]*u*hw+N[1]*v*hd)*k],P=L.map(([u,v])=>at2(u,v)),H=L.map(([u])=>h*pr((u+1)/2));glass(P,H,col,{taper:tp,rows:8,top:'7d9296'})
   /* 대피층 띠, 꼭대기 테두리, 세로 이음선 */
   const kk=y=>1+tp*(1-y/h)+.012;for(const q of [.33,.655]){const y=h*q;for(let i=0;i<n;i++){const j=(i+1)%n;if((i*7)%11<5)continue;const a=at2(...L[i],kk(y)),b=at2(...L[j],kk(y));Q(cur,[a[0],y,a[1]],[b[0],y,b[1]],[b[0],y+1.7,b[1]],[a[0],y+1.7,a[1]],hex('22303a'),1,255)}}
   for(let i=0;i<n;i++){const j=(i+1)%n,a=at2(...L[i],1.014),b=at2(...L[j],1.014);Q(cur,[a[0],H[i]-.9,a[1]],[b[0],H[j]-.9,b[1]],[b[0],H[j]+.9,b[1]],[a[0],H[i]+.9,a[1]],hex('a3b3b8'),1,255)}
   /* 앞면을 휘어 오르는 밝은 솔기 */
   for(const sm of seam||[])for(let k=0;k<24;k++){const g=t=>{const u=sm[0]+(sm[1]-sm[0])*Math.sin(t*1.5708),v=-(Math.sqrt(Math.max(0,1-Math.abs(u)**2.56))**.78),y=h*pr((u+1)/2)*t,q=at2(u,v,1+tp*(1-t)+.012);return [q[0],y,q[1]]},a=g(k/24),b=g((k+1)/24),w=.34;Q(cur,[a[0]-W[0]*w,a[1],a[2]-W[1]*w],[a[0]+W[0]*w,a[1],a[2]+W[1]*w],[b[0]+W[0]*w,b[1],b[2]+W[1]*w],[b[0]-W[0]*w,b[1],b[2]-W[1]*w],hex('93a8b0'),1,255)}
-  if(pod!==0)prism(P.map(p=>[x+(p[0]-x)*1.22,z+(p[1]-z)*1.22]),0,9,'44545e',140,'7d8a8e')}
- sail(374,48,27,17,273,[1,.995,.98,.955,.915,.865,.8],.06,[[.62,.05]]);sail(374,48,15,15,176,[1,.985,.94,.86,.74,.58],.05,[[.5,-.1]],25,-5,0)
- sail(425,165,28,18,292,[.74,.85,.915,.96,.99,1,.93,.8],.08,[[-.7,.3],[.8,.42]]);sail(425,165,14,15,170,[.8,.88,.94,.98,1,1],.05,null,-27,-3,0);sail(425,165,9,13,198,[1,.97,.9,.78,.62,.45],.04,null,29,-4,0)
- sail(385,108,22,15,205,[.7,.71,.75,.83,.91,.97,1],.07,[[-.55,.55]])
+  if(pod)prism(P.map(p=>[x+(p[0]-x)*1.22,z+(p[1]-z)*1.22]),0,9,'44545e',140,'7d8a8e')}
+ sail(374,48,23,16,236,[1,1,1,1],.02,null,10,4,1,'7596a0');sail(374,48,23.5,15,274,[1,.985,.968,.948,.925,.9,.87,.835,.795,.75,.69,.6],.02,null,-9.5,-5,0,'41616f')
+ sail(425,165,31,18,292,[.7,.79,.845,.862,.905,.935,.96,.978,.99,1],.05,null,0,0,1,'587d8a');sail(425,165,16,14,146,[1,1,1,1],.02,null,37,3,0,'86a4ab');sail(425,165,9,11,186,[.42,.5,.6,.7,.82,.92,1],.02,null,45,-5,0,'3f606e')
+ sail(385,108,20,15,168,[.7,.83,.91,.96,.985,1,.99,.93,.84,.72],.05,null,0,0,1,'3c5b69');sail(385,108,8.5,13,152,[1,.99,.96,.91,.84,.74],.02,null,12.5,-4,0,'7c9da6')
  /* 곡면 기둥을 여러 겹 묶은 세 동 */
  const lobes=(x,z,h,a0,S)=>{const n=12;for(const [a,d,r,k] of S){const cx=x+Math.cos(a+a0)*d,cz=z+Math.sin(a+a0)*d,P=NG(cx,cz,r,n,a),H=P.map(p=>h*k+((p[0]-cx)*Math.cos(a+a0)+(p[1]-cz)*Math.sin(a+a0))/r*3.4);glass(P,H,'2e3e55',{rows:7,top:'5a6c80'});for(let i=0;i<n;i++){const j=(i+1)%n,e=p=>[cx+(p[0]-cx)*1.03,cz+(p[1]-cz)*1.03],u=e(P[i]),v=e(P[j]);Q(cur,[u[0],H[i]-1,u[1]],[v[0],H[j]-1,v[1]],[v[0],H[j]+1.6,v[1]],[u[0],H[i]+1.2,u[1]],hex('7f8fa1'),1,255);if(i%2==0&&k>.8){const w=.32,q=e(P[i]),tx=-(q[1]-cz),tz=q[0]-cx,l=Math.hypot(tx,tz);Q(cur,[q[0]-tx/l*w,9,q[1]-tz/l*w],[q[0]+tx/l*w,9,q[1]+tz/l*w],[q[0]+tx/l*w,H[i],q[1]+tz/l*w],[q[0]-tx/l*w,H[i],q[1]-tz/l*w],hex('76879b'),1,255)}}
    for(const q of [.36,.7])prism(NG(cx,cz,r+.25,n,a),h*k*q,h*k*q+1.6,'17263c')}
