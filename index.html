@@ -1949,6 +1949,11 @@ for(const [x,z,w,d,c] of [[-275,20,5,11,'8fb3dc'],[-268,35,16,3.5,'f3f3ef'],[-27
  const lobe=(r,w)=>Array.from({length:28},(_,i)=>{const t=-i/28*6.2832,q=r*(1+(i%2?w:-w));return [Math.cos(t)*q,3.75+Math.sin(t)*q]})
  prism(lobe(.35,0),5.1,5.45,'4e4b47',255,null,lobe(1.45,.05));prism(lobe(1.45,.05),5.45,5.62,'6a6762',255,'5d5a55');prism(lobe(1.3,.05),5.62,5.85,'5f5c57',255,'6b6863',lobe(.5,.03))
  disc(1,0,0,7.5,blk)
+ for(const e of [-1,1]){const c0=e<0?Math.PI-PODS.a:PODS.a,H=PODS.h,pt=(q,t)=>[Math.cos(t)*q,Math.sin(t)*q],sec=(q0,q1,a,b,y0,y1,c,top)=>{for(let k=0,n=8;k<n;k++){const t=b-(b-a)*k/n,u=b-(b-a)*(k+1)/n;prism([pt(q1,t),pt(q1,u),pt(q0,u),pt(q0,t)],y0,y1,c,255,top)}}
+  for(let i=0;i<5;i++){const R1=7.4+(5-i)*PODS.d,y=(i+1)*.25;sec(7.05,R1,c0-H,c0+H,0,y-.07,i%2?S2:'9f9d96');sec(7.05,R1+.03,c0-H,c0+H,y-.07,y,S1,i%2?'c2c0b8':'bab8b0');for(const o of [-.33,.36])sec(7.4+(4-i)*PODS.d+.02,R1+.034,c0+(o+(i%2)*.18)*H,c0+(o+(i%2)*.18)*H+.0022,.02+i*.25,y+.004,S3)}
+  /* 양옆 비스듬한 난간돌 */
+  for(const f of [-1,1]){const a=c0+f*H,b=a+f*.034,q0=7.3,q1=7.4+5*PODS.d+.16,A=(q,t,y)=>{const p=pt(q,t);return [p[0],y,p[1]]},n=6,yt=q=>.2+(q1-q)/(q1-q0)*1.42,col=hex(S1),cs=hex(S2);for(let k=0;k<n;k++){const u=q0+(q1-q0)*k/n,v=q0+(q1-q0)*(k+1)/n;Q(cur,A(u,a,yt(u)),A(v,a,yt(v)),A(v,b,yt(v)),A(u,b,yt(u)),col,1.04,255);for(const t of [a,b])Q(cur,A(u,t,0),A(v,t,0),A(v,t,yt(v)),A(u,t,yt(u)),cs,.94,255)}Q(cur,A(q1,a,0),A(q1,b,0),A(q1,b,.2),A(q1,a,.2),cs,.96,255)}
+  for(let i=-11;i<11;i++)for(let j=-3;j<5;j++){const x=i+.5,z=j+.5;if(x*e>0&&Math.hypot(x,z)<9.1&&podIn(x,z,.25)&&!blk[at(i,j)])blk[at(i,j)]=2}}
  /* 깃대와 보라색 깃발 */
  prism(NG(-10,3.2,.1,8),0,10,'c9ccca');for(let i=0;i<5;i++)box3(-10.35-i*.42,8-i*.16,3.2+Math.sin(i*1.1)*.18,.43,1.75,.07,i%2?'5b3f94':'6a4ba6');blk[at(-10,3.2)]=2
  /* 바다 쪽 난간 */
@@ -2873,7 +2878,7 @@ function funStep(T,dt){dt=Math.min(.05,dt);const D=WK.D,R=FUN.tr,W=WK.w;funTrail
  for(const h of FUN.pud){h.t-=dt;h.g=Math.min(1,h.g+dt*.6)}FUN.pud=FUN.pud.filter(h=>h.t>0);for(const h of FUN.holes)h.t-=dt;FUN.holes=FUN.holes.filter(h=>h.t>0);for(const d of PALS.dogs)if(d.hold&&(d.hold.t-=dt)<=0)d.hold=null
  /* 간식 던져 주기 */
  if(R.on){R.t+=dt;if(R.own&&T-D.still<.12&&R.t>.3)treatEnd();else if(!R.own&&!PLAY.on)treatEnd();else if(R.ph==0){if((R.t>.9&&R.list.every(d=>d.ok))||R.t>5){R.ph=1;R.nx=R.t+.2}}
-  else if(R.i<R.n){if(R.t>R.nx){const own=R.own&&R.i==0,d=own?null:R.list[R.i-(R.own?1:0)],s=Math.sin(A),q=Math.cos(A),to=own?[dogX+Math.sin(dogYaw+headYaw)*.5,.62,dogZ+Math.cos(dogYaw+headYaw)*.5]:funMouth(d);FUN.fly.push({k:'treat',d,own,u:0,a:[X+s*2.6,CY-.75,Z-q*2.6],b:to});sfx('whoosh');R.i++;R.nx=R.t+.4;R.last=R.t}}
+  else if(R.i<R.n){if(R.t>R.nx){const own=R.own&&R.i==0,d=own?null:R.list[R.i-(R.own?1:0)],s=Math.sin(A),q=Math.cos(A),to=own?[dogX+Math.sin(dogYaw+headYaw)*.5,.62+(D.ey||0),dogZ+Math.cos(dogYaw+headYaw)*.5]:funMouth(d);FUN.fly.push({k:'treat',d,own,u:0,a:[X+s*2.6,CY-.75,Z-q*2.6],b:to});sfx('whoosh');R.i++;R.nx=R.t+.4;R.last=R.t}}
   else if(R.t>R.last+2.6)treatEnd()}
  for(const f of FUN.fly){f.u+=dt/.55;if(f.u>=1){if(f.own){D.hop=T;setTimeout(()=>say('냠냠! 😋',1900),250)}else{f.d.mun=T;if(f.d.me)say('냠냠! 😋',1900)}funTone(700,1100,.07,.12)}}FUN.fly=FUN.fly.filter(f=>f.u<1)
  /* 비눗방울 */
@@ -3379,6 +3384,11 @@ function lampStep(T,dt){const D=WK.D,l=LP.l;LP.t+=dt;if(Math.hypot(D.x-l.x,D.z-l
  if(LP.t>.6&&!LP.pud){LP.pud=1;FUN.pud.push({x:l.x+(D.x-l.x)*.42,z:l.z+(D.z-l.z)*.42,t:14,g:0})}
  if(LP.t>3.2){LP.on=false;D.still=T;D.look=0;D.hop=T;say('아~ 시원해! 😌',1800)}return 0}
 function lampPose(T){if(LP.ph!='pee')return;const k=Math.min(1,LP.t*4,Math.max(0,(3.1-LP.t)*4));for(const L of legLoc)L[0]=L[1]=L[2]=0;legLoc[2][0]=.32*k;legLoc[2][1]=.42*k;legLoc[2][2]=-.05;headLoc[0]=headLoc[1]=headLoc[2]=0;headYaw=Math.sin(T*1.4)*.35;headPitch=-.1;headRoll=0;tailLoc[0]=Math.sin(T*6)*.06;dogY=0}
+/* 성화대 계단: a 가운데 각도, h 반 너비(각도), d 한 단의 깊이. 또리가 밟고 오르내림 */
+const PODS={a:.12,h:.2,d:.37}
+function podIn(x,z,h=PODS.h){const t=Math.atan2(z,Math.abs(x));return Math.abs(t-PODS.a)<h}
+function podEl(x,z){const q=Math.hypot(x,z);if(q>9.25)return 0;if(q<6.3)return 1.53;if(q<7.4)return 1.5;return podIn(x,z,.24)?Math.max(0,5-Math.floor((q-7.4)/PODS.d))*.25:0}
+function podOk(x,z){const q=Math.hypot(x,z);if(q>9.4)return null;if(q<7.12)return !(z>1.8&&z<5.5&&Math.abs(x)<5.6);if(podIn(x,z,PODS.h-.004))return true;return q>7.9?null:false}
 function walkStep(t,dts){const T=t/1000,W=WK.w,D=WK.D;let u=m+(keys.KeyD||0)-(keys.KeyA||0),v=n+(keys.KeyS||0)-(keys.KeyW||0);const SP=7
  /* 잔디밭에 들어서면 바로 친구들에게 감 (누르고 있던 조그셔틀은 놓았다가 다시 건드릴 때까지 무시) */
  if(!inLawn(D.x,D.z,1.3))PLAY.in=false;else if(!CHASE.on&&!PLAY.in&&inLawn(D.x,D.z,1)&&T-(PLAY.gt||0)>.5){PLAY.in=true;if(!PLAY.on)playStart();hiStart('친구들과 좀 놀다 갈게')}
@@ -3389,19 +3399,20 @@ function walkStep(t,dts){const T=t/1000,W=WK.w,D=WK.D;let u=m+(keys.KeyD||0)-(ke
  PLAY.k+=((PLAY.on?1:0)-PLAY.k)*Math.min(1,dts*(PLAY.on?1.6:5));if(!PLAY.on&&PLAY.k<.01)PLAY.k=0
  const s=Math.sin(A),q=Math.cos(A)
  /* 또리가 중심: 앞뒤로 걷는 건 또리, 화면은 또리 뒤를 따라감. 터치로 돌리면 또리는 제자리에서 돌고 주변이 회전 */
- const ok=(x,z)=>{for(const a of [-.3,.3])for(const b of [-.3,.3])if(!W.walk(x+a,z+b))return false;return true}
+ const ok=(x,z)=>{for(const a of [-.3,.3])for(const b of [-.3,.3]){const k=podOk(x+a,z+b);if(k===false||k==null&&!W.walk(x+a,z+b))return false}return Math.abs(podEl(x,z)-podEl(D.x,D.z))<.6}
  let go=false,mv=0;if(CHASE.on){mv=chaseStep(dts);go=true;if(PLAY.on){playPose(T,dts);return}}else if(LP.on){mv=lampStep(T,dts);go=mv>.002}else if(v){const f=-v*SP*dts,x=D.x+s*f,z=D.z-q*f,x0=D.x,z0=D.z;if(ok(x,D.z))D.x=x;if(ok(D.x,z))D.z=z;mv=Math.hypot(D.x-x0,D.z-z0);go=mv>.002}
  if(PLAY.k){/* 구경하는 화면: 조금 뒤에서 부드럽게 따라가며 봄 */const f=Math.min(1,dts*(PLAY.on?2.2:8));PLAY.cx+=(D.x-PLAY.cx)*f;PLAY.cz+=(D.z-PLAY.cz)*f}const e0=PLAY.k,cx=e0?D.x+(PLAY.cx-D.x)*Math.min(1,e0*3):D.x,cz=e0?D.z+(PLAY.cz-D.z)*Math.min(1,e0*3):D.z,RM=4.4+3.4*e0
- let R=RM;for(let r=.7;r<=RM+.3;r+=.25)if(W.solid1(cx-s*r,cz+q*r)){R=Math.max(1.3,r-.6);break}
+ const e1=podEl(D.x,D.z);D.ey=(D.ey||0)+(e1-(D.ey||0))*Math.min(1,dts*16);D.ec=(D.ec||0)+(e1-(D.ec||0))*Math.min(1,dts*5);const sol=(x,z)=>D.ec>.12&&Math.hypot(x,z)<9.5?z>3.6&&z<5.4&&Math.abs(x)<5.7:W.solid1(x,z)
+ let R=RM;for(let r=.7;r<=RM+.3;r+=.25)if(sol(cx-s*r,cz+q*r)){R=Math.max(1.3,r-.6);break}
  /* 구경할 때는 나무 기둥에도 가리지 않게 앞으로 당김 */if(e0>.3){const B=(x,z)=>{const j=(Math.floor(z)-W.GZ)*W.GW+Math.floor(x)-W.GX;return W.blk[j]};for(let r=1.5;r<=R+.9;r+=.3)if(B(cx-s*r,cz+q*r)||B(cx-s*r+q*.6,cz+q*r+s*.6)||B(cx-s*r-q*.6,cz+q*r-s*.6)){R=Math.max(3,r-1);break}if(D.R!=null&&R<D.R)R=D.R+(R-D.R)*Math.min(1,dts*6)}
- D.R=D.R==null||R<D.R?R:D.R+(R-D.R)*Math.min(1,dts*3);X=cx-s*D.R;Z=cz+q*D.R;CY=1.75+Math.max(0,4.4-D.R)*.22+.95*e0*cl((D.R-3.2)/3.6,0,1)
+ D.R=D.R==null||R<D.R?R:D.R+(R-D.R)*Math.min(1,dts*3);X=cx-s*D.R;Z=cz+q*D.R;CY=1.75+D.ec+Math.max(0,4.4-D.R)*.22+.95*e0*cl((D.R-3.2)/3.6,0,1)
  if(PLAY.on){playPose(T,dts);return}
  if(go){const sp=mv/dts;D.ph+=mv*3.4*(v>0?-1:1);D.still=T;const am=Math.min(1,sp/3);for(let k=0;k<4;k++){const f=(k==1||k==2)?D.ph:D.ph+Math.PI;legLoc[k][0]=0;legLoc[k][1]=Math.max(0,Math.cos(f))*.15*am;legLoc[k][2]=Math.sin(f)*.2*am}
   dogY=Math.abs(Math.sin(D.ph))*.04;headYaw=headRoll=headPitch=0;headLoc[0]=headLoc[1]=headLoc[2]=0;tailLoc[0]=Math.sin(T*14)*.14;D.want=CHASE.on?CHASE.yaw:LP.on?LP.yaw:Math.atan2(s,-q)}
  else{idle(T);D.want=LP.on?LP.yaw:Math.atan2(s,-q)+(tn||v?0:.8*D.look)}
  const lk=!LP.on&&!go&&!tn&&!v&&T-D.still>.25?1:0;D.look=(D.look||0)+(lk-(D.look||0))*Math.min(1,dts*(lk?5:12));if(!go){headYaw=headYaw*.35+1.95*D.look;headRoll*=.6}
  let e=(D.want||0)-D.yaw;e=Math.atan2(Math.sin(e),Math.cos(e));D.yaw+=e*Math.min(1,dts*14);const hop=T-D.hop;if(hop<.6)dogY+=Math.abs(Math.sin(hop/.3*Math.PI))*.28
- if(T-(D.patT||-9)<.2){tailLoc[0]=Math.sin(T*22)*.17;headPitch=-.16+Math.sin(T*7)*.04;headYaw*=.4}if(LP.on)lampPose(T);dogX=D.x;dogZ=D.z;dogYaw=D.yaw}
+ if(T-(D.patT||-9)<.2){tailLoc[0]=Math.sin(T*22)*.17;headPitch=-.16+Math.sin(T*7)*.04;headYaw*=.4}if(LP.on)lampPose(T);dogY+=D.ey;dogX=D.x;dogZ=D.z;dogYaw=D.yaw}
 function walkFrame(t,dts){if(FW.on){fwStep(t/1000,Math.min(.05,Math.max(.001,dts)));if(!FW.on)return}else if(MG.on)mgStep(t/1000,Math.min(.05,Math.max(.001,dts)));else walkStep(t,Math.max(.001,dts));if(Math.hypot(WK.D.x-PAREA.x,WK.D.z-PAREA.z)<190||PALS.dogs.some(d=>d.fr||d.m=='home'))palsStep(t/1000,Math.max(.001,dts));lifeStep(t/1000,Math.max(.001,dts));ballStep(t/1000,Math.max(.001,dts));thStep(t/1000,Math.min(.05,Math.max(.001,dts)));funStep(t/1000,Math.max(.001,dts));catsStep(t/1000,Math.max(.001,dts));mapMark();walkDraw(t);placeBubble();chatDraw()}
 function walkTap(px,py){if(MG.on)return;if(FW.on){WK.D.hop=performance.now()/1000;return}const me=project(dogX,dogY+.6,dogZ),md=me?Math.hypot(me[0]-px,me[1]-py)/me[3]:9;let pd=null,pb=1.15;for(const d of PALS.dogs){if(d.me||Math.hypot(d.x-X,d.z-Z)>32)continue;const k=project(d.x,.45,d.z);if(!k)continue;const r=Math.max(0,Math.hypot(k[0]-px,k[1]-py)-14)/k[3];if(r<pb){pb=r;pd=d}}if(pd&&pb<md)return friendTap(pd);const k=project(dogX,dogY+.6,dogZ);if(k&&Math.hypot(k[0]-px,k[1]-py)<1.1*k[3]){WK.D.hop=performance.now()/1000;woof();say('멍멍! 💕',1600)}}
 function enterWalk(){if(!g)return toast('이 폰에서는 산책 공간을 쓸 수 없어요');if(WALK.on||KART.on||GUN.on||MOB.on||XRUN.on||ROOM.on||BUILD.on||anySheet()||!gDone||fetchS||kissS)return
