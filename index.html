@@ -1956,8 +1956,8 @@ for(const [x,z,w,d,c] of [[-275,20,5,11,'8fb3dc'],[-268,35,16,3.5,'f3f3ef'],[-27
   for(let i=-11;i<11;i++)for(let j=-3;j<5;j++){const x=i+.5,z=j+.5;if(x*e>0&&Math.hypot(x,z)<9.1&&podIn(x,z,.25)&&!blk[at(i,j)])blk[at(i,j)]=2}}
  /* 깃대와 보라색 깃발 */
  prism(NG(-10,3.2,.1,8),0,10,'c9ccca');for(let i=0;i<5;i++)box3(-10.35-i*.42,8-i*.16,3.2+Math.sin(i*1.1)*.18,.43,1.75,.07,i%2?'5b3f94':'6a4ba6');blk[at(-10,3.2)]=2
- /* 바다 쪽 난간 */
- const E=[[-40.4,-13],[-15,13.3],[-7,18.3],[7.6,18.3],[15.6,13.3],[39.6,-13]];for(let e=0;e+1<E.length;e++){const [x0,z0]=E[e],[x1,z1]=E[e+1],l=Math.hypot(x1-x0,z1-z0),yaw=Math.atan2(x1-x0,z1-z0),n=Math.round(l/2.2)
+ /* 바다 쪽 난간: 서쪽 계류장 입구(x -41~-38)는 비워 둠 */
+ const E=[[-37.1,-9.6],[-15,13.3],[-7,18.3],[7.6,18.3],[15.6,13.3],[39.6,-13]];for(let e=0;e+1<E.length;e++){const [x0,z0]=E[e],[x1,z1]=E[e+1],l=Math.hypot(x1-x0,z1-z0),yaw=Math.atan2(x1-x0,z1-z0),n=Math.round(l/2.2)
   for(let i=0;i<=n;i++)box3(x0+(x1-x0)*i/n,0,z0+(z1-z0)*i/n,.09,1.1,.09,'aeb3b5');for(const y of [.35,.7,1.05])ob((x0+x1)/2,(z0+z1)/2,yaw)(0,y,0,.06,.06,l,'c3c7c8')}}
 /* 돛 모양 돌 조형물 (둥근 화단 가운데). 바다 쪽으로 기운 뾰족한 끝에서 등줄기가 내려와 양옆으로 말려 나감 */
 {const sd0=sd,mx=171,mz=-65,Y=.35,L3=[.42,.78,.46],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
