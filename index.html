@@ -3000,7 +3000,7 @@ function kitCry(k){try{const a=ac||window.__ac;if(!a)return;if(a.state!=='runnin
  else{const L=.5+Math.random()*.2,p=.94+Math.random()*.2,o=a.createOscillator(),f=a.createBiquadFilter(),f2=a.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(560*p,t);o.frequency.linearRampToValueAtTime(980*p,t+L*.3);o.frequency.exponentialRampToValueAtTime(520*p,t+L);f.type='bandpass';f.Q.value=2.2;f.frequency.setValueAtTime(900,t);f.frequency.linearRampToValueAtTime(2300,t+L*.35);f.frequency.linearRampToValueAtTime(1000,t+L);f2.type='lowpass';f2.frequency.value=4200;out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(.5*V,t+.05);out.gain.setValueAtTime(.45*V,t+L*.55);out.gain.exponentialRampToValueAtTime(.001,t+L);o.connect(f).connect(f2).connect(out);o.start(t);o.stop(t+L+.02)}}catch(e){}}
 function kitSay(t,ms){let e=CSH.el;if(!e){e=CSH.el=document.createElement('div');e.style.cssText='position:fixed;left:0;top:0;transform:translate(-50%,-100%);background:#fff7e8;color:#4a3427;border:2px solid #f0a95a;border-radius:16px;padding:6px 12px;font-weight:800;font-size:14px;white-space:nowrap;z-index:3;pointer-events:none;box-shadow:0 3px 10px #0002';document.body.append(e)}e.textContent=t;e.hidden=false;CSH.et=performance.now()+ms}
 function kitHide(){if(CSH.el)CSH.el.hidden=true}
-function kitReset(){const b=RSPOT.bed;Object.assign(CSH,{x:b[0],z:b[1],y:.085,yaw:.7,st:'sleep',t:0,to:null,hop:-9,cd:0,calm:0,hy:0,sz:performance.now()/1000+3,chase:0});kitHide()}
+function kitReset(){kitPick();const b=RSPOT.bed;Object.assign(CSH,{x:b[0],z:b[1],y:.085,yaw:.7,st:'sleep',t:0,to:null,hop:-9,cd:0,calm:0,hy:0,sz:performance.now()/1000+3,chase:0});kitHide()}
 const kitFree=(x,z)=>rFree(x,z,.16)&&!(Math.abs(x)<1.3&&z<-3.0);
 const kitClear=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.ceil(l*7);for(let i=1;i<=n;i++)if(!kitFree(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n))return false;return true};
 /* 방석 높이 */
@@ -3017,17 +3017,29 @@ function kitStep(T,dt){const K=CSH,D=ROOM.D,b=RSPOT.bed,ak=ROOM.act&&ROOM.act.k;
  else if(T>K.sz){K.sz=T+9+Math.random()*4;if(dp<5.5)kitSay('💤',2400)}
  K.y=kitY(K.x,K.z);const h=T-K.hop;if(h<.38)K.y+=Math.sin(h/.38*Math.PI)*.42;
  const e=K.el;if(e&&!e.hidden){if(performance.now()>K.et)e.hidden=true;else{const q=project(K.x,K.y+(slp?.42:.74),K.z),w=innerWidth;if(!q||q[0]<-20||q[0]>w+20)e.style.left='-999px';else{const m=e.offsetWidth/2+6;e.style.left=Math.max(m,Math.min(w-m,q[0]))+'px';e.style.top=Math.max(110,q[1])+'px'}}}}
-/* 모양: 또리처럼 각진 네모 블록. 앞이 +z. 치즈 무늬 */
-{const O='f0b066',O2='cc7f36',CR='fff3df',PK='ee9aa0',DK='231b18',b=(x,y,z,w,h,d,c)=>{MT=18;box(x,y,z,w,h,d,c)},
- head=(x,y,z,shut)=>{b(x,y-.075,z+.04,.27,.225,.22,O);b(x,y-.075,z+.165,.135,.09,.04,CR);b(x,y-.012,z+.176,.045,.03,.03,PK);for(const s of [-1,1]){b(x+s*.0925,y+.15,z+.03,.075,.045,.06,O);b(x+s*.0925,y+.195,z+.03,.04,.04,.05,O);b(x+s*.0925,y+.155,z+.062,.04,.04,.008,PK);b(x+s*.045,y+.146,z+.04,.03,.01,.16,O2);b(x+s*.045,y+.105,z+.151,.03,.045,.008,O2);b(x+s*.1355,y+.02,z+.03,.008,.03,.12,O2);b(x+s*.1355,y-.03,z+.03,.008,.03,.08,O2);if(shut)b(x+s*.078,y+.028,z+.152,.066,.016,.01,DK);else{b(x+s*.078,y+.008,z+.151,.066,.075,.012,DK);b(x+s*.078-.014,y+.050,z+.157,.026,.026,.006,'ffffff')}}};
+/* 고양이 종류. o 털 s 줄무늬 c 배·주둥이 w 발 r 귀 l 다리 t 꼬리 t2 꼬리 끝 m 얼굴 가운데 e 눈 h 얼룩 두 색 */
+const CKIND=[{n:'치즈',o:'f0b066',s:'cc7f36',c:'fff3df'},{n:'고등어',o:'a9a59b',s:'5c5850',c:'f4f1ea',e:'b9d36a'},{n:'삼색이',o:'fbf6ec',c:'ffffff',h:['e8963f','3b332f'],r:'e8963f',t:'3b332f',t2:'e8963f'},{n:'턱시도',o:'34323a',c:'ffffff',w:'ffffff',e:'e9cf52'},{n:'젖소',o:'fbfaf6',c:'ffffff',h:['34323a','34323a'],r:'34323a',t:'34323a'},{n:'러시안블루',o:'8593a6',c:'97a4b5',e:'86d98c'},{n:'샴',o:'f1e2cb',c:'6a4d3d',r:'5b4134',l:'6a4d3d',w:'5b4134',t:'5b4134',m:'6a4d3d',b:'f7ecda',e:'62b4ee'},{n:'까망이',o:'2f2d33',c:'3c3a41',e:'f2d34e'},{n:'하양이',o:'fdfbf6',c:'ffffff',e:'7cc4ef'}];
+let CK=CKIND[0];
+/* 모양: 또리처럼 각진 네모 블록. 앞이 +z */
+{const DK='1d1718',b=(x,y,z,w,h,d,c)=>{MT=18;box(x,y,z,w,h,d,c)},P=()=>{const k=CK;return {O:k.o,S:k.s,C:k.c,W:k.w||k.c,R:k.r||k.o,L:k.l||k.o,T:k.t||k.o,T2:k.t2||k.s||k.t||k.o,B:k.b||k.c,H:k.h,E:k.e,M:k.m,N:'ee9aa0'}},
+ head=(x,y,z,shut)=>{const p=P();b(x,y-.075,z+.04,.27,.225,.22,p.O);if(p.M)b(x,y-.06,z+.151,.20,.17,.006,p.M);
+  if(p.H){b(x+.069,y+.02,z+.045,.140,.136,.224,p.H[0]);b(x-.080,y+.05,z+.0,.118,.106,.15,p.H[1])}
+  b(x,y-.075,z+.165,.135,.09,.04,p.C);b(x,y-.012,z+.176,.045,.03,.03,p.N);
+  for(const s of [-1,1]){const er=p.H&&s<0?p.H[1]:p.R;b(x+s*.0925,y+.15,z+.03,.075,.045,.06,er);b(x+s*.0925,y+.195,z+.03,.04,.04,.05,er);b(x+s*.0925,y+.155,z+.062,.04,.04,.008,p.N);
+   if(p.S){b(x+s*.045,y+.146,z+.04,.03,.01,.16,p.S);b(x+s*.045,y+.105,z+.151,.03,.045,.008,p.S);b(x+s*.1355,y+.02,z+.03,.008,.03,.12,p.S);b(x+s*.1355,y-.03,z+.03,.008,.03,.08,p.S)}
+   if(shut)b(x+s*.078,y+.028,z+.156,.066,.016,.01,p.O<'5'?'8a8790':DK);else if(p.E){b(x+s*.078,y+.006,z+.153,.070,.078,.012,p.E);b(x+s*.078,y+.010,z+.158,.032,.070,.008,DK);b(x+s*.078-.020,y+.054,z+.161,.022,.022,.006,'ffffff')}
+   else{b(x+s*.078,y+.008,z+.153,.066,.075,.012,DK);b(x+s*.078-.014,y+.050,z+.159,.026,.026,.006,'ffffff')}}};
 HD.kit={
- lie:()=>{b(-.05,.03,-.03,.46,.21,.32,O);b(-.18,.03,.0,.26,.18,.36,O);for(let i=0;i<4;i++){const x=-.22+i*.10;b(x,.236,-.03,.035,.010,.322,O2);b(x,.13,-.192,.035,.11,.010,O2)}b(-.05,.03,.17,.44,.075,.075,O);b(-.29,.03,.05,.075,.075,.28,O);b(.13,.03,.17,.09,.076,.076,O2);b(.19,.03,.13,.075,.05,.18,CR);b(.29,.03,.11,.075,.05,.18,CR);head(.21,.145,.06,1)},
- body:()=>{b(0,.165,-.01,.21,.20,.48,O);b(0,.158,.0,.15,.012,.42,CR);b(0,.175,.232,.13,.14,.012,CR);for(let i=0;i<5;i++){const z=-.19+i*.09;b(0,.362,z,.218,.010,.035,O2);for(const s of [-1,1])b(s*.106,.255,z,.008,.112,.035,O2)}},
- sit:()=>{b(0,0,-.07,.27,.20,.29,O);b(0,.10,.0,.22,.28,.20,O);b(0,.10,.103,.13,.24,.012,CR);for(const s of [-1,1]){b(s*.062,0,.11,.075,.22,.075,O);b(s*.062,0,.115,.079,.045,.079,CR);b(s*.115,0,.04,.08,.06,.18,O);for(let i=0;i<3;i++)b(s*.111,.14+i*.075,-.02,.008,.032,.10,O2)}for(let i=0;i<4;i++)b(0,.10+i*.075,i?-.102:-.217,.20,.032,.010,O2);b(.09,0,-.235,.20,.065,.065,O);b(.19,0,-.09,.065,.065,.30,O);b(.19,0,.10,.066,.066,.09,O2)},
+ lie:()=>{const p=P();b(-.05,.03,-.03,.46,.21,.32,p.O);b(-.18,.03,.0,.26,.18,.36,p.O);if(p.S)for(let i=0;i<4;i++){const x=-.22+i*.10;b(x,.236,-.03,.035,.010,.322,p.S);b(x,.13,-.192,.035,.11,.010,p.S)}if(p.H){b(-.20,.10,-.06,.17,.146,.268,p.H[0]);b(.02,.12,-.08,.15,.127,.228,p.H[1])}
+  b(-.05,.03,.17,.44,.075,.075,p.T);b(-.29,.03,.05,.075,.075,.28,p.T);b(.13,.03,.17,.09,.076,.076,p.T2);b(.19,.03,.13,.075,.05,.18,p.W);b(.29,.03,.11,.075,.05,.18,p.W);head(.21,.145,.06,1)},
+ body:()=>{const p=P();b(0,.165,-.01,.21,.20,.48,p.O);b(0,.158,.0,.15,.012,.42,p.B);b(0,.175,.232,.13,.14,.012,p.B);if(p.S)for(let i=0;i<5;i++){const z=-.19+i*.09;b(0,.362,z,.218,.010,.035,p.S);for(const s of [-1,1])b(s*.106,.255,z,.008,.112,.035,p.S)}if(p.H){b(.045,.235,.08,.128,.136,.17,p.H[0]);b(-.040,.215,-.13,.138,.156,.19,p.H[1])}},
+ sit:()=>{const p=P();b(0,0,-.07,.27,.20,.29,p.O);b(0,.10,.0,.22,.28,.20,p.O);b(0,.10,.103,.13,.24,.012,p.B);for(const s of [-1,1]){b(s*.062,0,.11,.075,.22,.075,p.L);b(s*.062,0,.115,.079,.045,.079,p.W);b(s*.115,0,.04,.08,.06,.18,p.L);if(p.S)for(let i=0;i<3;i++)b(s*.111,.14+i*.075,-.02,.008,.032,.10,p.S)}if(p.S)for(let i=0;i<4;i++)b(0,.10+i*.075,i?-.102:-.217,.20,.032,.010,p.S);if(p.H){b(.07,.20,-.02,.088,.186,.168,p.H[0]);b(-.075,.03,-.12,.128,.176,.198,p.H[1])}b(.09,0,-.235,.20,.065,.065,p.T);b(.19,0,-.09,.065,.065,.30,p.T);b(.19,0,.10,.066,.066,.09,p.T2)},
  head:()=>head(0,0,0,0),
- leg:()=>{b(0,.01,0,.075,.19,.080,O);b(0,0,.004,.079,.05,.088,CR)},
- tail:()=>{b(0,-.01,-.05,.06,.06,.12,O);b(0,.0,-.10,.06,.20,.06,O);b(0,.20,-.10,.061,.10,.061,O2)},
- puff:()=>{b(0,-.01,-.04,.07,.07,.10,O);b(0,.0,-.10,.13,.13,.13,O);b(0,.13,-.10,.17,.12,.17,O2);b(0,.25,-.10,.17,.12,.17,O);b(0,.37,-.10,.13,.10,.13,O2)}}}
+ leg:()=>{const p=P();b(0,.01,0,.075,.19,.080,p.L);b(0,0,.004,.079,.05,.088,p.W)},
+ tail:()=>{const p=P();b(0,-.01,-.05,.06,.06,.12,p.T);b(0,.0,-.10,.06,.20,.06,p.T);b(0,.20,-.10,.061,.10,.061,p.T2)},
+ puff:()=>{const p=P();b(0,-.01,-.04,.07,.07,.10,p.T);b(0,.0,-.10,.13,.13,.13,p.T);b(0,.13,-.10,.17,.12,.17,p.T2);b(0,.25,-.10,.17,.12,.17,p.T);b(0,.37,-.10,.13,.10,.13,p.T2)}}}
+/* 집에 들어올 때마다 다른 고양이. 바로 전과 같은 종류는 안 나옴 */
+function kitPick(){const l=LS.get('catK',-1);let i;do i=Math.random()*CKIND.length|0;while(i==l);LS.set('catK',i);CK=CKIND[i];if(HD.km){for(const n in HD.km)g.deleteBuffer(HD.km[n].b);HD.km=null}}
 /* 그리기: f(조각, x, y, z, 방향, 크기, 높이 배율) */
 function kitDraw(f){const K=CSH,T=performance.now()/1000,s=Math.sin(K.yaw),c=Math.cos(K.yaw),S=1.12,at=(n,x,y,z,yw=0,sy)=>f(n,K.x+(x*c+z*s)*S,K.y+y*S,K.z+(-x*s+z*c)*S,K.yaw+yw,S,sy);
  if(K.st=='sleep')return at('lie',0,0,0,0,S*(1+.035*Math.sin(T*1.9)));
