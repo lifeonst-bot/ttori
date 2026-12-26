@@ -8823,7 +8823,7 @@ function back(){if(!$('kgK').hidden){$('kgK').hidden=true;pushLayer('kinder');re
  $('kgP').onclick=()=>{if(G.tp)G.tp.tap()};$('kgSt').onclick=()=>{}
  $('kgSg').onclick=()=>{if(G.ph!='menu')return;tone(784,1047,.2,.3);stopAll();day(G.sel)};$('kgRe').onclick=()=>{if(G.ph!='menu'||!S.cp)return;tone(784,1047,.2,.3);stopAll();const cp={...S.cp};G.sel=cp.k;$('mapFade').style.opacity=1;setTimeout(()=>{if(G.on)day(cp.k,cp)},200)};$('kgBk').onclick=()=>{kSnd('item');book()};$('kgEx').onclick=()=>goBack()
  $('kgQ').onclick=e=>{e.stopPropagation();if(!(G.xt>performance.now())){G.xt=performance.now()+2500;toast('한 번 더 누르면 쉬어요. 다음에 여기서부터 이어 할 수 있어요',1800);return}G.xt=0;menu()}
- $('kgBtn').onclick=e=>{e.stopPropagation();enter()};document.body.classList.add('kgs');if(!LS.get('kgTried',0))$('kgBtn').classList.add('fresh')}
+ $('kgBtn').onclick=e=>{e.stopPropagation();enter()};if(new URLSearchParams(location.search).get('kg'))document.body.classList.add('kgs');if(!LS.get('kgTried',0))$('kgBtn').classList.add('fresh')}
 return {get pal(){return M.palN||['초코','콩이','보리','땅콩이']},bell,worry,party,letter,wall,shareM,snap,toYard,throwBall,get on(){return G.on},G,S,M,enter,exit,frame,back,menu,day,book,step,draw,cam,scr,shot,scene,build,LES}})()
 /* ==== 공원 놀이: 요트장 놀이터에서 냄새 우편함 읽기, 보물 냄새 따라가기 ==== */
 const PARKQ=(()=>{const Q={on:false,L:[],t:null,go:0,h:0,dn:0},H=Math.hypot
