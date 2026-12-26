@@ -834,7 +834,7 @@ if(typeof SOC!='undefined'&&SOC.on){PS.frame(t,dt/3.6);return requestAnimationFr
 if(typeof TAG!='undefined'&&TAG.on){TG.frame(t,dt/3.6);return requestAnimationFrame(draw)}
 if(typeof MOB!='undefined'&&MOB.on){mobFrame(t,dt/3.6);return requestAnimationFrame(draw)}
 if(gDone&&typeof ROOM!='undefined'&&ROOM.on){roomFrame(t,dt/3.6);return requestAnimationFrame(draw)}
-if(sceneOn){cloudX=(t/1000*.91)%80;dirty=true;if(ANIMALS.length)stepAnimals(t/1000);
+if(sceneOn){cloudX=(t/1000*1.82)%80;dirty=true;if(ANIMALS.length)stepAnimals(t/1000);
 {/* 노랑나비: 꽃에 앉아 있다가 또리가 걸어오면 하늘로 날아감 */
 const T=t/1000
 if(bfly.t0==null&&dogZ>4.3)bfly.t0=T
@@ -8824,7 +8824,7 @@ vec3 o=fog(c*lit(w,N,1.,sh),ds);vec3 t1=tone(o);gl_FragColor=vec4(t1,al);}`;
 const HDSKY=`uniform vec3 fw,rt,uq;varying vec2 v;float fb(vec2 p){vec4 a=tx(p),b=tx(p*3.1+.37);return a.r*.7+b.r*.2+tx(p*9.3+.11).r*.1;}
 void main(){vec2 n=v*2.-1.;vec3 d=normalize(fw+rt*n.x+uq*n.y);vec3 c=sky(d);float s=max(dot(d,sunD),0.);
 if(night<.5)c+=sunC*(smoothstep(.9994,.9997,s)*9.+pow(s,900.)*1.2)*(1.-cov);else{float ms=smoothstep(.9988,.9991,s);c+=vec3(1.5,1.55,1.5)*ms*(.8+.3*tx(d.xy*9.).r)*(1.-cov)+vec3(.3,.36,.5)*pow(s,300.)*.4;vec2 su=d.xz/(d.y+.35)*46.,sq=floor(su);float r=fract(sin(dot(sq,vec2(12.9898,78.233)))*43758.5453);vec2 so=fract(su)-.5-(vec2(fract(r*77.),fract(r*191.))-.5)*.6;c+=vec3(.9,.95,1.)*1.7*step(.93,r)*smoothstep(.10*fract(r*37.)+.05,.0,length(so))*(.35+.65*fract(r*913.))*(.7+.3*sin(T*2.+r*900.))*smoothstep(.04,.35,d.y)*(1.-cov);float mw=tx(d.xz*.4+.1).r*smoothstep(.45,.0,abs(dot(d,normalize(vec3(.6,.35,.7)))));c+=vec3(.022,.026,.05)*mw*(1.-cov);}
-if(d.y>.0){vec2 p=d.xz/(d.y+.16)*.125+vec2(T*.00117,T*.00052);float cl=mix(.56,.28,cov),a=fb(p),b=fb(p+sunD.xz*.014),e=fb(p+sunD.xz*.035);float k=smoothstep(cl,cl+.13,a),l=clamp(.72+(a-b)*2.4+(a-e)*1.5-max(a-cl-.12,0.)*1.1,0.,1.);vec3 lt=sunC*.42+amb*.62+vec3(.03),dk=amb*.62+hor*.22;vec3 cc=mix(dk,lt,l);cc=mix(cc,vec3(dot(cc,vec3(.33))),cov*.6);cc*=1.-.62*night;cc+=sunC*pow(s,8.)*.5*(1.-k*.7);c=mix(c,cc,k*smoothstep(.015,.2,d.y)*.96);float ci=smoothstep(.5,.9,tx(d.xz/(d.y+.3)*vec2(.05,.16)+T*.0001).r);c=mix(c,lt,ci*.16*smoothstep(.1,.4,d.y)*(1.-cov));}
+if(d.y>.0){vec2 p=d.xz/(d.y+.16)*.125+vec2(T*.00234,T*.00104);float cl=mix(.56,.28,cov),a=fb(p),b=fb(p+sunD.xz*.014),e=fb(p+sunD.xz*.035);float k=smoothstep(cl,cl+.13,a),l=clamp(.72+(a-b)*2.4+(a-e)*1.5-max(a-cl-.12,0.)*1.1,0.,1.);vec3 lt=sunC*.42+amb*.62+vec3(.03),dk=amb*.62+hor*.22;vec3 cc=mix(dk,lt,l);cc=mix(cc,vec3(dot(cc,vec3(.33))),cov*.6);cc*=1.-.62*night;cc+=sunC*pow(s,8.)*.5*(1.-k*.7);c=mix(c,cc,k*smoothstep(.015,.2,d.y)*.96);float ci=smoothstep(.5,.9,tx(d.xz/(d.y+.3)*vec2(.05,.16)+T*.0001).r);c=mix(c,lt,ci*.16*smoothstep(.1,.4,d.y)*(1.-cov));}
 float an=length(d.xz);vec2 h=d.xz/max(an,.001);float e1=d.y/max(an,.001),h1=.052+.085*(tx(h*.21).r-.35)+.012*tx(h*1.9).r,h2=.03+.05*(tx(h*.33+.5).r-.3)+.016*tx(h*3.7).r;vec3 far1=mix(vec3(.05,.09,.05)*(sunC*.4+amb),hor,.74),far2=mix(vec3(.045,.085,.025)*(sunC*.45+amb)*(.7+.6*tx(h*6.+d.y*9.).r),hor,.42);c=mix(c,far1,smoothstep(.0022,-.0022,e1-h1));c=mix(c,far2,smoothstep(.0018,-.0018,e1-h2));gl_FragColor=vec4(tone(c),1.);}`;
 function hdInit(){try{
  if(!g.getExtension('OES_standard_derivatives'))throw Error('ext');HD.ia=g.getExtension('ANGLE_instanced_arrays');if(!HD.ia||g.getShaderPrecisionFormat(g.FRAGMENT_SHADER,g.HIGH_FLOAT).precision<23)throw Error('ext');
