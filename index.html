@@ -8066,7 +8066,7 @@ function exit(){if(!TAG.on)return;TAG.on=false;G.ph='';in0();clearTimeout(G.mt);
 return {G,S,M,enter,exit,frame,step,begin,menu,free,DOOR,TR,PR0,ice,skill,act,useItem,over,result,lv}})()
 /* ==== 불꽃놀이: 본관 앞에서 바다 건너 광안대로 위 불꽃을 5분 동안 구경 ==== */
 const FW={on:false,t:0,len:300,ev:[],i:0,ok:0,bad:0,L:[0,0,0],au:null,vo:[],dog:{},W:232,cn:150,ch:0}
-const FC={r:[1,.13,.09],o:[1,.42,.08],y:[1,.8,.2],g:[.2,1,.3],m:[.25,1,.75],c:[.15,.8,1],b:[.2,.42,1],v:[.6,.25,1],p:[1,.3,.62],w:[1,.95,.85],a:[1,.6,.2],s:[.75,.86,1],l:[.75,.6,1],k:[1,.62,.68]}
+const FC={r:[1,.13,.09],o:[1,.42,.08],y:[1,.8,.2],g:[.2,1,.3],m:[.25,1,.75],c:[.15,.8,1],b:[.2,.42,1],v:[.6,.25,1],p:[1,.3,.62],w:[1,.95,.85],a:[1,.6,.2],s:[.75,.86,1],l:[.75,.6,1],k:[1,.62,.68],h:[1,.07,.05]}
 const FWB=[[-640,300],[-460,362],[-242,389],[-112,413],[29,461],[151,545],[260,670],[360,860]]
 function fwZ(x){for(let i=0;i+1<FWB.length;i++){const [a,b]=FWB[i],[e,f]=FWB[i+1];if(x<=e)return b+(f-b)*Math.max(0,(x-a)/(e-a))}return 860}
 /* ---- 모양 틀 ---- */
@@ -8212,7 +8212,7 @@ Object.assign(FWK,{
  rose:(R,a,b)=>[{T:'rose',R:R*.8,K:2.3,G:5,pt:1,ps:11,L:4.8,c:a||'r',c2:b||'p',tc:.6,fo:.75,rl:'s'},{T:'leafs',R:R*.8,K:2.3,G:5,pt:1,ps:10,L:4.6,c:'g',fo:.75,rl:'s'}],
  snow:(R,a,b)=>[{T:'snow',R,K:2.2,G:5,pt:1,ps:11,L:4.8,c:a||'s',c2:b||'c',tc:.6,fo:.74,rl:'s',tip:1.5}],
  tree:(R)=>[{T:'xtree',R,K:2.4,G:3.6,pt:1,ps:12,L:6,c:'g',fo:.78,rl:'s'},{T:'xtrunk',R,K:2.4,G:3.6,pt:1,ps:12,L:6,c:'o',fo:.78,rl:'s'},{T:'xorn',R,K:2.4,G:3.6,pt:1,ps:12,L:6,hu:.3,st:.35,c:'r',fo:.78,rl:'s'},{T:'xtop',R,K:2.4,G:3.6,pt:1,ps:14,L:6,c:'y',st:.2,fo:.78,rl:'s'}]})
-FWK.ttori=R=>[{T:'tface',R,K:2.5,G:3.4,pt:1,ps:13,L:5,c:'w',c2:'w',fo:.78,rl:'s'}]
+FWK.ttori=R=>[{T:'tface',R,K:2.5,G:3.4,pt:1,ps:13,L:5,c:'w',c2:'w',fo:.78,rl:'s'},/* 빨간 모자 */{T:'that',R,K:2.5,G:3.4,pt:1,ps:13,L:5,c:'h',c2:'h',fo:.78,rl:'s'}]
 for(const k of ['heart','star','smile','paw','bone','fly'])FWK[k]=(R,a,b)=>[{T:k,R,K:2.3,G:5,pt:1,ps:10.5,L:4.2,c:a,c2:b||a,tc:.62,fo:.72,rl:'s'}]
 /* ---- 특별 장면: 이름, 쏘는 법, 둘레를 비워 두는 시간 ---- */
 const FWR=['r','o','y','g','c','b','v','p'],FWX=[
