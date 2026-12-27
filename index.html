@@ -9459,26 +9459,25 @@ function winRun(t){const o=WIN.P[WIN.re?1:0],V=5,D2=1.7,t1=(o.L-D2)/V,t2=2*D2/V;
  if(!WIN.said&&t>.5){WIN.said=1;say(WIN.re?'한 바퀴 더! 야호~ ⛄':'눈이다, 눈! 신난다~ ❄️',2300)}
  return -1}
 /* 야옹이도 눈 마당에서 놂: 아이가 뛰면 앞에서 달아나고, 평소에는 껑충거리다 앉아 쉼 */
-WIN.KF=[.26,11.2];WIN.KS=[1.04,10.12];WIN.KB=[1.15,8.15];WIN.K0=[[2.35,5.7],[.55,6.3],[.2,4.4],[1.3,5.2]];WIN.kb=[[0,10,.85],[-1.64,9.45,.86],[-2.2,7.35,.75],[1.86,9.3,.25],[1.72,7.95,.42],[2.62,7.35,.6],[1.5,11,.4]];
+WIN.KF=[1.0,8.85];WIN.KB=[1.15,8.15];WIN.K0=[[2.35,5.7],[.55,6.3],[.2,4.4],[1.3,5.2]];WIN.kb=[[0,10,.85],[-1.64,9.45,.86],[-2.2,7.35,.75],[1.86,9.3,.25],[1.72,7.95,.42],[2.62,7.35,.6],[1.5,11,.4]];
 function winKitWay(x,z){const K=CSH,l=Math.hypot(x-K.x,z-K.z);if(l<1.1)return false;for(const [a,b,r] of WIN.kb){const t=Math.max(0,Math.min(1,((a-K.x)*(x-K.x)+(b-K.z)*(z-K.z))/(l*l)));if(Math.hypot(K.x+(x-K.x)*t-a,K.z+(z-K.z)*t-b)<r)return false}return true}
 function winKit(T){if(WIN.nw){WIN.nw=0;WIN.kr=2;kitPick();WIN.kt=0;WIN.nk=1}const K=CSH,dt=Math.max(0,Math.min(.05,T-(WIN.kt||T)));if(!WIN.kt||T-WIN.kt>.6||WIN.kr!==0){if(WIN.kr!==0){if(!WIN.nk)kitPick();WIN.nk=0;const p=gDone?WIN.KF:[-.9,4.3];Object.assign(K,{x:p[0],z:p[1],y:0,yaw:gDone?-.5:0,st:'sit',t:0,ph:0,hop:-9,to:null});WIN.kn=T+3;WIN.kr=0}}WIN.kt=T;K.t+=dt;
  const go=(x,z,sp)=>{const dx=x-K.x,dz=z-K.z,l=Math.hypot(dx,dz),s=Math.min(l,sp*dt);if(l>.01){K.x+=dx/l*s;K.z+=dz/l*s;K.yaw+=angd(Math.atan2(dx,dz)-K.yaw)*Math.min(1,dt*13)}const h0=Math.floor(K.ph/3.14159);K.ph+=s*4.6;if(Math.floor(K.ph/3.14159)!=h0){const c=Math.cos(K.yaw),q=Math.sin(K.yaw);for(const u of [-.08,.08])winPrint(K.x+c*u,K.z-q*u,.062);if(sp>2)winPuff(K.x,winH(K.x,K.z),K.z,3,q*.6,c*.6)}return l-s<.05};
  const o=WIN.P[WIN.re?1:0],run=!gDone&&WIN.cd!=null&&WIN.cd>=0;
- if(run&&WIN.cd<o.L-5.2){const a=winAt(o,WIN.cd+2.5),l=Math.hypot(a[0]-K.x,a[1]-K.z);K.st='run';K.to=null;WIN.kd=1;if(K.z>10.2)go(WIN.KS[0],WIN.KS[1],8);else go(a[0],a[1],Math.min(9,2+l*5));if(!WIN.ks&&WIN.cd>6){WIN.ks=1;kitSay('나 잡아 봐라냥~! 🐾',1900);kitCry(0)}}
- else if(WIN.kd){/* 술래잡기가 끝나면 앞쪽 빈자리로 */WIN.kd=0;WIN.ks=0;K.st='run';K.P=[WIN.KB,WIN.KS,WIN.KF].filter(v=>v[1]>K.z-.2);K.to=K.P[0]}
- else if(K.st=='run'&&K.to){if(go(K.to[0],K.to[1],K.sp||4.6)){K.P&&K.P.shift();if(K.P&&K.P.length)K.to=K.P[0];else{K.st='sit';K.to=null;K.t=0;K.sp=0;if(WIN.fl==2&&K.z>10.4){WIN.fl=0;kitSay(['다시 왔다냥~ 😽','헤헤, 또 놀자냥! 💕','심심해서 왔다냥 🐾'][Math.random()*3|0],1900);kitCry(0)}WIN.kn=T+(K.z<10.4?1.5:4+Math.random()*4)}}}
+ if(run&&WIN.cd<o.L-5.2){const a=winAt(o,WIN.cd+2.5),l=Math.hypot(a[0]-K.x,a[1]-K.z);K.st='run';K.to=null;WIN.kd=1;go(a[0],a[1],Math.min(9,2+l*5));if(!WIN.ks&&WIN.cd>6){WIN.ks=1;kitSay('나 잡아 봐라냥~! 🐾',1900);kitCry(0)}}
+ else if(WIN.kd){/* 술래잡기가 끝나면 아이 뒤쪽 자리로 */WIN.kd=0;WIN.ks=0;K.st='run';K.P=[WIN.KB].filter(v=>v[1]>K.z+.3).concat([WIN.KF]);K.to=K.P[0]}
+ else if(K.st=='run'&&K.to){if(go(K.to[0],K.to[1],K.sp||4.6)){K.P&&K.P.shift();if(K.P&&K.P.length)K.to=K.P[0];else{K.st='sit';K.to=null;K.t=0;K.sp=0;if(WIN.fl==2&&K.z>7.6){WIN.fl=0;kitSay(['다시 왔다냥~ 😽','헤헤, 또 놀자냥! 💕','심심해서 왔다냥 🐾'][Math.random()*3|0],1900);kitCry(0)}WIN.kn=T+(K.z<7.6?1.5:4+Math.random()*4)}}}
  else if(K.st=='run'){K.st='sit';K.t=0;WIN.kn=T+3}
  else{K.yaw+=angd(Math.atan2(X-K.x,Z-K.z)-K.yaw)*Math.min(1,dt*4);if(gDone&&T>WIN.kn){const r=Math.random();if(r<.38){/* 눈송이 잡기: 제자리에서 높이 뜀 */WIN.kn=T+1.1+Math.random()*3;K.hop=T;K.hh=.75;WIN.kl=1;if(Math.random()<.35)kitSay(['눈송이 잡았다냥! ❄️','폴짝! 🐾','차가워냥~! 🥶'][Math.random()*3|0],1700)}
-  else{const go2=(P,v)=>{K.P=P;K.to=P[0];K.st='run';K.t=0;K.sp=v},f=WIN.KF;if(WIN.fl)WIN.fl=2;if(K.z<10.4)go2([WIN.KB,WIN.KS,f].filter(v=>v[1]>K.z-.2),4.8);else if(r<.90)go2([[[-.5,11.3],[.62,10.98],[.1,11.45]][Math.random()*3|0],f],2);else go2([WIN.KS,WIN.KB,WIN.K0[Math.random()*WIN.K0.length|0]],4.8);if(r>.93)kitCry(0)}}
-  /* 뽀뽀하러 앞으로 올 때는 옆으로 비켜 줌 */if(kissS&&K.z>10.5&&K.x<.9){K.P=[[1.12,10.45]];K.to=K.P[0];K.st='run';K.t=0;K.sp=5}}
+  else{const go2=(P,v)=>{K.P=P;K.to=P[0];K.st='run';K.t=0;K.sp=v},f=WIN.KF;if(WIN.fl)WIN.fl=2;if(K.z<7.6)go2([WIN.KB,f],4.8);else if(r<.90)go2([[[.55,8.5],[1.2,9.1],[.75,8.2]][Math.random()*3|0],f],2);else go2([WIN.KB,WIN.K0[Math.random()*WIN.K0.length|0]],4.8);if(r>.93)kitCry(0)}}}
  K.y=winH(K.x,K.z)-.012;const h=T-K.hop;if(h<.52)K.y+=Math.sin(h/.52*Math.PI)*(K.hh||.42);else if(WIN.kl){WIN.kl=0;winPuff(K.x,winH(K.x,K.z),K.z,9,0,0);winPrint(K.x,K.z,.17)}
  const e=K.el;if(e&&!e.hidden){const q=project(K.x,K.y+.95,K.z);if(performance.now()>K.et||!sceneOn||hdMode0())e.hidden=true;else if(!q)e.style.left='-999px';else{const m=e.offsetWidth/2+6;e.style.left=Math.max(m,Math.min(innerWidth-m,q[0]))+'px';e.style.top=Math.max(110,q[1])+'px'}}}
 if(WINTER)document.addEventListener('visibilitychange',()=>{if(document.hidden)WIN.nw=1});
 if(WINTER)setInterval(()=>{if(ROOM.on||hdMode0())WIN.nw=1;const e=CSH.el;if(e&&!e.hidden&&(performance.now()>CSH.et||hdMode0()))e.hidden=true},300);
 const hdMode0=()=>typeof hdMode=='function'&&hdMode();
-/* 야옹이를 누르면 깜짝 놀라 마당 안쪽으로 달아났다가, 잠깐 살피고 다시 앞자리로 */
+/* 야옹이를 누르면 깜짝 놀라 마당 안쪽으로 달아났다가, 잠깐 살피고 다시 제자리로 */
 function winKitTap(){const T=performance.now()/1000,K=CSH,pk=a=>a[Math.random()*a.length|0];if(WIN.fl&&K.st=='run')return;kitCry(Math.random()<.35?1:0);K.hop=T;K.hh=.5;WIN.kl=1;kitSay(pk(['냐앙!? 깜짝이야! 🙀','도망가자냥~! 💨','나 잡아 봐라냥~! 🐾']),1700);if(!gDone)return;
- const L=WIN.K0.filter(p=>Math.hypot(p[0]-K.x,p[1]-K.z)>1.6),e=pk(L.length?L:WIN.K0);K.P=[WIN.KS,WIN.KB].filter(v=>v[1]<K.z-.3).concat([e]);K.to=K.P[0];K.st='run';K.t=0;K.sp=7;WIN.fl=1;winPuff(K.x,winH(K.x,K.z),K.z,10,0,0)}
+ const L=WIN.K0.filter(p=>Math.hypot(p[0]-K.x,p[1]-K.z)>1.6),e=pk(L.length?L:WIN.K0);K.P=[WIN.KB].filter(v=>v[1]<K.z-.3).concat([e]);K.to=K.P[0];K.st='run';K.t=0;K.sp=7;WIN.fl=1;winPuff(K.x,winH(K.x,K.z),K.z,10,0,0)}
 /* 눈사람을 누르면 또 한 바퀴 */
 function winAgain(){if(!gDone||fetchS||kissS)return;WIN.re=1;gDone=false;gStart=null;bubble.getAnimations().forEach(a=>a.cancel());bubble.hidden=true}
 if(WINTER)for(const id of ['ballBtn','kissBtn'])$(id).addEventListener('click',e=>{if(!gDone){e.stopImmediatePropagation();e.preventDefault()}},true);
