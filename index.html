@@ -513,10 +513,13 @@ textarea{height:90px;resize:none}
 #kpA{position:absolute;left:50%;top:39%;transform:translateX(-50%);border:0;border-radius:999px;background:#ffd23f;color:#4a2f1c;font-size:20px!important;font-weight:900!important;padding:15px 26px;box-shadow:0 5px 0 #b98508,0 10px 24px #0006;touch-action:none;overflow:hidden;-webkit-user-select:none;user-select:none}#kpA i{position:absolute;left:0;top:0;bottom:0;width:0;background:#ff9d3f;z-index:-1}#kpA{isolation:isolate}
 #kpC{position:absolute;inset:0;background:#1a120a80;display:grid;place-items:center;padding:16px;pointer-events:auto}#kpC .note{color:#4a2f1c}#kpC .kb{display:block;width:100%;margin-top:10px;border:0;border-radius:999px;background:#ffd23f;color:#4a2f1c;padding:13px;font-size:17px;font-weight:800}#kpC .kb.g{background:#f1e6d5}
 #kpUI.up{z-index:12}#kpA{white-space:nowrap}body.walking:not(.atLawn) #kpT{top:calc(164px + env(safe-area-inset-top))}
+/* 홈 오른쪽 위: 한 번 누르면 겨울과 초록 마당을 바꿈 */
+#yardBtn{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(16px + env(safe-area-inset-right));z-index:4;width:58px;height:58px;border-radius:50%;border:3px solid #ffbf80;background:#fffffff0;box-shadow:0 4px 14px #3b5b7a38;padding:0;display:flex;align-items:center;justify-content:center;font-size:27px;line-height:1}#yardBtn small{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:2px 8px 3px;border-radius:10px;background:#3f5a78;color:#fff;font-size:11px;font-weight:800;white-space:nowrap;text-shadow:none}#yardBtn:active{transform:scale(.93)}
+body.building #yardBtn,body.gunning #yardBtn,body.ink #yardBtn,body.inroom #yardBtn,body.karting #yardBtn,body.kinder #yardBtn,body.mobing #yardBtn,body.soc #yardBtn,body.walking #yardBtn,body.xrun #yardBtn,body.fw #yardBtn,body.mg #yardBtn{display:none!important}
 </style>
 <canvas id=c></canvas>
 <div id=title><span id=titleText>사랑해 또리야 ❤️</span><span id=candleMark hidden>🕯️</span></div>
-<button id=home>↺</button><button id=musicBtn>🔇</button><button id=fsBtn title="전체 화면">⛶</button>
+<button id=home>↺</button><button id=musicBtn>🔇</button><button id=fsBtn title="전체 화면">⛶</button><button id=yardBtn aria-label="홈 배경 바꾸기"><span></span><small>배경</small></button>
 <div id=pad><i id=stick></i></div>
 <div id=bubble hidden></div><div id=tip>화면을 밀어 둘러보기</div>
 <nav id=bar>
@@ -9499,7 +9502,7 @@ function winKitTap(){const T=performance.now()/1000,K=CSH,pk=a=>a[Math.random()*
 function winAgain(){if(!gDone||fetchS||kissS)return;WIN.re=1;gDone=false;gStart=null;bubble.getAnimations().forEach(a=>a.cancel());bubble.hidden=true}
 if(WINTER)for(const id of ['ballBtn','kissBtn'])$(id).addEventListener('click',e=>{if(!gDone){e.stopImmediatePropagation();e.preventDefault()}},true);
 /* 설정: 홈 배경 고르기 */
-{const s=$('yardSet'),d=()=>{const v=LS.get('yard','winter');s.querySelectorAll('button').forEach(b=>{const o=b.dataset.y==v;b.className='btn'+(o?'':' gray');b.textContent=(b.dataset.y=='winter'?'❄️ 눈 내린 겨울':'🌿 초록 마당')+(o?' ✓':'')})};s.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.y==LS.get('yard','winter'))return;LS.set('yard',b.dataset.y);d();toast('배경을 바꾸고 있어요…');setTimeout(()=>location.reload(),350)});d()}
+{const s=$('yardSet'),B=$('yardBtn'),set=y=>{if(s.busy||y==LS.get('yard','winter'))return;s.busy=1;LS.set('yard',y);d();toast(y=='winter'?'❄️ 눈 내린 겨울로 바꿔요':'🌿 초록 마당으로 바꿔요');setTimeout(()=>location.reload(),350)},d=()=>{const v=LS.get('yard','winter');B.firstChild.textContent=v=='green'?'❄️':'🌿';s.querySelectorAll('button').forEach(b=>{const o=b.dataset.y==v;b.className='btn'+(o?'':' gray');b.textContent=(b.dataset.y=='winter'?'❄️ 눈 내린 겨울':'🌿 초록 마당')+(o?' ✓':'')})};s.querySelectorAll('button').forEach(b=>b.onclick=()=>set(b.dataset.y));B.onclick=e=>{e.stopPropagation();set(LS.get('yard','winter')=='green'?'winter':'green')};B.hidden=LS.get('hd',1)===0;if(B.hidden)B.style.display='none';d()}
 if(g&&QS.get('hd')!='0')hdInit();
 /* 다른 화면(산책, 게임, 집짓기)은 원래 그리기로 되돌려 둠 */
 function hdEnd(){if(!HD.act)return;hdPost();HD.act=0;p=HD.f0;g.useProgram(p);bindMain(MAINBUF);g.activeTexture(g.TEXTURE0)}
