@@ -9423,7 +9423,7 @@ const BUILDON=()=>typeof BUILD!='undefined'&&BUILD.on;
 /* ===== 같이 놀자: 들판 친구가 데리러 와서 우리 아이도 가서 어울려 놀다 돌아옴. ph 0 홈 1 친구가 옴 2 놀자고 함 3 좋아! 4 뛰어감 5 노는 중 6 돌아옴 ===== */
 const MATE={sp:[-1.6,10.75],ph:0,t:0,l:0,n:0};
 const mateCat=()=>typeof CAT!='undefined'&&CAT,matePick=a=>a[Math.random()*a.length|0];
-function mateBusy(){return fetchS||kissS||anySheet()||!bubble.hidden||MATE.hold||$('gameBox')&&!$('gameBox').hidden||$('viewer')&&!$('viewer').hidden}
+function mateBusy(first){return fetchS||kissS||anySheet()||!first&&!bubble.hidden||MATE.hold||$('gameBox')&&!$('gameBox').hidden||$('viewer')&&!$('viewer').hidden}
 /* 우리 아이 몸을 들판 친구들과 같은 방식으로 그리게 옮겨 담음(모자까지) */
 function mateMesh(V,put){const s=V.length/7,D=data,G=[[dogStart,headStart,0],[headStart,tailStart,1],[tailStart,legStart,2],[legStart,legStart+LEGF,5],[legStart+LEGF,legStart+LEGF*2,3],[legStart+LEGF*2,legStart+LEGF*3,6],[legStart+LEGF*3,legStart+LEGF*4,4]];if(!D||D.length<legStart+LEGF*4)return null;let top=.7;
  for(const [a,b,k] of G)for(let i=a;i<b;i+=6){V.push(D[i],D[i+1],D[i+2],...[3,4,5].map(j=>Math.max(0,Math.min(255,Math.round(D[i+j]*255)))),k);if(k==1&&Math.abs(D[i])<.3)top=Math.max(top,D[i+1])}return [s,top]}
@@ -9437,12 +9437,12 @@ function mateIn(a){a.ex=0;a.P=null;a.m='run';a.fy=null;a.t=2.2;if(WINTER)[a.tx,a
 /* 바로 홈으로 */
 function mateReset(quiet){const G=MATE,a=G.a;if(G.me){MEET.A=MEET.A.filter(b=>b!=G.me);if(MEET.it>=MEET.A.length)MEET.it=0;for(const b of MEET.A)if(b.o==G.me)b.o=null;G.me=null;if(!quiet||dogZ==-60){dogX=0;dogZ=10;dogY=0;dogYaw=0}if(G.auto&&!quiet){G.turn=0}}
  if(a&&a.ex){a.P=[[a.x<X?mateSide(0,-1):mateSide(0,1),Math.max(a.z,14.8)],[a.tm*2.2,22.5]];a.rel=1}G.a=null;G.ph=0;G.t=performance.now()/1000+75+Math.random()*30;if(G.el)G.el.hidden=true}
-function mateAway(T){const G=MATE;if(!MEET.ok||!MEET.m[10]){G.l=T;G.t=T+4;return false}const dt=Math.max(0,Math.min(.05,T-G.l));if(T-G.l>1.5)G.t+=T-G.l;G.l=T;if(!G.n&&!G.t0){G.t0=1;G.t=T+7}
+function mateAway(T){const G=MATE;if(!MEET.ok||!MEET.m[10]){G.l=T;G.t=T+.2;return false}const dt=Math.max(0,Math.min(.05,T-G.l));if(T-G.l>1.5)G.t+=T-G.l;G.l=T;if(!G.n&&!G.t0){G.t0=1;G.t=T/* 인사가 끝나자마자 친구가 달려옴 */}
  if(G.me&&dogZ!=-60)mateReset(1);
  if(G.turn!=null){const d=G.turn-A;A+=Math.sign(d)*Math.min(Math.abs(d),dt*Math.min(2.2,.25+Math.abs(d)*2.4));if(Math.abs(d)<.012){if(!G.turn)A=0;G.turn=null}dirty=true}
  if(G.tt&&T>G.tt){G.tt=0;if(G.auto)G.turn=G.ph==4?(A<0?-Math.PI:Math.PI):0}
  const a=G.a,go=(ph,s)=>{G.ph=ph;G.t=T+s};
- if(G.ph==0){if(T>G.t){if(mateBusy()){G.t=T+2;return false}const L=MEET.A.filter(b=>b.cat==mateCat()&&b.i&&!b.ex&&(b.m=='run'||b.m=='make'||b.m=='bow')&&b.i!=MEET.it);if(!L.length){G.t=T+1;return false}G.a=matePick(L);G.n++;const x=mateSide(0,-1),S0=MATE.sp;mateOut(G.a,[[x,17.8],[x,14.2],[S0[0]-.5,S0[1]+1.1],S0],5.4);go(1,13)}return false}
+ if(G.ph==0){if(T>=G.t){if(mateBusy(!G.n)){G.t=T+2;return false}const L=MEET.A.filter(b=>b.cat==mateCat()&&b.i&&!b.ex&&(b.m=='run'||b.m=='make'||b.m=='bow')&&b.i!=MEET.it);if(!L.length){G.t=T+1;return false}G.a=matePick(L);G.n++;const x=mateSide(0,-1),S0=MATE.sp;mateOut(G.a,[[x,17.8],[x,14.2],[S0[0]-.5,S0[1]+1.1],S0],5.4);go(1,13)}return false}
  if(G.ph==1){if(!a.P.length||T>G.t){a.P=[];if(T>G.t){a.x=G.sp[0];a.z=G.sp[1]}a.fy=.42;a.hy2=.75;if(mateBusy())return false;mateSay(a,mateCat()?matePick(['같이 놀자냥! 🐾','나랑 놀자냥~! 💕']):WINTER?matePick(['같이 놀자! ❄️','눈싸움하러 가자! ❄️']):matePick(['같이 놀자! 🐾','술래잡기하자! 🐾']),2300);woof();a.hp=.42;a.hy=.42;go(2,2.3)}return false}
  if(G.ph==2){if(a.hp<=0&&G.t-T>.9){a.hp=.42;a.hy=.3}if(T>G.t){say(mateCat()?'좋다냥! 가자냥~! 💨':WINTER?'좋아! 눈싸움하자! ❄️':'좋아! 같이 놀자! 💕',1700);go(3,1.35)}return false}
  if(G.ph==3){const w=angd(Math.atan2(a.x,a.z-10)-dogYaw);dogYaw+=w*Math.min(1,dt*7);const u=G.t-T;dogY=u>.4?Math.abs(Math.sin(u*7.2))*.22:0;headPitch=headRoll=headYaw=0;
