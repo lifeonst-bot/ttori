@@ -591,7 +591,7 @@ body:is(.building,.gunning,.ski,.dgn,.rln,.inroom,.karting,.kinder,.mobing,.soc,
 /* 아래 메뉴를 낮게: 또리 자리를 넓힘 */
 @media (orientation:portrait),(min-height:561px){#foc #fP{padding:8px 12px calc(9px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}#foc #fE{height:38px;margin-bottom:6px;font-size:14.5px;border-radius:12px}.fR{gap:5px;margin-bottom:6px}#foc #fU button{height:42px;border-radius:12px;font-size:14px;line-height:1.2}#fU small{font-size:10.5px}#foc #fQ button{height:40px;font-size:14px;border-radius:12px}#foc #fG button{height:46px;font-size:16.5px;border-radius:15px}#fI{margin-bottom:6px;font-size:12.5px}}
 /* 공부 기록 단추: 또리 오른쪽 빈자리 */
-#fTp{margin-bottom:6px}#fTp>*{margin-bottom:0!important}#foc #fK{position:absolute;right:15px;bottom:50px;z-index:1;width:50px;height:50px;box-sizing:border-box;border-radius:50%;border:2.5px solid #ffbf80;background:#ffffffd9;padding:0;font-size:23px;line-height:1}#fK:active{transform:scale(.93)}#fK small{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:2px 8px 3px;border-radius:10px;background:#3f5a78;color:#fff;font-size:10.5px;font-weight:800;white-space:nowrap}#foc.work #fK{background:#ffffff38;border-color:#ffbf80a6}
+#fTp{margin-bottom:6px}#fTp>*{margin-bottom:0!important}#foc #fK{position:absolute;right:15px;top:60%;z-index:1;width:50px;height:50px;box-sizing:border-box;border-radius:50%;border:2.5px solid #ffbf80;background:#ffffffd9;padding:0;font-size:23px;line-height:1}#fK:active{transform:scale(.93)}#fK small{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:2px 8px 3px;border-radius:10px;background:#3f5a78;color:#fff;font-size:10.5px;font-weight:800;white-space:nowrap}#foc.work #fK{background:#ffffff38;border-color:#ffbf80a6}
 #fE b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;margin-left:8px}#fE span{white-space:nowrap}#fT{padding-right:52px}
 /* 시작 전 화면: 타이머 110% */
 @media (orientation:portrait),(min-height:561px){#foc:not(.work):not(.rest) #fD{width:min(79.2vw,41.8vh,363px)}}
@@ -11111,8 +11111,8 @@ function wakeAudio(){try{fac=fac||new(window.AudioContext||window.webkitAudioCon
 function chime(up){try{navigator.vibrate&&navigator.vibrate([180,90,180])}catch(e){}if(!fac)return;const go=()=>{const t=fac.currentTime+.05;(up?[523,659,784,1047]:[784,659,784]).forEach((f,i)=>{const o=fac.createOscillator(),v=fac.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t+i*.22);v.gain.linearRampToValueAtTime(.3,t+i*.22+.02);v.gain.exponentialRampToValueAtTime(.001,t+i*.22+.9);o.connect(v).connect(fac.destination);o.start(t+i*.22);o.stop(t+i*.22+1)})};try{fac.state=='running'?go():fac.resume().then(go).catch(()=>{})}catch(e){}}
 async function keep(){const w=!D.hidden&&S.m=='run'&&!document.hidden;if(w&&!lock&&!want&&navigator.wakeLock){want=1;try{lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}catch(e){}want=0;if(D.hidden||S.m!='run')drop()}else if(!w)drop()}
 function drop(){const l=lock;lock=null;if(l)l.release().catch(()=>{})}
-/* 공부 중에는 배경음악을 쉬게 함 (음악 설정은 그대로) */
-function hush(){if(D.hidden)return;vDuck(mOn||S.m!='idle'&&S.ph=='work'?.0001:.3)}
+/* 집중 화면에 있는 동안 홈 배경음악은 안 들림 (음악 설정은 그대로, 홈으로 나가면 다시 나옴) */
+function hush(){if(D.hidden)return;vDuck(.0001)}
 /* ---- 흐름 ---- */
 function step(){let ev=0;const now=Date.now();while(S.m=='run'&&now>=S.end){if(S.ph=='work'){const e=S.end,m=Math.round(S.tot/MIN);add(m,e);S.row=S.lastEnd&&e-S.tot-S.lastEnd<40*MIN?S.row+1:1;S.lastEnd=e;let got='';if(m>=PAWMIN){S.paw++;const n=S.paw/5;if(S.paw%5==0&&n<=GIFT.length)got=GIFT[n-1][1]}
   S.ph='rest';S.rot=(m>=40?10:5)*(S.row%2?1:2)*MIN;S.tot=S.rot;S.end=e+S.rot;S.did=[];S.msg=got?'소품이 생겼어! '+got+' 🎁':m+'분 해냈다! 최고야 🐾';ev=1}
@@ -11195,7 +11195,7 @@ function scene(T){const pn=S.m=='run'&&S.ph=='work'?poseOf():-1;if(pn!=pz){if(pz
  const wk=S.ph=='work'&&S.m!='idle',slp=wk&&S.m=='run',tl=.24,bb=$('fB').hidden?8:54,k0=Math.min((h-bb)/3.3,w/5.4),k=Math.min((h-bb)/(slp?3.0:wk?3.2:3.1),w/4.5);K={x:w/2,h:bb+(h-bb)*(slp?.45:wk?.5:.52),y:slp?1.0:wk?1.0:1.4,c:Math.cos(tl),s:Math.sin(tl),d:9,k}
  tint=wk?[.74,.78,.93]:[1,1,1];x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h)
  /* 벽과 바닥 */
- {const fl=K.h-((0-K.y)*K.c+2*K.s)*k0*K.d/(K.d-((0-K.y)*K.s-2*K.c)),f=wk?['#6b6483','#5c5675']:S.ph=='rest'?['#d9b58a','#cda679']:['#dcb98f','#d0aa7d'];const G=x.createLinearGradient(0,fl,0,h);G.addColorStop(0,f[1]);G.addColorStop(1,f[0]);x.fillStyle=G;x.fillRect(0,fl,w,h-fl);x.fillStyle=wk?'#6d6a8c':'#fffdf8';x.fillRect(0,fl-5,w,6)}
+ {const fl=K.h-((0-K.y)*K.c+2*K.s)*k0*K.d/(K.d-((0-K.y)*K.s-2*K.c)),f=wk?['#6b6483','#5c5675']:S.ph=='rest'?['#d9b58a','#cda679']:['#dcb98f','#d0aa7d'];const G=x.createLinearGradient(0,fl,0,h);G.addColorStop(0,f[1]);G.addColorStop(1,f[0]);x.fillStyle=G;x.fillRect(0,fl,w,h-fl);x.fillStyle=wk?'#6d6a8c':'#fffdf8';x.fillRect(0,fl-5,w,6);const y=Math.round(fl-27);if(y!=scene.ky){scene.ky=y;$('fK').style.top=y+'px'}}
  const KD=K,O={x:0,y:0,z:0},n=Math.min(GIFT.length,Math.floor(S.paw/5)),lamp=wk&&n>2
  K={...K,k:k0};
  if(n>4)bx(O,[-1.72,1.95,-1.78,1.3,.08,.36,'a06a3a']);if(n>6)bx(O,[1.75,1.95,-1.78,1.1,.08,.36,'a06a3a'])
