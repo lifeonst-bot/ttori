@@ -588,6 +588,8 @@ body:is(.building,.gunning,.ski,.dgn,.rln,.inroom,.karting,.kinder,.mobing,.soc,
 .fb{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;height:128px;align-items:end;text-align:center;font-size:12.5px}.fb div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.fb i{display:block;border-radius:6px 6px 3px 3px;background:#ff9d4a;margin:3px 0 4px;min-height:3px}.fb .z i{background:#dfeaf4}.fb .td{color:#c2560a}
 .fs{display:grid;grid-template-columns:34px 1fr minmax(78px,auto);gap:9px;align-items:center;font-size:14.5px;margin-top:8px}.fs span:last-child{text-align:right}.fs u{height:12px;border-radius:6px;background:#e9f1f8;overflow:hidden;text-decoration:none}.fs u i{display:block;height:100%;background:#4a86c5;border-radius:6px}
 .fg{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;font-size:23px;text-align:center}.fg span{height:46px;line-height:46px;border-radius:13px;background:#e9f1f8}.fg .no{filter:grayscale(1);opacity:.28}
+/* 아래 메뉴를 낮게: 또리 자리를 넓힘 */
+@media (orientation:portrait),(min-height:561px){#foc #fP{padding:8px 12px calc(9px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}#foc #fE{height:38px;margin-bottom:6px;font-size:14.5px;border-radius:12px}.fR{gap:5px;margin-bottom:6px}#foc #fU button{height:42px;border-radius:12px;font-size:14px;line-height:1.2}#fU small{font-size:10.5px}#foc #fQ button{height:40px;font-size:14px;border-radius:12px}#foc #fG button{height:46px;font-size:16.5px;border-radius:15px}#fI{margin-bottom:6px;font-size:12.5px}}
 /* 시작 전 화면: 타이머 110% */
 @media (orientation:portrait),(min-height:561px){#foc:not(.work):not(.rest) #fD{width:min(79.2vw,41.8vh,363px)}}
 @media (orientation:portrait) and (max-height:700px){#foc:not(.work):not(.rest) #fD{width:min(66vw,34.1vh)}}
