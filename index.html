@@ -11122,7 +11122,8 @@ function step(){let ev=0;const now=Date.now();while(S.m=='run'&&now>=S.end){if(S
 function start(){wakeAudio();ent=0;S.m='run';S.ph='work';S.tot=S.set*MIN;S.end=Date.now()+S.tot;S.msg='';save();draw();touch()}
 function pause(){S.left=left();S.m='pause';save();draw()}
 function resume(){wakeAudio();S.end=Date.now()+S.left;S.m='run';save();draw();touch()}
-function stop(){ent=0;if(S.ph=='work'){const m=Math.floor((S.tot-left())/MIN);add(m,Date.now());S.msg=m?m+'분 한 것도 잘한 거야!':'괜찮아, 이따 또 하자!'}else S.msg='한 번 더 할까?';S.m='idle';S.ph='work';save();draw()}
+/* 공부를 그만해도 듣던 음악은 이어짐. 쉬는 시간에 그만하면 조용한 채로 */
+function stop(){ent=S.ph=='work'?1:0;if(S.ph=='work'){const m=Math.floor((S.tot-left())/MIN);add(m,Date.now());S.msg=m?m+'분 한 것도 잘한 거야!':'괜찮아, 이따 또 하자!'}else S.msg='한 번 더 할까?';S.m='idle';S.ph='work';save();draw()}
 /* ---- 눈금판 ---- */
 const P=(r,m)=>{const a=m/60*6.28318;return (150+Math.sin(a)*r).toFixed(1)+' '+(150-Math.cos(a)*r).toFixed(1)}
 {let h='<rect x="4" y="4" width="292" height="292" rx="44" fill="#ff9d4a"/><rect x="15" y="15" width="270" height="270" rx="34" fill="#fffdf8"/><path id=fY />'
@@ -11334,7 +11335,7 @@ let try1=''
 /* 지금 음악이 나와야 하는지에 맞춰 켜고 끔 */
 /* ent: 집중 화면에 막 들어온 상태. 시작을 누르기 전에도 음악이 바로 나옴 */
 let ent=0
-const mWant=()=>!D.hidden&&S.snd!=''&&(S.m=='run'?S.ph=='work':S.m=='idle'&&!document.hidden&&(!$('fO').hidden&&!!try1||!!ent))
+const mWant=()=>!D.hidden&&S.snd!=''&&(S.m=='run'||S.m=='pause'&&!document.hidden?S.ph=='work':S.m=='idle'&&!document.hidden&&(!$('fO').hidden&&!!try1||!!ent))
 function vSync(){if(!mWant())mStop();else if(!mOn)mCont(S.m!='run'&&try1&&!$('fO').hidden?try1:!isR(S.snd)?S.snd:AU.id&&Date.now()-mOff<18e5?AU.id:mNext());else mKick();hush()}
 /* 재생이 막혔거나 다른 소리 때문에 멈췄으면 다시 틂 */
 function mKick(){if(mOn&&AU.state!='running')AU.play()}
