@@ -574,7 +574,7 @@ body:is(.building,.gunning,.ski,.dgn,.rln,.inroom,.karting,.kinder,.mobing,.soc,
 #fH{display:flex;align-items:center;gap:8px;padding:10px 14px 4px;flex:none}#fH button,#fP button,#fW button{color:inherit}#fH button{height:44px;min-width:44px;border-radius:16px;background:#ffffff59;font-size:16px;font-weight:800;padding:0 13px}#fX{font-size:24px!important}#fT{flex:1;text-align:center;font-size:18px;font-weight:900}
 #fM{flex:1;min-height:0;display:flex;flex-direction:column}
 #fA{flex:none;display:flex;flex-direction:column;align-items:center;padding:4px 16px 0}
-#fD{width:min(57vw,30vh,264px);height:auto;aspect-ratio:1;touch-action:none;display:block;filter:drop-shadow(0 7px 0 #0002)}#fD text{font:800 19px -apple-system,"Apple SD Gothic Neo",sans-serif;fill:#33475c;text-anchor:middle;dominant-baseline:central}
+#fD{width:min(72vw,38vh,330px);height:auto;aspect-ratio:1;touch-action:none;display:block;filter:drop-shadow(0 7px 0 #0002)}#fD text{font:800 19px -apple-system,"Apple SD Gothic Neo",sans-serif;fill:#33475c;text-anchor:middle;dominant-baseline:central}
 #fN{height:30px;margin-top:9px;font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}
 #fS{flex:1;min-height:120px;position:relative}#fC{position:absolute;inset:0;width:100%;height:100%}#fB{position:absolute;left:50%;top:5px;transform:translateX(-50%);background:#fff;color:#33475c;border-radius:18px;padding:9px 16px;font-size:16px;font-weight:800;white-space:nowrap;max-width:calc(100% - 28px);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 12px #0002}
 #fP{flex:none;padding:10px 14px calc(14px + env(safe-area-inset-bottom));background:#fff;color:#33475c;border-radius:24px 24px 0 0}#foc.work #fP{background:#2d3c5f;color:#eaf0fb}
@@ -588,8 +588,8 @@ body:is(.building,.gunning,.ski,.dgn,.rln,.inroom,.karting,.kinder,.mobing,.soc,
 .fb{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;height:128px;align-items:end;text-align:center;font-size:12.5px}.fb div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.fb i{display:block;border-radius:6px 6px 3px 3px;background:#ff9d4a;margin:3px 0 4px;min-height:3px}.fb .z i{background:#dfeaf4}.fb .td{color:#c2560a}
 .fs{display:grid;grid-template-columns:34px 1fr minmax(78px,auto);gap:9px;align-items:center;font-size:14.5px;margin-top:8px}.fs span:last-child{text-align:right}.fs u{height:12px;border-radius:6px;background:#e9f1f8;overflow:hidden;text-decoration:none}.fs u i{display:block;height:100%;background:#4a86c5;border-radius:6px}
 .fg{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;font-size:23px;text-align:center}.fg span{height:46px;line-height:46px;border-radius:13px;background:#e9f1f8}.fg .no{filter:grayscale(1);opacity:.28}
-@media (orientation:landscape) and (max-height:560px){#fOg{grid-template-columns:repeat(6,1fr)}#fOg button{height:70px}#fOg i{font-size:22px}#foc #fE,#foc #fU button{height:40px;margin-bottom:6px}#fM{flex-direction:row}#fA{justify-content:center;padding:0 6px 0 18px}#fD{width:min(46vh,32vw)}#fZ{flex:1;min-width:0;display:flex;flex-direction:column}#fP{padding:9px 12px}#fI{display:none}.fR button{height:40px}#fG button{height:46px}#fS{min-height:70px}}
-@media (orientation:portrait) and (max-height:700px){#fD{width:min(48vw,25vh)}#fN{margin-top:5px;height:26px}#fI{display:none}}
+@media (orientation:landscape) and (max-height:560px){#fOg{grid-template-columns:repeat(6,1fr)}#fOg button{height:70px}#fOg i{font-size:22px}#foc #fE,#foc #fU button{height:40px;margin-bottom:6px}#fM{flex-direction:row}#fA{justify-content:center;padding:0 6px 0 18px}#fD{width:min(58vh,40vw)}#fZ{flex:1;min-width:0;display:flex;flex-direction:column}#fP{padding:9px 12px}#fI{display:none}.fR button{height:40px}#fG button{height:46px}#fS{min-height:70px}}
+@media (orientation:portrait) and (max-height:700px){#fD{width:min(60vw,31vh)}#fN{margin-top:5px;height:26px}#fI{display:none}}
 @media (orientation:portrait),(min-height:561px){#fZ{flex:1;min-height:0;display:flex;flex-direction:column}}
 </style>
 <button id=focBtn aria-label="집중 타이머"><span>⏰</span><small>집중</small></button>
@@ -11183,7 +11183,7 @@ const IT=[
  [[2.05,2.02,-1.78,.32,.32,.32,'d6ea3c'],[2.05,2.15,-1.61,.33,.05,.02,W0]]]
 function scene(T){const pn=S.m=='run'&&S.ph=='work'?poseOf():-1;if(pn!=pz){if(pz>=0&&pn>=0&&cv.width){old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0);oT=T}pz=pn}
  const r=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!=(w*r|0)||cv.height!=(h*r|0)){cv.width=w*r;cv.height=h*r}
- const wk=S.ph=='work'&&S.m!='idle',slp=wk&&S.m=='run',tl=.24,bb=$('fB').hidden?8:50,k0=Math.min((h-bb)/3.3,w/5.4),k=Math.min((h-bb)/(slp?2.75:wk?3.0:3.3),w/3.6);K={x:w/2,h:bb+(h-bb)*(slp?.475:wk?.5:.52),y:slp?1.0:wk?1.0:1.4,c:Math.cos(tl),s:Math.sin(tl),d:9,k}
+ const wk=S.ph=='work'&&S.m!='idle',slp=wk&&S.m=='run',tl=.24,bb=$('fB').hidden?8:54,k0=Math.min((h-bb)/3.3,w/5.4),k=Math.min((h-bb)/(slp?2.6:wk?2.85:3.1),w/4.5);K={x:w/2,h:bb+(h-bb)*(slp?.5:wk?.5:.52),y:slp?1.0:wk?1.0:1.4,c:Math.cos(tl),s:Math.sin(tl),d:9,k}
  tint=wk?[.74,.78,.93]:[1,1,1];x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h)
  /* 벽과 바닥 */
  {const fl=K.h-((0-K.y)*K.c+2*K.s)*k0*K.d/(K.d-((0-K.y)*K.s-2*K.c)),f=wk?['#6b6483','#5c5675']:S.ph=='rest'?['#d9b58a','#cda679']:['#dcb98f','#d0aa7d'];const G=x.createLinearGradient(0,fl,0,h);G.addColorStop(0,f[1]);G.addColorStop(1,f[0]);x.fillStyle=G;x.fillRect(0,fl,w,h-fl);x.fillStyle=wk?'#6d6a8c':'#fffdf8';x.fillRect(0,fl-5,w,6)}
