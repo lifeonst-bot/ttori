@@ -590,6 +590,7 @@ body:is(.building,.gunning,.ski,.dgn,.rln,.inroom,.karting,.kinder,.mobing,.soc,
 .fg{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;font-size:23px;text-align:center}.fg span{height:46px;line-height:46px;border-radius:13px;background:#e9f1f8}.fg .no{filter:grayscale(1);opacity:.28}
 /* 아래 메뉴를 낮게: 또리 자리를 넓힘 */
 @media (orientation:portrait),(min-height:561px){#foc #fP{padding:8px 12px calc(9px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0}#foc #fE{height:38px;margin-bottom:6px;font-size:14.5px;border-radius:12px}.fR{gap:5px;margin-bottom:6px}#foc #fU button{height:42px;border-radius:12px;font-size:14px;line-height:1.2}#fU small{font-size:10.5px}#foc #fQ button{height:40px;font-size:14px;border-radius:12px}#foc #fG button{height:46px;font-size:16.5px;border-radius:15px}#fI{margin-bottom:6px;font-size:12.5px}}
+#fE i{font-style:normal;display:inline-block}#fE.pl i{animation:fEb .9s ease-in-out infinite alternate}@keyframes fEb{to{transform:translateY(-3px) rotate(8deg)}}@media (prefers-reduced-motion:reduce){#fE.pl i{animation:none}}
 /* 공부 기록 단추: 또리 오른쪽 빈자리 */
 #fTp{margin-bottom:6px}#fTp>*{margin-bottom:0!important}#foc #fK{position:absolute;right:15px;top:60%;z-index:1;width:50px;height:50px;box-sizing:border-box;border-radius:50%;border:2.5px solid #ffbf80;background:#ffffffd9;padding:0;font-size:23px;line-height:1}#fK:active{transform:scale(.93)}#fK small{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);padding:2px 8px 3px;border-radius:10px;background:#3f5a78;color:#fff;font-size:10.5px;font-weight:800;white-space:nowrap}#foc.work #fK{background:#ffffff38;border-color:#ffbf80a6}
 #fE b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;margin-left:8px}#fE span{white-space:nowrap}#fT{padding-right:52px}
@@ -11118,10 +11119,10 @@ function step(){let ev=0;const now=Date.now();while(S.m=='run'&&now>=S.end){if(S
   S.ph='rest';S.rot=(m>=40?10:5)*(S.row%2?1:2)*MIN;S.tot=S.rot;S.end=e+S.rot;S.did=[];S.msg=got?'소품이 생겼어! '+got+' 🎁':m+'분 해냈다! 최고야 🐾';ev=1}
  else{S.m='idle';S.ph='work';S.msg=now-S.end>30*MIN?'기다렸어! 같이 공부할까?':'다 쉬었어? 한 번 더 할까?';ev=2}}
  if(ev){save();if(now-(ev==1?S.end-S.tot:S.end)<15e3){chime(ev==1);if(D.hidden)toast(ev==1?'⏰ '+Math.round(S.tot/MIN)+'분 쉬는 시간이에요':'⏰ 쉬는 시간이 끝났어요',4500)}draw()}}
-function start(){wakeAudio();S.m='run';S.ph='work';S.tot=S.set*MIN;S.end=Date.now()+S.tot;S.msg='';save();draw();touch()}
+function start(){wakeAudio();ent=0;S.m='run';S.ph='work';S.tot=S.set*MIN;S.end=Date.now()+S.tot;S.msg='';save();draw();touch()}
 function pause(){S.left=left();S.m='pause';save();draw()}
 function resume(){wakeAudio();S.end=Date.now()+S.left;S.m='run';save();draw();touch()}
-function stop(){if(S.ph=='work'){const m=Math.floor((S.tot-left())/MIN);add(m,Date.now());S.msg=m?m+'분 한 것도 잘한 거야!':'괜찮아, 이따 또 하자!'}else S.msg='한 번 더 할까?';S.m='idle';S.ph='work';save();draw()}
+function stop(){ent=0;if(S.ph=='work'){const m=Math.floor((S.tot-left())/MIN);add(m,Date.now());S.msg=m?m+'분 한 것도 잘한 거야!':'괜찮아, 이따 또 하자!'}else S.msg='한 번 더 할까?';S.m='idle';S.ph='work';save();draw()}
 /* ---- 눈금판 ---- */
 const P=(r,m)=>{const a=m/60*6.28318;return (150+Math.sin(a)*r).toFixed(1)+' '+(150-Math.cos(a)*r).toFixed(1)}
 {let h='<rect x="4" y="4" width="292" height="292" rx="44" fill="#ff9d4a"/><rect x="15" y="15" width="270" height="270" rx="34" fill="#fffdf8"/><path id=fY />'
@@ -11152,6 +11153,8 @@ function draw(){const w=S.ph=='work',id=S.m=='idle';D.className=id?'':w?'work':'
 let peek=0,dimT=0
 function touch(){peek=performance.now()+4000;D.classList.remove('dim');clearTimeout(dimT);dimT=setTimeout(()=>{if(S.m=='run'&&S.ph=='work'&&$('fW').hidden&&$('fO').hidden)D.classList.add('dim')},9000);dial()}
 D.addEventListener('pointerdown',touch,true)
+/* 손을 뗀 순간이 소리를 켤 수 있는 때라서 한 번 더 확인 */
+D.addEventListener('click',()=>{if(mWant())mKick()})
 /* ---- 또리와 공부방: 앱 속 또리와 같은 상자 크기로 그림 ---- */
 const cv=$('fC'),x=cv.getContext('2d'),HX=c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16))
 let hop=0,tint=[1,1,1],K={}
@@ -11246,7 +11249,8 @@ const mVol=()=>Math.pow(S.vol/100,1.4)
 function mPlay(id){mId=id;S.cur=id;mQ=mQ.filter(v=>v!=id);mOn=true;clearInterval(mFade);AU.volume=mVol();const go=()=>{const p=AU.play();if(p)p.catch(()=>{})};AU.src=MB[id]||mUrl(id);go();if(!MB[id])mGet(id).then(u=>{if(mId!=id||!mOn)return;if(u&&AU.currentTime<.4){AU.src=u;go()}else if(!u&&navigator.onLine)setTimeout(()=>mId==id&&mSave(id),12e3)})
  try{const m=mOf(id);navigator.mediaSession.metadata=new MediaMetadata({title:m[2],artist:m[3]})}catch(e){}mName()}
 /* 서서히 작아지며 멈춤 (아이폰은 소리 크기를 앱이 못 바꿔서 바로 멈춤) */
-function mStop(){if(!mOn)return;mOn=false;mId='';let v=AU.volume;clearInterval(mFade);if(iOS)return AU.pause();mFade=setInterval(()=>{v-=.08;if(v<=0){clearInterval(mFade);AU.pause()}else AU.volume=v},60)}
+function mStop(){if(!mOn)return;mOn=false;mId='';const v=AU.volume,t0=performance.now();clearInterval(mFade);if(iOS)return AU.pause();mFade=setInterval(()=>{const q=1-(performance.now()-t0)/400;if(q<=0){clearInterval(mFade);AU.pause()}else AU.volume=v*q},50)}
+for(const e of ['playing','pause','waiting','loadstart','ended'])AU.addEventListener(e,()=>mName())
 AU.onplaying=()=>{mErr=0;const n=S.one?0:mNext();if(n&&navigator.onLine)setTimeout(()=>mOn&&mSave(n).then(()=>mGet(n)),25e3)}
 AU.onended=()=>{if(!mOn)return;step();if(!mOn)return;if(S.one&&S.snd&&S.snd!='rnd'){AU.currentTime=0;AU.play().catch(()=>{})}else mPlay(mNext())}
 AU.onerror=async()=>{if(!mOn)return;if(++mErr>4){mErr=0;const g=[];for(const v of SND)if(await mGet(v[0]))g.push(v[0]);if(!mOn)return;if(g.length)return mPlay(g[Math.random()*g.length|0]);mOn=false;$('fB').textContent='음악은 인터넷이 연결되면 나와요';$('fB').hidden=false;return}setTimeout(()=>mOn&&mPlay(mNext()),600)}
@@ -11255,8 +11259,13 @@ try{navigator.mediaSession.setActionHandler('nexttrack',()=>mOn&&mPlay(mNext()))
 if(!mOf(S.snd)&&S.snd!='rnd'&&S.snd!='')S.snd='rnd'
 let try1=''
 /* 지금 음악이 나와야 하는지에 맞춰 켜고 끔 */
-function vSync(){const pv=!$('fO').hidden&&S.m!='run',on=!D.hidden&&S.snd!=''&&(pv?!!try1:S.m=='run'&&S.ph=='work');if(!on)mStop();else if(!mOn)mPlay(pv?try1:S.snd=='rnd'?mNext():S.snd);hush()}
-function mName(){const c=mOf(mOn?mId:S.snd),rn=S.snd=='rnd';$('fE').innerHTML='<span>'+(c?c[1]:rn?'🎲':'🔇')+(c?' 음악':' 공부 음악')+'</span><b>'+(c?c[2]+' · '+c[3]:rn?'랜덤':'없음')+' ›</b>'}
+/* ent: 집중 화면에 막 들어온 상태. 시작을 누르기 전에도 음악이 바로 나옴 */
+let ent=0,mWait=0
+const mWant=()=>!D.hidden&&S.snd!=''&&(S.m=='run'?S.ph=='work':S.m=='idle'&&!document.hidden&&(!$('fO').hidden&&!!try1||!!ent))
+function vSync(){if(!mWant())mStop();else if(!mOn)mPlay(S.m!='run'&&try1&&!$('fO').hidden?try1:S.snd=='rnd'?mNext():S.snd);else mKick();hush()}
+/* 재생이 막혔거나 다른 소리 때문에 멈췄으면 다시 틂 */
+function mKick(){if(mOn&&AU.paused&&!AU.ended&&!mWait){mWait=1;const p=AU.play();(p||Promise.resolve()).catch(()=>{}).then(()=>mWait=0)}}
+function mName(){const c=mOf(mOn?mId:S.snd),rn=S.snd=='rnd';const pl=mOn&&!AU.paused&&AU.readyState>2;$('fE').classList.toggle('pl',pl);$('fE').innerHTML='<span><i>'+(c?c[1]:rn?'🎲':'🔇')+'</i>'+(pl?' 재생 중':mOn?' 준비 중':c?' 음악':' 공부 음악')+'</span><b>'+(c?c[2]+' · '+c[3]:rn?'랜덤':'없음')+' ›</b>'}
 function sndUI(){$('fOg').innerHTML=[['rnd','🎲','랜덤','20곡 섞어 듣기'],['','🔇','없음','조용히'],...SND].map(s=>'<button data-s="'+s[0]+'"'+(s[0]==S.snd?' class=on':'')+'><i>'+s[1]+'</i>'+s[2]+'<small>'+s[3]+'</small></button>').join('');$('fOv').value=S.vol;$('fOl').hidden=iOS;$('fO1').classList.toggle('on',!!S.one);$('fO1').hidden=!mOf(S.snd)}
 $('fE').onclick=()=>{wakeAudio();try1='';sndUI();$('fO').hidden=false;pushLayer('foc2');vSync()}
 $('fOg').onclick=e=>{const b=e.target.closest('button');if(!b)return;wakeAudio();S.snd=b.dataset.s;save();sndUI();if(S.snd==''){try1='';vSync()}else{try1=S.snd=='rnd'?mNext():S.snd;mPlay(try1);hush()}draw()}
@@ -11270,11 +11279,11 @@ $('fK').onclick=rec;$('fWx').onclick=goBack
 /* ---- 열고 닫기 ---- */
 let raf=0
 function loop(){raf=0;if(D.hidden||document.hidden)return;const slow=S.m=='run'&&S.ph=='work';scene(performance.now()/1000);raf=setTimeout(()=>requestAnimationFrame(loop),slow&&!old&&pz!=4?110:40)}
-function open(){if(anySheet())return;step();mGet(S.snd=='rnd'?mNext():S.snd||mNext());if(S.m=='idle'&&S.msg&&Date.now()-S.lastEnd>3*36e5)S.msg='';pushLayer('foc');window._foc=true;sceneOn=false;D.hidden=false;draw();touch();if(!raf)loop()}
+function open(){if(anySheet())return;step();mGet(S.snd=='rnd'?mNext():S.snd||mNext());if(S.m=='idle'&&S.msg&&Date.now()-S.lastEnd>3*36e5)S.msg='';ent=S.m=='idle'?1:0;pushLayer('foc');window._foc=true;sceneOn=false;D.hidden=false;draw();touch();if(!raf)loop()}
 function back(){if(!$('fO').hidden){$('fO').hidden=true;draw();touch();return}if(!$('fW').hidden){$('fW').hidden=true;touch();return}window._foc=false;D.hidden=true;clearTimeout(dimT);drop();vSync();vDuck(1);sceneOn=true;dirty=true}
-B.onclick=e=>{e.stopPropagation();open()};$('fX').onclick=goBack
+B.onclick=e=>{e.stopPropagation();wakeAudio();open()};$('fX').onclick=goBack
 setInterval(()=>{step();if(S.m!='idle')dial()},500)
-document.addEventListener('visibilitychange',()=>{if(document.hidden){drop();return}step();if(!D.hidden){draw();touch();if(!raf)loop()}else dial()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){drop();if(S.m=='idle')mStop();return}step();if(!D.hidden){draw();touch();if(!raf)loop()}else dial()})
 step();dial();return {S,open,back,step,SND,AU,mUrl}})()
 window.FOC=FOC
 </script>
