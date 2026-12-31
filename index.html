@@ -588,6 +588,10 @@ body:is(.building,.gunning,.ski,.dgn,.rln,.inroom,.karting,.kinder,.mobing,.soc,
 .fb{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;height:128px;align-items:end;text-align:center;font-size:12.5px}.fb div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.fb i{display:block;border-radius:6px 6px 3px 3px;background:#ff9d4a;margin:3px 0 4px;min-height:3px}.fb .z i{background:#dfeaf4}.fb .td{color:#c2560a}
 .fs{display:grid;grid-template-columns:34px 1fr minmax(78px,auto);gap:9px;align-items:center;font-size:14.5px;margin-top:8px}.fs span:last-child{text-align:right}.fs u{height:12px;border-radius:6px;background:#e9f1f8;overflow:hidden;text-decoration:none}.fs u i{display:block;height:100%;background:#4a86c5;border-radius:6px}
 .fg{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;font-size:23px;text-align:center}.fg span{height:46px;line-height:46px;border-radius:13px;background:#e9f1f8}.fg .no{filter:grayscale(1);opacity:.28}
+/* 시작 전 화면: 타이머 110% */
+@media (orientation:portrait),(min-height:561px){#foc:not(.work):not(.rest) #fD{width:min(79.2vw,41.8vh,363px)}}
+@media (orientation:portrait) and (max-height:700px){#foc:not(.work):not(.rest) #fD{width:min(66vw,34.1vh)}}
+@media (orientation:portrait) and (max-height:800px){#fI{display:none}#foc:not(.work):not(.rest) #fN{margin-top:5px;height:27px}}
 @media (orientation:landscape) and (max-height:560px){#fOg{grid-template-columns:repeat(6,1fr)}#fOg button{height:70px}#fOg i{font-size:22px}#foc #fE,#foc #fU button{height:40px;margin-bottom:6px}#fM{flex-direction:row}#fA{justify-content:center;padding:0 6px 0 18px}#fD{width:min(58vh,40vw)}#fZ{flex:1;min-width:0;display:flex;flex-direction:column}#fP{padding:9px 12px}#fI{display:none}.fR button{height:40px}#fG button{height:46px}#fS{min-height:70px}}
 @media (orientation:portrait) and (max-height:700px){#fD{width:min(60vw,31vh)}#fN{margin-top:5px;height:26px}#fI{display:none}}
 @media (orientation:portrait),(min-height:561px){#fZ{flex:1;min-height:0;display:flex;flex-direction:column}}
@@ -11183,7 +11187,7 @@ const IT=[
  [[2.05,2.02,-1.78,.32,.32,.32,'d6ea3c'],[2.05,2.15,-1.61,.33,.05,.02,W0]]]
 function scene(T){const pn=S.m=='run'&&S.ph=='work'?poseOf():-1;if(pn!=pz){if(pz>=0&&pn>=0&&cv.width){old=document.createElement('canvas');old.width=cv.width;old.height=cv.height;old.getContext('2d').drawImage(cv,0,0);oT=T}pz=pn}
  const r=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;if(cv.width!=(w*r|0)||cv.height!=(h*r|0)){cv.width=w*r;cv.height=h*r}
- const wk=S.ph=='work'&&S.m!='idle',slp=wk&&S.m=='run',tl=.24,bb=$('fB').hidden?8:54,k0=Math.min((h-bb)/3.3,w/5.4),k=Math.min((h-bb)/(slp?2.6:wk?2.85:3.1),w/4.5);K={x:w/2,h:bb+(h-bb)*(slp?.5:wk?.5:.52),y:slp?1.0:wk?1.0:1.4,c:Math.cos(tl),s:Math.sin(tl),d:9,k}
+ const wk=S.ph=='work'&&S.m!='idle',slp=wk&&S.m=='run',tl=.24,bb=$('fB').hidden?8:54,k0=Math.min((h-bb)/3.3,w/5.4),k=Math.min((h-bb)/(slp?3.0:wk?3.2:3.1),w/4.5);K={x:w/2,h:bb+(h-bb)*(slp?.45:wk?.5:.52),y:slp?1.0:wk?1.0:1.4,c:Math.cos(tl),s:Math.sin(tl),d:9,k}
  tint=wk?[.74,.78,.93]:[1,1,1];x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h)
  /* 벽과 바닥 */
  {const fl=K.h-((0-K.y)*K.c+2*K.s)*k0*K.d/(K.d-((0-K.y)*K.s-2*K.c)),f=wk?['#6b6483','#5c5675']:S.ph=='rest'?['#d9b58a','#cda679']:['#dcb98f','#d0aa7d'];const G=x.createLinearGradient(0,fl,0,h);G.addColorStop(0,f[1]);G.addColorStop(1,f[0]);x.fillStyle=G;x.fillRect(0,fl,w,h-fl);x.fillStyle=wk?'#6d6a8c':'#fffdf8';x.fillRect(0,fl-5,w,6)}
